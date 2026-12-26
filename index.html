@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Paharnicul</title>
-<meta name="claude:search" content="Paharnicul is a Romanian drinking and party card game for one phone lying in the middle of the table. Players enter their names in seating order, tap face-down cards and do what the card says; the card turns to face whoever is up. It has mini-games such as spin the bottle, a word bomb, hot potato and tap duels, on a cherry-red checked tablecloth with a moustached cup-bearer. Similar in spirit to Ring of Fire, Kings or Drink-O-Tron.">
+<meta name="claude:search" content="Paharnicul is a Romanian drinking and party card game for one phone lying sideways in the middle of the table. A moustached cup-bearer is the game master: he deals, pours, comments and referees. One tap anywhere brings the next card. Players use no names; a card is for whoever drew it, the whole group, or someone by seat, such as the second person to the right. It has spin the bottle, a word bomb, hot potato and tap duels, in a cherry-red tavern. Similar to Ring of Fire, Kings or Drink-O-Tron.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8c1136">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,8 +18,6 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="s-cap" viewBox="0 0 100 100"><path id="cap-teeth"/><circle cx="50" cy="50" r="37" fill="#fff" opacity=".28"/><path d="M20 38A33 33 0 0 1 50 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/></symbol>
-
   <symbol id="s-halba" viewBox="0 0 200 200">
     <path d="M138 82h22a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22h-22" fill="none" stroke="#fff0e8" stroke-width="15"/>
     <path d="M40 60h106l-7 124a10 10 0 0 1-10 9H57a10 10 0 0 1-10-9z" fill="#f5a800"/>
@@ -118,12 +116,16 @@
   </symbol>
   <symbol id="s-sticla-lat" viewBox="0 0 200 200"><use href="#s-sticla" x="66" y="-10" width="68" height="221" transform="rotate(38 100 100)"/></symbol>
 
-  <symbol id="s-toti" viewBox="0 0 200 200">
-    <path d="M100 14v28M60 22l13 24M140 22l-13 24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-    <g transform="translate(97 62) scale(-.58 .58) rotate(-14 100 100)"><use href="#s-halba" width="200" height="200" x="-28"/></g>
-    <g transform="translate(103 62) scale(.58) rotate(-14 100 100)"><use href="#s-halba" width="200" height="200" x="-28"/></g>
+  <symbol id="s-ulcior" viewBox="0 0 200 200">
+    <path d="M140 54c56-12 62 62 12 84" fill="none" stroke="#a84a26" stroke-width="15" stroke-linecap="round"/>
+    <path d="M62 62c-40 28-46 106 2 130h72c48-24 42-102 2-130l-6-28H68z" fill="#d9703f"/>
+    <path d="M118 34h14l6 28c40 28 46 106-2 130h-32c34-40 36-110 14-158z" fill="#b8542a"/>
+    <path d="M66 38L36 18l24-8h74l-2 28z" fill="#e98a58"/><path d="M36 18l24-8h74l-1 10H52z" fill="#7a3016"/>
+    <path d="M34 112c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0l12-2" fill="none" stroke="#fff0e8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M46 142h.1M72 146h.1M100 147h.1M128 146h.1M152 141h.1" stroke="#ffd93b" stroke-width="10" stroke-linecap="round"/>
   </symbol>
-
+  <symbol id="s-intrebare" viewBox="0 0 200 200"><rect x="90" y="120" width="20" height="80" rx="8" fill="#c79a4e"/><circle cx="100" cy="76" r="70" fill="#fff"/><path d="M146 24a70 70 0 0 1-86 110 84 84 0 0 0 86-110z" fill="#dfe3f5"/><circle cx="100" cy="76" r="64" fill="none" stroke="#d92349" stroke-width="11"/><path d="M78 60c2-32 48-30 46-2-2 18-24 18-24 36" fill="none" stroke="#2b0a16" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="116" r="8.5" fill="#2b0a16"/></symbol>
+  <symbol id="s-mirare" viewBox="0 0 200 200"><rect x="90" y="120" width="20" height="80" rx="8" fill="#c79a4e"/><circle cx="100" cy="76" r="70" fill="#ffd93b"/><path d="M146 24a70 70 0 0 1-86 110 84 84 0 0 0 86-110z" fill="#e8b400"/><circle cx="100" cy="76" r="64" fill="none" stroke="#2b0a16" stroke-width="11"/><path d="M100 38v44" stroke="#2b0a16" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="112" r="10" fill="#2b0a16"/></symbol>
   <symbol id="s-deget" viewBox="0 0 200 200">
     <g fill="none" stroke="#2b0a16" stroke-width="10" stroke-linecap="round"><path d="M44 130c-8-60 20-94 56-94s64 32 58 92c-1 14-4 28-10 40"/><path d="M62 160c-8-20-6-40-4-62 4-26 20-42 42-42s40 18 40 46c0 30-4 52-14 74"/><path d="M82 180c-8-26-8-50-4-76 2-16 10-28 22-28s22 12 22 28c0 32-2 54-10 80"/><path d="M100 98c2 34 2 58-2 90"/></g>
   </symbol>
@@ -138,51 +140,36 @@
 <!-- Pagina de început -->
 <main id="home">
   <header>
-    <div>
-      <h1>Paharnicul</h1>
-      <p>Telefonul în mijloc, voi în cerc. Apasă pe o carte și faceți ce zice.</p>
-    </div>
-    <svg id="hero" viewBox="0 0 400 330" role="img" aria-label="Paharnicul, cu mustață, căciulă mare, halbă și cărți">
-      <path d="M46 330c8-66 66-92 154-92s146 26 154 92z" fill="#138a8c"/>
-      <path d="M250 242c62 10 98 36 104 88H214c30-22 42-56 36-88z" fill="#0c6a6e"/>
-      <path d="M130 244c20 34 48 58 70 86 22-28 50-52 70-86-44-10-96-10-140 0z" fill="#fff0e8"/>
-      <path d="M200 244c26 0 48 1 70 0-20 34-48 58-70 86 10-30 10-60 0-86z" fill="#ecd3ca"/>
-      <path d="M200 262l-24-12v28zM200 262l24-12v28z" fill="#d92349"/><circle cx="200" cy="263" r="7" fill="#8c1136"/><circle cx="200" cy="290" r="4" fill="#4a1526"/>
-      <path d="M130 244l-26 8c18 32 46 60 74 78h44c28-18 56-46 74-78l-26-8c-20 34-48 54-70 80-22-26-50-46-70-80z" fill="#4a1526"/>
-      <use href="#s-boier" x="82" y="0" width="244" height="244" transform="translate(-4 14)"/>
-      <g transform="rotate(-10 70 210)">
-        <g transform="translate(6 128)"><rect width="58" height="84" rx="9" fill="#ff7a4d" transform="rotate(-24 29 100)"/><rect width="58" height="84" rx="9" fill="#5fdcb4" transform="rotate(-2 29 100)"/><g transform="rotate(20 29 100)"><rect width="58" height="84" rx="9" fill="#fff0e8"/><use href="#s-ardei" x="9" y="20" width="40" height="40"/></g></g>
-        <path d="M22 232c-6-20 8-30 24-28l24 2c12 2 14 14 4 18l8 40-46 12z" fill="#ffc49b"/><path d="M20 250l62-6 26 66-74 24z" fill="#138a8c"/><path d="M17 252l66-8 4 16-66 10z" fill="#4a1526"/>
-      </g>
-      <g transform="rotate(8 330 200)">
-        <use href="#s-halba" x="256" y="94" width="138" height="138"/>
-        <path d="M336 250l58 4-10 76h-74z" fill="#0c6a6e"/><path d="M332 244l66 5-2 17-66-6z" fill="#33091a"/>
-        <path d="M346 172c16-10 40-2 42 18l2 54-46-2c-8-24-12-54 2-70z" fill="#ffc49b"/><path d="M344 186h34M344 202h36M346 218h34" stroke="#e39a72" stroke-width="5" stroke-linecap="round"/>
-      </g>
-    </svg>
+    <h1>Paharnicul</h1>
+    <p id="salut" class="zice jos"></p>
+    <div id="hero"></div>
   </header>
 
   <div id="setup">
     <section>
-      <h2>Cine stă la masă?</h2>
-      <p>În ordinea în care stați, mereu spre stânga. Primul nume stă la baza telefonului.</p>
-      <ol id="players"></ol>
-      <button type="button" class="ghost" id="add">Adaugă jucător</button>
+      <h2>Câți sunteți la masă?</h2>
+      <p>Stați în cerc, cu telefonul la mijloc. O atingere oriunde pe ecran și vine cartea următoare. Cine atinge e „tu”.</p>
+      <div id="cati"><button type="button" class="pas" id="minus" aria-label="Mai puțini">−</button><output id="n-oameni" aria-live="polite"></output><button type="button" class="pas" id="plus" aria-label="Mai mulți">+</button></div>
     </section>
     <section>
-      <h2>Ce cărți intră?</h2>
+      <h2>Cât de tare să torn?</h2>
+      <p>O gură e o înghițitură obișnuită, nu paharul întreg.</p>
+      <div id="levels" role="radiogroup" aria-label="Cât de tare"></div>
+    </section>
+    <section>
+      <h2>Ce cărți împart?</h2>
       <div id="packs"></div>
     </section>
     <section>
-      <h2>Cât de tare?</h2>
-      <div class="seg" id="levels" role="radiogroup" aria-label="Cât de tare"></div>
-      <label class="opt"><span><b>Cartea se întoarce spre jucător</b>Pentru telefonul pus pe masă</span><input type="checkbox" role="switch" id="opt-rot"></label>
-      <label class="opt"><span><b>Sunete</b>Bombă, clopoțel, cărți</span><input type="checkbox" role="switch" id="opt-snd"></label>
+      <h2>Telefonul</h2>
+      <div class="opt" id="r-ecran"><span><b>Ecran complet</b>Dispare bara browserului</span><button type="button" class="ghost" id="b-ecran">Pornește</button></div>
+      <div class="opt" id="r-instal" hidden><span><b>Pune jocul pe telefon</b>Merge și fără internet</span><button type="button" class="ghost" id="b-instal">Instalează</button></div>
+      <label class="opt"><span><b>Sunete</b>Bombă, clopoțel, mormăitul meu</span><input type="checkbox" role="switch" id="opt-snd"></label>
     </section>
     <section>
       <h2>Cărțile voastre</h2>
-      <p>Glume de grup, pedepse, orice. Scrie [nume] unde vrei un jucător la întâmplare.</p>
-      <form id="own-form"><textarea id="own-text" rows="2" maxlength="160" placeholder="[nume] povestește faza de la mare sau bea 2 guri." aria-label="Textul cărții"></textarea><button class="ghost">Pune în pachet</button></form>
+      <p>Glume de grup, pedepse, orice. Scrie [cineva] unde vrei o persoană din cerc, la întâmplare.</p>
+      <form id="own-form"><textarea id="own-text" rows="2" maxlength="160" placeholder="[cineva] povestește faza de la mare sau bea 2 guri." aria-label="Textul cărții"></textarea><button class="ghost">Pune în pachet</button></form>
       <ul id="own"></ul>
     </section>
     <p class="fine">Pentru 18+. Merge la fel de bine și fără alcool. Cine conduce nu bea.</p>
@@ -193,23 +180,43 @@
   </footer>
 </main>
 
-<!-- Masa de joc -->
+<!-- Masa de joc: mereu pe lat -->
 <main id="table" hidden>
-  <div id="felt">
-    <div id="spread"></div>
-    <div id="coaster"><div id="who"><b></b><span>alege o carte</span></div></div>
-    <button type="button" id="b-menu" class="round" aria-label="Jucători și pachete"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button type="button" id="b-laws" class="round" aria-label="Legi în vigoare"><svg viewBox="0 0 200 200"><use href="#s-sul"/></svg><i id="n-laws" hidden></i></button>
-    <div id="flood"></div>
-    <div id="open" hidden></div>
-    <div id="stage" hidden></div>
-    <div id="seats"></div>
-    <div id="toast" role="status" hidden></div>
-    <div id="sheet" hidden></div>
+  <div id="rot">
+    <svg id="scena" viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="p-masa" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 0h56v56H0z" fill="#c21f48"/><path d="M0 0h28v56H0z" fill="#9d1238" opacity=".55"/><path d="M0 0h56v28H0z" fill="#9d1238" opacity=".55"/></pattern>
+        <g id="d-st"><path d="M12 0h12v24c0 8 10 12 10 24v48H2V48c0-12 10-16 10-24z"/><path d="M5 56h26v22H5z" fill="#fff0e8" opacity=".85"/></g>
+        <g id="d-rot"><path d="M14 0h12v36c18 6 24 22 14 60H0c-10-38-4-54 14-60z"/><circle cx="20" cy="66" r="11" fill="#ffd93b" opacity=".9"/></g>
+        <g id="d-inalt"><path d="M10 0h10v40l6 14v42H4V54l6-14z"/><path d="M4 62h22v8H4z" fill="#fff0e8" opacity=".7"/></g>
+      </defs>
+      <path d="M0 0h800v380H0z" fill="#5a0a24"/>
+      <circle cx="400" cy="130" r="230" fill="#6e0d2d"/><circle cx="400" cy="130" r="165" fill="#8c1136"/>
+      <g id="raft"><g transform="translate(18 14)"><use href="#d-st" fill="#138a8c" x="52"/><use href="#d-inalt" fill="#c7861d" x="98"/><use href="#d-rot" fill="#b8325c" x="140"/><use href="#d-st" fill="#7a5cc2" x="192"/><use href="#d-inalt" fill="#2f8f5b" x="236"/></g><path d="M0 110h290v13H0z" fill="#33091a"/><path d="M0 110h290v4H0z" fill="#7d3348"/>
+        <g transform="translate(8 0)"><use href="#d-rot" fill="#c7861d" x="16" y="131"/><use href="#d-st" fill="#b8325c" x="70" y="131"/><use href="#d-inalt" fill="#138a8c" x="118" y="131"/><use href="#d-st" fill="#c7861d" x="160" y="131"/></g><path d="M0 227h240v13H0z" fill="#33091a"/></g>
+      <use href="#raft" transform="translate(800 0) scale(-1 1)"/>
+      <path d="M-20 254Q400 196 820 254V400H-20z" fill="#33091a"/><path d="M-20 244Q400 186 820 244V400H-20z" fill="url(#p-masa)"/><path d="M-20 244Q400 186 820 244" fill="none" stroke="#ff7f95" stroke-width="4" opacity=".7"/>
+    </svg>
+    <div id="felt">
+      <div id="gm"></div>
+      <div id="spread"></div>
+      <div id="flood0"></div>
+      <div id="flood"></div>
+      <div id="open" hidden></div>
+      <p id="zice" class="zice" role="status"></p>
+      <p id="sfat"></p>
+      <nav>
+        <button type="button" id="b-menu" class="round" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button type="button" id="b-ecran2" class="round" aria-label="Ecran complet"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button type="button" id="b-inapoi" class="round" aria-label="Cartea dinainte"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button type="button" id="b-laws" class="round" aria-label="Legi în vigoare"><svg viewBox="0 0 200 200"><use href="#s-sul"/></svg><i id="n-laws"></i></button>
+      </nav>
+    </div>
   </div>
 </main>
 
 <script src="carti.js"></script>
+<script src="boier.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

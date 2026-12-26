@@ -1,11 +1,11 @@
 // Ține jocul în telefon, ca să meargă fără internet.
 // Când e semnal, ia versiunea nouă în fundal; se vede la următoarea deschidere.
-const CACHE = 'paharnicul-1';
-const FISIERE = ['./', 'index.html', 'style.css', 'carti.js', 'game.js', 'manifest.webmanifest',
+const CACHE = 'paharnicul-2';
+const FISIERE = ['./', 'index.html', 'style.css', 'carti.js', 'boier.js', 'game.js', 'manifest.webmanifest',
   'fonts/rubik-latin.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/sansita-latin.woff2', 'fonts/sansita-latin-ext.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FISIERE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('paharnicul-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
