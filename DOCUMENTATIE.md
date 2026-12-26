@@ -51,7 +51,7 @@ Pornire pe calculator: `python3 -m http.server`, apoi `http://localhost:8000`.
 
 ## Pe iPhone
 
-Jocul trebuie întâi pus la o adresă `https` (vezi „Ce urmează”). Apoi:
+Adresa jocului, după ce e pornit GitHub Pages (vezi „Punerea online”): https://nanrazvan.github.io/drinking-game/
 
 1. Deschizi linkul în Safari.
 2. Partajare → Adaugă pe ecranul principal.
@@ -65,8 +65,17 @@ De știut:
 - iPhone-ul simte cel mult 5 degete odată; de asta „Degetul” se joacă în maximum 5.
 - iPhone-ul nu lasă paginile web să vibreze. Pe Android vibrează.
 
+## Punerea online
+
+Am ales GitHub Pages, cu repo public. Se face o singură dată, din setările repo-ului:
+
+1. Settings → General → Danger Zone → Change repository visibility → Public.
+2. Settings → Pages → Source: „Deploy from a branch” → Branch: `main`, folder `/ (root)` → Save.
+
+După aceea, orice schimbare ajunsă pe `main` apare singură pe site. Pe telefoanele cu jocul instalat, versiunea nouă se vede la a doua deschidere cu internet.
+
 ## Ce urmează
 
-- [ ] De ales unde stă online. Repo-ul e privat, iar GitHub Pages cere repo public sau cont plătit. Netlify și Cloudflare Pages merg gratuit și cu repo privat.
+- [ ] De făcut cei doi pași de la „Punerea online”.
 - [ ] De încercat pe un iPhone real, cu oameni la masă.
 - [ ] De ajustat cărțile după prima seară.
