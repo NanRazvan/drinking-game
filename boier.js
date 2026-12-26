@@ -1,6 +1,6 @@
 // Paharnicul, desenat din bucăți ca să-și poată schimba starea și ce ține în mâini.
 // boier({ stare, st, dr, toarna })
-//   stare: calm, clip, bucuros, sever, mirat, beat, somn
+//   stare: calm, clip, bucuros, sever, mirat, beat, somn, ars (după bombă)
 //   st / dr: ce ține în mâna din stânga / dreapta desenului (numele unui simbol din index.html) sau nimic
 //   toarna: true = toarnă din ulcior în halbă
 const boier = (() => {
@@ -14,8 +14,9 @@ const boier = (() => {
     beat: `<circle cx="79" cy="114" r="12" fill="#fff"/><circle cx="121" cy="114" r="12" fill="#fff"/><circle cx="83" cy="119" r="5.5" fill="${INK}"/><circle cx="114" cy="117" r="5.5" fill="${INK}"/><path d="M65 114a14 14 0 0 1 28 0zM107 112a14 14 0 0 1 28 4z" fill="#ee9f78"/><path d="M65 114h28M107 112l28 4" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
     somn: `<path d="M70 113q10 9 20 0M110 113q10 9 20 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
   };
+  OCHI.ars = OCHI.mirat;
   const SPR = {
-    sever: 'M62 96l30 9M138 96l-30 9', mirat: 'M62 95q15-14 30-3M108 92q15-11 30 3', beat: 'M62 98q14-8 30 2M108 92q14-8 30 4', somn: 'M66 101q12-5 24 1M110 102q12-6 24-1'
+    sever: 'M62 96l30 9M138 96l-30 9', mirat: 'M62 95q15-14 30-3M108 92q15-11 30 3', ars: 'M62 95q15-14 30-3M108 92q15-11 30 3', beat: 'M62 98q14-8 30 2M108 92q14-8 30 4', somn: 'M66 101q12-5 24 1M110 102q12-6 24-1'
   };
   const GURA = {
     bucuros: '<path d="M84 160q16 24 32 0z" fill="#7a0b2c"/><path d="M90 168q10 8 20 0-10-5-20 0z" fill="#ff8d9f"/>',
@@ -25,7 +26,7 @@ const boier = (() => {
   function cap(stare) {
     const rosu = stare === 'beat';
     return `<path d="M58 100c0 52 18 76 42 76s42-24 42-76z" fill="#ffc49b"/><path d="M112 100h30c0 52-18 76-42 76 18-18 16-50 12-76z" fill="#ee9f78"/>
-      ${GURA[stare] || '<ellipse class="gura" cx="100" cy="163" rx="9" ry="6" fill="#7a0b2c"/>'}
+      ${stare === 'ars' ? `<path d="M58 100c0 52 18 76 42 76s42-24 42-76z" fill="${N}" opacity=".72"/><path d="M62 2q-16-14 0-28t0-28M108-8q-16-14 0-28t0-28M150 6q-14-12 0-24t0-24" fill="none" stroke="#fff0e8" stroke-width="8" stroke-linecap="round" opacity=".7"/>` : ''}${GURA[stare === 'ars' ? 'mirat' : stare] || '<ellipse class="gura" cx="100" cy="163" rx="9" ry="6" fill="#7a0b2c"/>'}
       <circle cx="67" cy="135" r="12" fill="#ff6a5c" opacity="${rosu ? 1 : .7}"/><circle cx="133" cy="135" r="12" fill="#e8483f" opacity="${rosu ? 1 : .7}"/>
       <g ${rosu ? 'transform="rotate(-11 100 95)"' : ''}><path d="M36 98C2 60 34 14 100 12c66 2 98 48 64 86-40-16-88-16-128 0z" fill="#4a1526"/><path d="M130 17c44 14 60 50 34 81-14-6-28-9-42-11 20-22 22-48 8-70z" fill="${N}"/>
       <path d="M44 62l10-12M62 40l12-9M52 80l8-14M84 34l14-5M78 62l10-12M104 52l12-6" stroke="#7d3348" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="12" r="11" fill="#ffd93b"/></g>

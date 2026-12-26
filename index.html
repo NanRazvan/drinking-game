@@ -158,6 +158,11 @@
     </section>
     <section>
       <h2>Ce cărți împart?</h2>
+      <p>Le recunoști din orice colț al mesei, fără să citești. Atinge-le ca să le auzi.</p>
+      <div id="legenda">
+        <button type="button" id="l-bun"><b>Deschisă la culoare</b><span>Stați liniștiți, fără grabă. Se aude un dop.</span></button>
+        <button type="button" id="l-rau"><b>Neagră, cu dungi</b><span>Atenție toată masa: ceas, bombă, sticlă. Se aude alarma.</span></button>
+      </div>
       <div id="packs"></div>
     </section>
     <section>
@@ -186,6 +191,7 @@
     <svg id="scena" viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <pattern id="p-masa" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 0h56v56H0z" fill="#c21f48"/><path d="M0 0h28v56H0z" fill="#9d1238" opacity=".55"/><path d="M0 0h56v28H0z" fill="#9d1238" opacity=".55"/></pattern>
+        <pattern id="p-dungi" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h34v34H0z" fill="#17060d"/><path d="M0 0h17v34H0z" fill="#ffd93b"/></pattern>
         <g id="d-st"><path d="M12 0h12v24c0 8 10 12 10 24v48H2V48c0-12 10-16 10-24z"/><path d="M5 56h26v22H5z" fill="#fff0e8" opacity=".85"/></g>
         <g id="d-rot"><path d="M14 0h12v36c18 6 24 22 14 60H0c-10-38-4-54 14-60z"/><circle cx="20" cy="66" r="11" fill="#ffd93b" opacity=".9"/></g>
         <g id="d-inalt"><path d="M10 0h10v40l6 14v42H4V54l6-14z"/><path d="M4 62h22v8H4z" fill="#fff0e8" opacity=".7"/></g>
@@ -212,6 +218,8 @@
         <button type="button" id="b-laws" class="round" aria-label="Legi în vigoare"><svg viewBox="0 0 200 200"><use href="#s-sul"/></svg><i id="n-laws"></i></button>
       </nav>
     </div>
+    <svg id="rama" aria-hidden="true"><rect class="dungi" pathLength="100"/><rect class="timp" pathLength="100"/><rect class="puls" pathLength="100"/></svg>
+    <div id="semnal" aria-hidden="true"></div>
   </div>
 </main>
 

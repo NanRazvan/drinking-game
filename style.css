@@ -68,6 +68,11 @@ textarea{width:100%;min-height:48px;padding:10px 16px;border:0;border-radius:14p
 .ico svg,.round svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ico:disabled{opacity:.25}
 .ico:active{background:#fff2}
+#legenda{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+#legenda button{padding:14px 16px;border-radius:18px;text-align:start;display:grid;gap:6px;align-content:start;line-height:1.3;font-size:14px;background:var(--spuma);color:var(--cerneala);border:8px solid var(--spuma)}
+#legenda b{font:900 20px/1.05 Sansita,serif}
+#legenda #l-rau{color:var(--spuma);border-color:#0000;background:linear-gradient(#17060d,#17060d) padding-box,repeating-linear-gradient(-45deg,#ffd93b 0 12px,#17060d 12px 24px) border-box}
+#legenda button:active{transform:scale(.97)}
 #packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 #packs button{position:relative;display:grid;grid-template-rows:86px auto auto;gap:2px;padding:14px;border-radius:18px;text-align:start;background:var(--k);color:var(--cerneala);transition:transform .12s;align-content:start;line-height:1.25}
 #packs button:last-child:nth-child(odd){grid-column:1/-1}
@@ -118,14 +123,15 @@ body.play{overflow:hidden;position:fixed;inset:0;height:auto}
 #table{position:absolute;inset:0;overflow:hidden;background:#5a0a24;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #rot{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
 #scena{position:absolute;inset:0;width:100%;height:100%}
-#felt{position:absolute;inset:max(var(--t),4px) var(--r) max(var(--b),4px) var(--l)}
-.culcat #felt{inset:max(var(--r),4px) var(--b) max(var(--l),4px) var(--t)}
+#felt{position:absolute;inset:max(var(--t),8px) max(var(--r),10px) max(var(--b),8px) max(var(--l),10px)}
+.culcat #felt{inset:max(var(--r),8px) max(var(--b),10px) max(var(--l),8px) max(var(--t),10px)}
 #felt{cursor:pointer}
 #felt>*{position:absolute}
 #gm{pointer-events:none;transition:left .5s cubic-bezier(.3,1.2,.4,1),top .5s cubic-bezier(.3,1.2,.4,1),width .5s,height .5s}
 .pe-carte #gm{z-index:3}
 #zice{z-index:4;pointer-events:none;max-height:100%}
 #zice.mult{font-size:22px;padding:14px 20px}
+#zice.nr.fuga{background:#ff3b30;color:#fff}
 #zice.nr{font:900 var(--nr,62px)/1 Sansita,serif;min-width:1.9em;text-align:center;padding:4px 18px 10px;font-variant-numeric:tabular-nums}
 #zice.pop{animation:pop .3s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -149,8 +155,8 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 
 /* Cartea deschisă */
 .k-bea{--k:#ffcf24}.k-toti{--k:#ff7d45}.k-adevar{--k:#5fb8ff}.k-curaj{--k:#a98cff}.k-duel{--k:#ff86b8}.k-lege{--k:#35c79b}.k-virus{--k:#b9d934}
-.k-joc,.k-ceas,.k-bomba,.k-cartof,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff5f63}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
-#packs .k-propria{--k:#fff0e8}
+.k-joc,.k-ceas,.k-bomba,.k-cartof,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff79b4}.k-rau{--k:#d3142f}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
+#packs .k-propria{--k:#fff0e8}#packs .k-duel{--k:#ff9a5c}
 #flood,#flood0{inset:-80px;pointer-events:none;background:var(--k,#0000);opacity:0;z-index:2}
 #open,.pleaca{z-index:3}
 .pleaca{pointer-events:none}
@@ -184,9 +190,36 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 .act .go{flex:1;max-width:280px}
 .act .go:active{transform:scale(.96)}
 /* Mini-jocuri */
-.boom{background:#e8264a;color:#fff}
-.boom~#sfat{color:#fff}
-#flood.boom{background:#7a0b2c}
+/* Cărți periculoase: negre, pe roșu, cu dungi pe toată marginea ecranului */
+.front.rau{background:#17060d;color:var(--spuma);box-shadow:0 8px 0 #2b0a1680}
+.rau .txt p b{color:var(--lamaie)}
+.rau .cerc{background:var(--spuma);border-radius:22px}
+.pericol #sfat:not(.plin){color:var(--spuma)}
+.flip>.back.rau::before{background:repeating-linear-gradient(-45deg,#ffd93b 0 22px,#17060d 22px 44px)}
+#rama{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;transition:opacity .25s}
+.pericol #rama{opacity:1}
+#rama rect{fill:none;stroke-width:14}
+#rama .dungi{stroke:url(#p-dungi)}
+#rama .timp{stroke:var(--spuma);stroke-width:15;stroke-dasharray:100 100;stroke-dashoffset:-100}
+#rama .timp.fuga{stroke:#ff3b30}
+#rama .puls{stroke:#ffd93b;stroke-width:44;opacity:0}
+
+/* Semnale pe tot ecranul: se înțeleg din orice parte a mesei */
+#semnal{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+#semnal>*{position:absolute;left:50%;top:50%}
+#semnal .val{width:var(--m);height:var(--m);margin:calc(var(--m)/-2);background:#17060d;opacity:.55;border-radius:50%}
+#semnal .inel{width:40px;height:40px;margin:-20px;border-radius:50%;border:4px solid var(--lamaie)}
+#semnal .disc{width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--lamaie);box-shadow:0 0 0 12px #17060d;display:grid;place-items:center}
+#semnal .disc svg{width:74%;height:74%;overflow:visible}
+#semnal .stea{width:var(--m);height:var(--m);margin:calc(var(--m)/-2)}
+#semnal .strigat{width:0;height:0}
+#semnal .strigat b{position:absolute;white-space:nowrap;font:900 var(--f)/1 Sansita,Georgia,serif;color:#17060d;transform:translate(-50%,-50%) rotate(var(--u))}
+#semnal .mijloc{width:calc(var(--d)*.62);height:calc(var(--d)*.62);margin:calc(var(--d)*-.31)}
+#semnal .mijloc svg{width:100%;height:100%;overflow:hidden}
+#semnal .bucata{width:46px;height:46px;margin:-23px}
+#semnal .alb{inset:0;left:0;top:0;background:#fff}
+.boom.front{background:#e8264a;color:#fff}
+#flood.boom{background:#4d0519}
 #bottle{width:0;height:0;position:absolute}
 #bottle svg{position:absolute;overflow:visible}
 

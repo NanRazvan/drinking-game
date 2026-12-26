@@ -15,6 +15,10 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 - Să scrie ce înseamnă Lejer, Normal și Zdravăn.
 - **Paharnicul e game master:** împarte, toarnă, comentează, numără și arbitrează.
 
+- **Cărțile se recunosc fără să le citești:** cele liniștite au aspectul și sunetele lor, cele periculoase pe ale lor.
+- **Bomba nu își schimbă textul** când pornește. Pornirea, explozia și sfârșitul timpului se văd și se aud din orice parte a mesei.
+- Fără avans automat și fără citit cu voce tare: lumea mai stă la bârfă între ture.
+
 ## Ce am luat de la fiecare
 
 | Joc | Ideea | La noi |
@@ -43,12 +47,25 @@ La fiecare 15 cărți vine o pauză de apă.
 
 Pachetul „Cu mâna pe telefon” (dueluri, cartof fierbinte, degetul) e oprit din start, fiindcă trebuie să ajungeți toți la telefon.
 
+## Cum recunoști cărțile
+
+| | Liniștite | Periculoase |
+|---|---|---|
+| Ce sunt | Bei, împarți, răspunzi, legi | Orice are cronometru, bombă, sticlă, duel |
+| Cum arată | Carte deschisă la culoare, fundal în culoarea pachetului | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
+| Cum se aude | Dop, clinchet, ciocan, tobă, după felul cărții | Alarmă |
+
+- **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
+- **Cronometru:** marginea ecranului se golește pe măsură ce trece timpul, roșie pe ultimele 5 secunde. La final, „STOP!” scris spre toate cele patru părți.
+- **Bombă:** fitilul sfârâie, marginea bate în ritmul ticăitului, apoi „BUM!” spre toate cele patru părți. Cartea de dedesubt rămâne aceeași.
+- Marginea bate de cel mult 2-3 ori pe secundă, ca să nu deranjeze ochii sensibili.
+
 ## Ecran complet
 
 - **iPhone:** Safari și Chrome nu lasă o pagină să-și ascundă bara. Merge doar de pe ecranul principal: Partajare (în Safari nou, sub butonul cu trei puncte) → „Adaugă la ecranul principal”, apoi deschizi jocul de pe iconiță. Merge și fără internet.
 - **Android:** ecranul complet pornește singur la „Împarte cărțile”. Se poate și instala, din meniul Chrome.
 
-De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze.
+De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze. În locul vibrației, jocul bâzâie în boxă. Pe Android vibrează.
 
 ## Tehnologii
 

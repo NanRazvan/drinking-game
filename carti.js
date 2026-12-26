@@ -111,12 +111,11 @@ serie([
   'mărci de mașini', 'lucruri din frigider', 'ce găsești într-o geantă', 'cuvinte care apar în manele', 'orașe din România',
   'lucruri pe care le zice bunica', 'cocktailuri și băuturi', 'mâncăruri de la nuntă', 'scuze ca să nu ieși din casă',
   'motive să întârzii', 'personaje din desene animate', 'lucruri care miros urât'
-], x => carte('jocuri', 'bomba', 'Bomba', `Pe rând, spre stânga: ${x}. Fără repetiții. La cine explodează bea {3}.`,
-  { joc: 'bomba', tema: x[0].toUpperCase() + x.slice(1), final: 'Cine avea rândul bea {3}.' }));
+], x => carte('jocuri', 'bomba', x[0].toUpperCase() + x.slice(1), 'Bombă! Fiecare zice câte un exemplu, pe rând, spre stânga, fără repetiții. La cine explodează bea {3}.', { joc: 'bomba' }));
 
 for (let i = 0; i < 4; i++)
   carte('atins', 'cartof', 'Cartoful fierbinte', 'Ia telefonul în mână. Faci ce scrie, atingi ecranul și îl dai în stânga. La cine se frige cartoful bea {3}.',
-    { joc: 'cartof', final: 'Cine ține telefonul bea {3}.' });
+    { joc: 'cartof', final: 'S-a fript! Cine ține telefonul bea {3}.' });
 
 carte('jocuri', 'sticla', 'Sticla', 'Învârt sticla. Spre cine arată bea {3}.', { joc: 'sticla', final: 'Spre cine arată sticla bea {3}.' });
 carte('jocuri', 'sticla', 'Sticla darnică', 'Învârt sticla. Spre cine arată împarte {4}.', { joc: 'sticla', final: 'Spre cine arată sticla împarte {4}.' });
@@ -260,8 +259,8 @@ const REPLICI = {
   lege: ['Așa poruncesc eu!', 'De azi, asta e legea.', 'Scris, semnat, băut.'],
   virus: ['Hopa, molipsitor.', 'Pentru asta nu am leac. Am vin.', 'Se ia prin ciocnit.'],
   joc: ['Asta îmi place.', 'Atenție, mă uit la voi.', 'Cine greșește știe ce urmează.'],
-  ceas: ['Număr eu. Repede!', 'Timpul curge ca berea.', 'Gata? Eu sunt gata.'],
-  bomba: ['Țineți voi, eu plec!', 'Nu eu am aprins-o.', 'Repede, repede!'],
+  ceas: ['Pregătește-te, acuș dau startul.', 'Citește repede. Pornesc ceasul.', 'Gata? Eu sunt gata.'],
+  bomba: ['Citiți repede, că o aprind!', 'Pregătiți-vă. Eu plec.', 'Cine începe? Acuș o aprind.'],
   cartof: ['Frige! Ia-l tu!', 'Abia l-am scos din cuptor.'],
   degete: ['Aleg eu. Fără supărare.', 'Să văd degetele.'],
   picant: ['Vai, vai, vai.', 'Eu mă uit în altă parte.', 'Acum devine interesant.'],
