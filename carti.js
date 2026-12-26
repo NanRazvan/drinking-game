@@ -9,7 +9,8 @@
 //   Opțiuni:
 //     poz: 'fata'   {p} e mereu cine stă în față
 //     min: 3        apare doar de la 3 oameni în sus
-//     sec: 15       cronometru de 15 secunde
+//     sec: 15       cronometru de 15 secunde; pornește la butonul Start
+//     singur: true  cronometrul pornește singur, după ce apucați să citiți (la întrebările rapide)
 //     ture: 2       cartea devine lege și ține 2 ture întregi
 //     lege: '...'   cum scrie legea în listă, unde nu se mai știe cine e „tu”
 //     joc: '...'    mini-joc, pornește singur: bomba, cartof, sticla, reflex, halba, degete
@@ -103,7 +104,7 @@ serie([
   [10, '5 mărci de bere'], [15, '7 județe din România'], [20, '10 capitale europene'], [12, '5 feluri de brânză'],
   [15, '6 feluri de ciorbă sau supă'], [15, '5 filme românești'], [15, '4 cuvinte care rimează cu „pahar”'],
   [10, '3 poezii de Eminescu'], [12, '6 lucruri care se găsesc la piață'], [15, '5 trupe românești']
-], ([sec, x]) => carte('jocuri', 'ceas', 'Contra cronometru', `Numește ${x}. Eu număr. Nu reușești la timp, bei {3}.`, { sec }));
+], ([sec, x]) => carte('jocuri', 'ceas', 'Contra cronometru', `Numește ${x}. Eu număr. Nu reușești la timp, bei {3}.`, { sec, singur: true }));
 carte('jocuri', 'ceas', 'Față de piatră', 'Ții o față serioasă 30 de secunde. Ceilalți fac orice, dar fără să te atingă. Dacă râzi, bei {3}.', { sec: 30 });
 carte('jocuri', 'ceas', 'Fără ăăă', 'Vorbești 30 de secunde despre castraveți. Fără „ăăă” și fără pauze, altfel bei {3}.', { sec: 30 });
 
@@ -259,6 +260,7 @@ const REPLICI = {
   lege: ['Așa poruncesc eu!', 'De azi, asta e legea.', 'Scris, semnat, băut.'],
   virus: ['Hopa, molipsitor.', 'Pentru asta nu am leac. Am vin.', 'Se ia prin ciocnit.'],
   joc: ['Asta îmi place.', 'Atenție, mă uit la voi.', 'Cine greșește știe ce urmează.'],
+  asteapta: ['Luați-vă timp. Pornesc când ziceți voi.', 'Zi când ești gata.', 'Pregătiți-vă, eu aștept.', 'Apasă Start și încep să număr.'],
   ceas: ['Pregătește-te, acuș dau startul.', 'Citește repede. Pornesc ceasul.', 'Gata? Eu sunt gata.'],
   bomba: ['Citiți repede, că o aprind!', 'Pregătiți-vă. Eu plec.', 'Cine începe? Acuș o aprind.'],
   cartof: ['Frige! Ia-l tu!', 'Abia l-am scos din cuptor.'],

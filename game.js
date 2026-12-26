@@ -348,6 +348,7 @@ function sfatLoc() {
 $('sfat').append(line('M9 11V5a2 2 0 0 1 4 0v6l5 1.5c1.5.5 2 1.500 1.700 3L18.500 21H11l-5-6c-.8-1 .6-2.600 1.800-1.800L9 14z'), h('span', {}, 'Atinge oriunde pentru următoarea carte'));
 
 function inainte(slot) {
+  if (laAtingere) return laAtingere();
   if (busy || ocupat || performance.now() < liberLa) return;
   if (privesc) { privesc = false; return arata(S.game.open); }
   let gata = [];
@@ -364,19 +365,20 @@ function incheie() { // cartea de pe masă s-a jucat: numără tura și expiră 
 }
 felt.addEventListener('click', e => {
   if (e.target.closest('nav,.foaie,.half')) return;
-  if (laAtingere) return laAtingere();
   const b = e.target.closest('.slot'); inainte(b ? slots.find(s => s.b === b) : undefined);
 });
 addEventListener('keydown', e => { if (!$('table').hidden && !e.repeat && [' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest?.('nav,.foaie')) { e.preventDefault(); inainte(); } });
 
 /* ---------- Cartea deschisă ---------- */
 const pericol = c => !!(c.joc || c.sec); // cu ceas sau cu risc: toată masa trebuie să fie atentă
+const cuStart = c => c.sec && !c.singur && !privesc; // cineva se pregătește: ceasul așteaptă
 function front(c, l) {
   const doze = [...new Set((c.d.match(/\{\d\}/g) || []))], m = doze.length === 1 ? cate(+doze[0][1]) : 0;
   const halbe = m ? h('div', { class: 'halbe' }, Array.from({ length: m }, (_, i) => { const x = icon('halba'); x.style.animationDelay = .55 + i * .22 + 's'; return x; })) : null;
-  return h('div', { class: 'front' + (pericol(c) ? ' rau' : '') },
+  return h('div', { class: 'front' + (pericol(c) ? ' rau' : '') + (cuStart(c) ? ' cu-start' : '') },
     h('div', { class: 'txt' }, h('h2', {}, c.t), h('p', {}, rich(c.d, l)), c.ture ? h('small', {}, c.ture === 1 ? 'Ține o tură' : `Ține ${c.ture} ture`) : null),
-    l || halbe ? h('div', { class: 'lat' }, l ? cerc(l) : null, halbe) : null);
+    l || halbe ? h('div', { class: 'lat' }, l ? cerc(l) : null, halbe) : null,
+    cuStart(c) ? h('div', { class: 'act' }, h('button', { type: 'button', class: 'start' }, line('M8 5l11 7-11 7z'), `Start ${c.sec} s`), btn('sari', 'Altă carte', e => { e.stopPropagation(); if (busy) return; laAtingere = null; ocupat = false; liberLa = 0; inainte(); })) : null);
 }
 function placeCard() {
   const el = $('open'), { W, H, gw } = D, x = gw + 12, w = Math.min(W - x - 14, 760), ht = Math.min(H - 22, 480);
@@ -412,7 +414,10 @@ async function arata(o, from, gata = []) {
   }
   el.replaceChildren(h('div', { class: 'flip' }, front(c, o.l), back(rau))); placeCard();
   mod('carte', POZA[c.tip]);
-  zi(gata.length ? `${gata.length > 1 ? 'S-au terminat' : 'S-a terminat'}: ${gata.join(', ')}.` : pick(REPLICI[c.tip]));
+  const start = async () => { // textul rămâne pe loc, dispar doar butoanele
+    laAtingere = null; ocupat = true; el.querySelector('.act')?.remove(); await semnal('ceas'); if (id !== live) return; libere(400); numara(c.sec);
+  };
+  zi(gata.length ? `${gata.length > 1 ? 'S-au terminat' : 'S-a terminat'}: ${gata.join(', ')}.` : pick(REPLICI[cuStart(c) ? 'asteapta' : c.tip]));
   const flip = el.firstChild, w = el.clientWidth, ht = el.clientHeight, sx = from ? from.ch / w : .3, sy = from ? from.cw / ht : .3;
   await Promise.all([
     anim(el, [{ transform: `translate(${x - D.cx - w / 2}px,${y - D.cy - ht / 2}px) rotate(${90 + (from ? from.j : -20)}deg) scale(${sx},${sy})` }, { transform: 'translate(0px,0px) rotate(0deg) scale(1,1)' }], 600),
@@ -423,7 +428,8 @@ async function arata(o, from, gata = []) {
   busy = false;
   if (privesc) return libere(300);
   if (c.joc) { ocupat = true; later(() => ({ bomba, cartof })[c.joc](el, c), citire(c)); return; }
-  if (c.sec) later(async () => { ocupat = true; await semnal('ceas'); if (id !== live) return; libere(400); numara(c.sec); }, citire(c));
+  if (cuStart(c)) { ocupat = true; later(() => { laAtingere = start; }, 400); return; } // Start sau oriunde pe ecran
+  if (c.sec) later(start, citire(c));
   libere(700); if (!c.sec) pandeste();
 }
 function numara(sec) { // Paharnicul numără în balon, iar marginea ecranului se golește, să se vadă din orice parte

@@ -17,6 +17,7 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 
 - **Cărțile se recunosc fără să le citești:** cele liniștite au aspectul și sunetele lor, cele periculoase pe ale lor.
 - **Bomba nu își schimbă textul** când pornește. Pornirea, explozia și sfârșitul timpului se văd și se aud din orice parte a mesei.
+- **Buton de Start** la cărțile cu cronometru unde cineva are nevoie de timp să se pregătească.
 - Fără avans automat și fără citit cu voce tare: lumea mai stă la bârfă între ture.
 
 ## Ce am luat de la fiecare
@@ -34,7 +35,8 @@ Textele, desenele și numele sunt originale.
 1. Alegi câți sunteți, cât de tare să toarne și ce cărți intră. Alegerile rămân ținute minte.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
 3. O atingere oriunde aduce cartea următoare. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
-4. Cronometrul, bomba și sticla pornesc singure, după ce apucați să citiți.
+4. Bomba, sticla și întrebările rapide pornesc singure, după ce apucați să citiți.
+5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
 
 Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins cineva din greșeală) și legile în vigoare.
 La fiecare 15 cărți vine o pauză de apă.
