@@ -26,7 +26,7 @@ const PACHETE = [
   { id: 'miza', tip: 'shot', nume: 'Miză mare', despre: 'Shoturi, dai sau iei, zaruri, roata. La hardcore și „cap la pahar”.' },
   { id: 'adevar', tip: 'adevar', nume: 'Adevăruri', despre: 'Primești o întrebare. Răspunzi sincer sau bei.' },
   { id: 'curaj', tip: 'curaj', nume: 'Provocări', despre: 'Imitații, toasturi, dans fără muzică. O faci sau bei.' },
-  { id: 'haos', tip: 'lege', nume: 'Legi și viruși', despre: 'Reguli care rămân câteva ture. Cine uită de ele bea.' },
+  { id: 'haos', tip: 'lege', nume: 'Legi și boli', despre: 'Reguli care rămân câteva ture. Cine uită de ele bea.' },
   { id: 'picant', tip: 'picant', nume: 'Picant', despre: 'Flirt și povești de cuplu. Pentru când vă știți bine.' }
 ];
 
@@ -258,7 +258,7 @@ carte('curaj', 'curaj', 'Dublajul', 'Alegi doi oameni de la masă și le faci du
 carte('curaj', 'curaj', 'La ordin', 'Faci ce îți cere {p}, cât timp nu te ridici de pe scaun. Altfel bei {3}.', { g: 3 });
 carte('curaj', 'curaj', 'Persoana a treia', 'Vorbești despre tine la persoana a treia. De câte ori uiți, bei {1}.', { ture: 1, lege: 'Cine a tras cartea vorbește despre sine la persoana a treia. De câte ori uită, bea {1}.' });
 
-/* ---------- Legi și viruși ---------- */
+/* ---------- Legi și boli ---------- */
 carte('haos', 'lege', 'Fără nume', 'Nimeni nu mai spune pe nume nimănui. Cine greșește bea {1}.', { ture: 3 });
 carte('haos', 'lege', 'Mâna stângă', 'Toată lumea bea doar cu stânga. Cine uită mai bea {1}.', { ture: 3 });
 carte('haos', 'lege', 'Fără da și nu', 'Nu se mai zice „da” și „nu”. Cine greșește bea {1}.', { ture: 2 });
@@ -272,12 +272,12 @@ carte('haos', 'lege', 'Legea ta', 'Inventezi o lege pentru toată masa. Cine o �
 carte('haos', 'lege', 'Frați de pahar', 'Tu și {p} sunteți legați: când bea unul, bea și celălalt.', { ture: 2, min: 3, lege: 'Când bea un frate de pahar, bea și celălalt.' });
 carte('haos', 'lege', 'Ucenicul', 'O tură întreagă torni tu pentru toată lumea. Eu mă odihnesc.', { ture: 1, lege: 'Ucenicul toarnă pentru toată lumea.' });
 carte('haos', 'lege', 'Amnistie', 'Iert pe toată lumea. Toate legile de pe masă cad. Ciocniți și beți câte {1}.', { amnistie: true });
-carte('haos', 'virus', 'Virusul ardelenesc', '{P} vorbește doar cu accent ardelenesc. Când uită, bea {1}.', { ture: 2, lege: 'Cine are virusul vorbește doar cu accent ardelenesc. Când uită, bea {1}.' });
-carte('haos', 'virus', 'Virusul ecou', '{P} repetă ultimul cuvânt din tot ce spui tu. Când uită, bea {1}.', { ture: 1, lege: 'Ecoul repetă ultimul cuvânt al celui care a tras cartea. Când uită, bea {1}.' });
-carte('haos', 'virus', 'Virusul politicos', '{P} face un compliment înainte să vorbească. Când uită, bea {1}.', { ture: 2, lege: 'Cine are virusul face un compliment înainte să vorbească. Când uită, bea {1}.' });
-carte('haos', 'virus', 'Virusul șoptit', '{P} are voie doar să șoptească. Când uită, bea {1}.', { ture: 1, lege: 'Cine are virusul doar șoptește. Când uită, bea {1}.' });
-carte('haos', 'virus', 'Virusul pisicii', 'Miauni de câte ori bea cineva. Când uiți, bei {1}.', { ture: 1, lege: 'Pisica miaună de câte ori bea cineva. Când uită, bea {1}.' });
-carte('haos', 'virus', 'Virusul maneaua', 'Termini fiecare frază cu „viața mea”. Când uiți, bei {1}.', { ture: 1, lege: 'Cine are virusul termină fiecare frază cu „viața mea”. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala ardelenească', '{P} vorbește doar cu accent ardelenesc. Când uită, bea {1}.', { ture: 2, lege: 'Cine are boala vorbește doar cu accent ardelenesc. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala ecoului', '{P} repetă ultimul cuvânt din tot ce spui tu. Când uită, bea {1}.', { ture: 1, lege: 'Ecoul repetă ultimul cuvânt al celui care a tras cartea. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala politeții', '{P} face un compliment înainte să vorbească. Când uită, bea {1}.', { ture: 2, lege: 'Cine are boala face un compliment înainte să vorbească. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala șoaptei', '{P} are voie doar să șoptească. Când uită, bea {1}.', { ture: 1, lege: 'Cine are boala doar șoptește. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala pisicii', 'Miauni de câte ori bea cineva. Când uiți, bei {1}.', { ture: 1, lege: 'Pisica miaună de câte ori bea cineva. Când uită, bea {1}.' });
+carte('haos', 'virus', 'Boala manelei', 'Termini fiecare frază cu „viața mea”. Când uiți, bei {1}.', { ture: 1, lege: 'Cine are boala termină fiecare frază cu „viața mea”. Când uită, bea {1}.' });
 
 /* ---------- Picant ---------- */
 serie([
