@@ -2,24 +2,28 @@
 //
 // carte(pachet, tip, titlu, text, opțiuni)
 //   În text:
-//     {1} {2} {3}  câte guri se beau ("o gură", "2 guri"); se schimbă după „Cât de tare să torn?”
+//     {1} {2} {3}  miză mică, medie, mare. Câte guri înseamnă depinde de nivel și de greutatea cărții (vezi GURI)
+//     un shot, cap la pahar   se scriu ca atare; cărțile astea sunt automat „periculoase”
 //     {p}          cineva din cerc, la întâmplare: "persoana din fața ta", "a doua persoană din dreapta"
 //     {P}          la fel, cu literă mare, pentru început de propoziție
 //     {pd}         la fel, cui?: "persoanei din fața ta", "celei de-a doua persoane din dreapta"
 //   Opțiuni:
+//     g: 1, 2, 3    greutatea: 1 scurtă, 2 durează, 3 grea sau interesantă. Fără g, se ia din pachet (vezi GREUTATE)
+//     niv: 1        apare de la Casual în sus; niv: 2 doar la Suceava hardcore
 //     poz: 'fata'   {p} e mereu cine stă în față
 //     min: 3        apare doar de la 3 oameni în sus
 //     sec: 15       cronometru de 15 secunde; pornește la butonul Start
 //     singur: true  cronometrul pornește singur, după ce apucați să citiți (la întrebările rapide)
 //     ture: 2       cartea devine lege și ține 2 ture întregi
 //     lege: '...'   cum scrie legea în listă, unde nu se mai știe cine e „tu”
-//     joc: '...'    mini-joc, pornește singur: bomba, cartof, sticla, reflex, halba, degete
+//     joc: '...'    mini-joc, pornește singur: bomba, cartof, sticla, reflex, halba, degete, moneda, zar, roata
 //     final: '...'  ce scrie când se termină mini-jocul
 
 const PACHETE = [
   { id: 'clasic', tip: 'bea', nume: 'Încălzire', despre: 'Bei, împarți, arăți cu degetul. Bun de început, merge cu oricine.' },
   { id: 'jocuri', tip: 'joc', nume: 'Jocuri', despre: 'Bombă, sticlă, cronometru, fazan. Pornesc singure, voi doar jucați.' },
   { id: 'atins', tip: 'duel', nume: 'Cu mâna pe telefon', despre: 'Dueluri pe ecran, cartof fierbinte, degetul. Doar dacă ajungeți toți la telefon.' },
+  { id: 'miza', tip: 'shot', nume: 'Miză mare', despre: 'Shoturi, dai sau iei, zaruri, roata. La hardcore și „cap la pahar”.' },
   { id: 'adevar', tip: 'adevar', nume: 'Adevăruri', despre: 'Primești o întrebare. Răspunzi sincer sau bei.' },
   { id: 'curaj', tip: 'curaj', nume: 'Provocări', despre: 'Imitații, toasturi, dans fără muzică. O faci sau bei.' },
   { id: 'haos', tip: 'lege', nume: 'Legi și viruși', despre: 'Reguli care rămân câteva ture. Cine uită de ele bea.' },
@@ -27,13 +31,22 @@ const PACHETE = [
 ];
 
 const NIVELURI = [
-  { nume: 'Lejer', stare: 'calm', despre: 'Cel mult 2 guri pe carte. Pentru începutul serii sau dacă aveți tărie în pahar.' },
-  { nume: 'Normal', stare: 'clip', despre: 'De obicei 2 sau 3 guri pe carte. Gândit pentru bere și vin.' },
-  { nume: 'Zdravăn', stare: 'beat', despre: 'O gură în plus la fiecare carte. Doar cu bere și cu apă pe masă.' }
+  { nume: 'Jucăm cu fete', stare: 'calm', despre: 'Între 1 și 4 guri pe carte. Ritm lejer, fără shoturi.' },
+  { nume: 'Casual drinking', stare: 'clip', despre: 'Cărțile scurte au 2-4 guri, cele lungi 5, cele grele 6. Apar și shoturi.' },
+  { nume: 'Suceava hardcore', stare: 'beat', despre: 'De la 3 la 10 guri, shoturi și „cap la pahar”. Doar cu bere sau vin în pahar.' }
 ];
+// Câte guri înseamnă {1} {2} {3} {4}, pe nivel și pe greutatea cărții. La fiecare tragere mai variază cu o gură, între min și max
+const GURI = [
+  { 1: [1, 2, 3, 4], 2: [1, 2, 3, 4], 3: [1, 2, 3, 4] },
+  { 1: [2, 3, 4, 4], 2: [2, 4, 5, 5], 3: [3, 5, 6, 6], min: { 1: 2, 2: 2, 3: 3 }, max: { 1: 4, 2: 5, 3: 6 } },
+  { 1: [3, 4, 5, 6], 2: [3, 6, 7, 8], 3: [4, 8, 9, 10], min: { 1: 3, 2: 3, 3: 4 }, max: { 1: 6, 2: 8, 3: 10 } }
+];
+const APA_LA = [15, 12, 10];    // pauza de apă, la câte cărți
+const PAUZA_TARE = [0, 5, 3];   // câte cărți trec cel puțin între două shoturi sau „cap la pahar”
 
 const CARTI = [];
-const carte = (p, tip, t, d, o) => CARTI.push({ p, tip, t, d, ...o });
+const GREUTATE = { clasic: 1, jocuri: 2, atins: 2, miza: 3, adevar: 2, curaj: 2, haos: 1, picant: 2 };
+const carte = (p, tip, t, d, o) => CARTI.push({ p, tip, t, d, g: GREUTATE[p], ...o });
 const serie = (lista, fa) => lista.forEach(fa);
 
 /* ---------- Încălzire ---------- */
@@ -49,15 +62,15 @@ carte('clasic', 'bea', 'Delegatul', '{P} hotărăște cine bea {3}. Poți fi chi
 carte('clasic', 'bea', 'Sandviș', 'Persoana din stânga și cea din dreapta ta beau câte {1}. Tu scapi.', { min: 3 });
 carte('clasic', 'bea', 'Jumătate de masă', 'De la tine spre stânga, până la persoana din față, toată lumea bea {1}.', { min: 5 });
 carte('clasic', 'bea', 'Lanțul', 'Bei {1}. Apoi bea {1} {p}, care alege pe altcineva să bea tot {1}.', { min: 3 });
-carte('clasic', 'bea', 'Bancul', 'Spune un banc. Dacă nu râde nimeni, bei {2}. Dacă râde cineva, împarți {3}.');
+carte('clasic', 'bea', 'Bancul', 'Spune un banc. Dacă nu râde nimeni, bei {2}. Dacă râde cineva, împarți {3}.', { g: 2 });
 carte('clasic', 'bea', 'Dobândă', 'Bei {1} acum sau {3} când îți vine rândul iar. Alege.');
-carte('clasic', 'bea', 'Piatră, hârtie, foarfecă', 'Joci cu {p}, două din trei. Cine pierde bea {2}.');
+carte('clasic', 'bea', 'Piatră, hârtie, foarfecă', 'Joci cu {p}, două din trei. Cine pierde bea {2}.', { g: 2 });
 carte('clasic', 'bea', 'Par sau impar', 'Tu și {p} arătați câteva degete deodată. Sumă pară: bei tu {2}. Impară: bea cealaltă persoană.');
 carte('clasic', 'bea', 'Trădare', 'Alegi pe cineva care să bea {2}. Persoana aleasă îți dă înapoi {1}.');
 carte('clasic', 'bea', 'Scutire', 'Azi te iert. Nu bei nimic, ba chiar împarți {2}.');
-carte('clasic', 'bea', 'Ghicitul', 'Te gândești la un număr de la 1 la 10. {P} are o singură încercare. Dacă nimerește, bei {4}. Dacă nu, bea cine a ghicit {1}.');
-carte('clasic', 'bea', 'Avocatul', '{P} are de băut {3}. Ai un minut să convingi masa să ierte pedeapsa.', { min: 3, sec: 60 });
-carte('clasic', 'bea', 'Martorul', '{P} spune ceva adevărat despre tine. Dacă greșește, bea {2}. Dacă nimerește, bei tu.');
+carte('clasic', 'bea', 'Ghicitul', 'Te gândești la un număr de la 1 la 10. {P} are o singură încercare. Dacă nimerește, bei {4}. Dacă nu, bea cine a ghicit {1}.', { g: 2 });
+carte('clasic', 'bea', 'Avocatul', '{P} are de băut {3}. Ai un minut să convingi masa să ierte pedeapsa.', { g: 3, min: 3, sec: 60 });
+carte('clasic', 'bea', 'Martorul', '{P} spune ceva adevărat despre tine. Dacă greșește, bea {2}. Dacă nimerește, bei tu.', { g: 2 });
 
 carte('clasic', 'toti', 'Noroc!', 'Toată lumea ciocnește și bea {1}. Cine nu se uită în ochi când ciocnește mai bea {1}.');
 carte('clasic', 'toti', 'Rândul meu', 'Fac cinste. Toată lumea bea {2}, în cinstea Paharnicului.');
@@ -76,7 +89,7 @@ carte('clasic', 'toti', 'Nasul!', 'Ultima persoană care își atinge nasul bea 
 carte('clasic', 'toti', 'Podeaua e lavă', 'Ultima persoană care ridică picioarele de pe podea bea {2}.', { min: 3 });
 carte('clasic', 'toti', 'Tăcere', 'Liniște totală. Cine vorbește sau râde primul bea {3}.');
 carte('clasic', 'toti', 'Șoferul', 'Cine conduce în seara asta primește aplauze, nu alcool. Restul bea {1}.');
-carte('clasic', 'toti', 'Frați și surori', 'Toată masa: câte o gură pentru fiecare frate sau soră pe care îi ai.');
+carte('clasic', 'toti', 'Frați și surori', 'Toată masa: câte {1} pentru fiecare frate sau soră pe care îi ai.');
 
 serie([
   'să ajungă pe o insulă pustie și să-i placă', 'să plângă la o nuntă', 'să uite unde a parcat',
@@ -105,18 +118,18 @@ serie([
   [15, '6 feluri de ciorbă sau supă'], [15, '5 filme românești'], [15, '4 cuvinte care rimează cu „pahar”'],
   [10, '3 poezii de Eminescu'], [12, '6 lucruri care se găsesc la piață'], [15, '5 trupe românești']
 ], ([sec, x]) => carte('jocuri', 'ceas', 'Contra cronometru', `Numește ${x}. Eu număr. Nu reușești la timp, bei {3}.`, { sec, singur: true }));
-carte('jocuri', 'ceas', 'Față de piatră', 'Ții o față serioasă 30 de secunde. Ceilalți fac orice, dar fără să te atingă. Dacă râzi, bei {3}.', { sec: 30 });
-carte('jocuri', 'ceas', 'Fără ăăă', 'Vorbești 30 de secunde despre castraveți. Fără „ăăă” și fără pauze, altfel bei {3}.', { sec: 30 });
+carte('jocuri', 'ceas', 'Față de piatră', 'Ții o față serioasă 30 de secunde. Ceilalți fac orice, dar fără să te atingă. Dacă râzi, bei {3}.', { g: 3, sec: 30 });
+carte('jocuri', 'ceas', 'Fără ăăă', 'Vorbești 30 de secunde despre castraveți. Fără „ăăă” și fără pauze, altfel bei {3}.', { g: 3, sec: 30 });
 
 serie([
   'mărci de mașini', 'lucruri din frigider', 'ce găsești într-o geantă', 'cuvinte care apar în manele', 'orașe din România',
   'lucruri pe care le zice bunica', 'cocktailuri și băuturi', 'mâncăruri de la nuntă', 'scuze ca să nu ieși din casă',
   'motive să întârzii', 'personaje din desene animate', 'lucruri care miros urât'
-], x => carte('jocuri', 'bomba', x[0].toUpperCase() + x.slice(1), 'Bombă! Fiecare zice câte un exemplu, pe rând, spre stânga, fără repetiții. La cine explodează bea {3}.', { joc: 'bomba' }));
+], x => carte('jocuri', 'bomba', x[0].toUpperCase() + x.slice(1), 'Bombă! Fiecare zice câte un exemplu, pe rând, spre stânga, fără repetiții. La cine explodează bea {3}.', { g: 3, joc: 'bomba' }));
 
 for (let i = 0; i < 4; i++)
   carte('atins', 'cartof', 'Cartoful fierbinte', 'Ia telefonul în mână. Faci ce scrie, atingi ecranul și îl dai în stânga. La cine se frige cartoful bea {3}.',
-    { joc: 'cartof', final: 'S-a fript! Cine ține telefonul bea {3}.' });
+    { g: 3, joc: 'cartof', final: 'S-a fript! Cine ține telefonul bea {3}.' });
 
 carte('jocuri', 'sticla', 'Sticla', 'Învârt sticla. Spre cine arată bea {3}.', { joc: 'sticla', final: 'Spre cine arată sticla bea {3}.' });
 carte('jocuri', 'sticla', 'Sticla darnică', 'Învârt sticla. Spre cine arată împarte {4}.', { joc: 'sticla', final: 'Spre cine arată sticla împarte {4}.' });
@@ -135,7 +148,70 @@ carte('jocuri', 'joc', 'Rima', 'Spui un cuvânt. Pe rând, spre stânga, fiecare
 carte('jocuri', 'joc', 'Povestea', 'Spui un cuvânt. Fiecare repetă tot și mai adaugă unul. Cine greșește bea {2}.');
 carte('jocuri', 'joc', 'Țară, oraș, munte', 'Strigi o literă. Prima persoană care spune o țară, un oraș și un munte cu ea împarte {3}.', { min: 3 });
 carte('jocuri', 'joc', 'Două minciuni', 'Spui trei lucruri despre tine, dintre care unul adevărat. Cine nu-l ghicește bea {1}. Dacă ghicesc toți, bei {3}.');
-carte('jocuri', 'joc', 'Mima', 'Mimezi un film. {P} are 30 de secunde să ghicească. Dacă nu iese, beți câte {2}.', { sec: 30 });
+carte('jocuri', 'joc', 'Mima', 'Mimezi un film. {P} are 30 de secunde să ghicească. Dacă nu iese, beți câte {2}.', { g: 3, sec: 30 });
+
+/* ---------- Miză mare: de la Casual în sus ---------- */
+carte('miza', 'moneda', 'Dai sau iei', 'Arunc moneda. Dacă ies eu, dai un shot cui vrei tu. Dacă iese paharul, îl bei tu.',
+  { niv: 1, joc: 'moneda', fete: [['DAI!', 'Dai un shot cui vrei tu.'], ['IEI!', 'Shotul e al tău. Noroc!']] });
+carte('miza', 'moneda', 'Între voi doi', 'Arunc moneda. Dacă ies eu, bea un shot {p}. Dacă iese paharul, îl bei tu.',
+  { niv: 1, joc: 'moneda', fete: [['SCAPI!', 'Shotul îl bea {p}.'], ['IEI!', 'Shotul e al tău. Noroc!']] });
+carte('miza', 'zar', 'Zarul', 'Arunc zarul. Bei câte guri arată. Dacă iese 1, scapi și împarți 6 guri.', { niv: 1, joc: 'zar' });
+carte('miza', 'zar', 'Zarul altuia', 'Arunc zarul pentru {p}. Atâtea guri bea. Dacă iese 1, le bei tu pe toate 6.', { niv: 1, joc: 'zar', altul: true });
+carte('miza', 'roata', 'Roata Paharnicului', 'Învârt roata pentru tine. Ce iese, aia faci. Fără negocieri.', { niv: 1, joc: 'roata' });
+carte('miza', 'shot', 'Trei din trei', '{P} îți pune trei întrebări despre viața sa. Le știi pe toate: dai un shot. Greșești două: îl bei tu.', { niv: 1 });
+carte('miza', 'shot', 'Pokerul minciunii', 'Spui o poveste despre tine. Masa votează: adevăr sau minciună. Îi păcălești, dai un shot. Te prind, îl bei.', { niv: 1 });
+carte('miza', 'shot', 'Skandenberg', 'Skandenberg cu {p}. Cine pierde bea un shot.', { niv: 1 });
+carte('miza', 'shot', 'Cine clipește', 'Tu și {p} vă uitați în ochi fără să clipiți. Cine clipește primul bea un shot.', { niv: 1 });
+carte('miza', 'shot', 'Moneda în pahar', 'Arunci o monedă într-un pahar gol, de la un metru. Ai trei încercări. Nimerești: dai un shot. Ratezi: îl bei.', { niv: 1 });
+carte('miza', 'shot', 'Notificarea', 'Toată lumea pune telefonul pe masă, cu fața în sus. Prima persoană care primește o notificare bea un shot.', { niv: 1, min: 3 });
+carte('miza', 'shot', 'Duel de rime', 'Masa alege un cuvânt. Tu și {p} ziceți pe rând rime. Cine se blochează bea un shot.', { niv: 1 });
+carte('miza', 'shot', 'Licitația', 'Câte țări zici în 30 de secunde? Licitezi contra {p}. Cine oferă mai mult le și spune. Reușește: dă un shot. Nu: îl bea.', { niv: 1, sec: 30 });
+carte('miza', 'shot', 'Mesajul', '{P} îți scrie un mesaj, iar tu îl trimiți unui prieten, fără explicații. Refuzi: bei un shot.', { niv: 1 });
+carte('miza', 'shot', 'Flotări', 'Faci 15 flotări. Reușești: dai un shot. Nu reușești: îl bei tu.', { niv: 1 });
+carte('miza', 'shot', 'Pe gustate', 'Închizi ochii și guști ce îți dă {p} de pe masă. Ghicești: dai un shot. Nu ghicești: îl bei.', { niv: 1 });
+carte('miza', 'shot', 'Frăția', 'Bei un shot împreună cu {p}, cu brațele încrucișate.', { niv: 1 });
+carte('miza', 'shot', 'Trei la rând', 'Joci piatră, hârtie, foarfecă cu fiecare, spre stânga. Bați trei oameni la rând: dai un shot. Pierzi: îl bei.', { niv: 1, min: 4 });
+carte('miza', 'shot', 'Paharul din mijloc', 'Fiecare toarnă o picătură din băutura lui într-un pahar. {P} aruncă o monedă: cap, îl bei tu; pajură, îl bea {p}. Refuzi: un shot.', { niv: 1, min: 3 });
+// Fără shot, dar cu guri multe
+carte('miza', 'moneda', 'Tot sau nimic', 'Arunc moneda. Dacă ies eu, împarți {4} cum vrei. Dacă iese paharul, le bei pe toate, în ritmul tău.',
+  { niv: 1, joc: 'moneda', fete: [['DAI!', 'Împarți {4} cum vrei tu.'], ['IEI!', 'Bei {4}, în ritmul tău.']] });
+carte('miza', 'curaj', 'Stand-up', 'Ai un minut să faci masa să râdă. Râde măcar cineva: împarți {3}. Liniște: le bei tu.', { niv: 1, sec: 60 });
+carte('miza', 'curaj', 'Rap de masă', 'Patru versuri cu rimă despre {p}. Masa aplaudă: împarți {3}. Masa tace: le bei tu.', { niv: 1 });
+carte('miza', 'joc', 'Continuă piesa', '{P} începe o melodie și se oprește brusc. O continui de unde a rămas sau bei {3}.', { niv: 1 });
+carte('miza', 'joc', 'Trei cuvinte', '{P} îți dă trei cuvinte fără legătură. Faci din ele o poveste de 30 de secunde. Te blochezi: bei {3}.', { niv: 1, sec: 30 });
+carte('miza', 'joc', 'Șapte bum', 'Numărați pe rând, spre stânga. La 7, la multipli de 7 și la numere cu 7 ziceți „bum”. Cine greșește bea {3}.', { niv: 1 });
+carte('miza', 'adevar', 'Cine sunt eu?', '{P} imită pe cineva cunoscut de toată masa. Ghicești din trei încercări: împarți {3}. Nu ghicești: le bei tu.', { niv: 1 });
+serie(['Capitale din lume', 'Filme cu crime', 'Cuvinte care încep cu „str”', 'Lucruri mai scumpe decât o mașină'],
+  x => carte('miza', 'bomba', x, 'Bombă cu shot! Fiecare zice câte un exemplu, pe rând, spre stânga, fără repetiții. La cine explodează bea un shot.', { niv: 1, joc: 'bomba' }));
+carte('miza', 'sticla', 'Sticla cu shot', 'Învârt sticla. Spre cine arată bea un shot.', { niv: 1, joc: 'sticla', final: 'Spre cine arată sticla bea un shot.' });
+
+/* ---------- Doar la Suceava hardcore ---------- */
+carte('miza', 'cap', 'Doina sau paharul', 'Cânți în picioare o strofă întreagă, cu mâna pe inimă. Nu vrei? Cap la pahar.', { niv: 2 });
+carte('miza', 'cap', 'Șase sași', 'Zici de trei ori, repede: „Șase sași în șase saci”. Te încurci o dată: cap la pahar. Îți iese: împarți {4}.', { niv: 2 });
+carte('miza', 'cap', 'Skandenberg de Suceava', 'Skandenberg cu {p}, cu mâna slabă. Cine pierde: cap la pahar.', { niv: 2 });
+carte('miza', 'cap', 'Scândura', 'Ții scândura un minut. Cazi: cap la pahar. Reziști: {p} bea {3}.', { niv: 2, sec: 60 });
+carte('miza', 'cap', 'Întrebarea incomodă', '{P} îți pune cea mai incomodă întrebare la care se poate gândi. Răspunzi sau cap la pahar.', { niv: 2 });
+carte('miza', 'cap', 'Votul mesei', 'Masa îți alege o provocare, cu votul tuturor. O faci sau cap la pahar.', { niv: 2, min: 3 });
+carte('miza', 'cap', 'Pariul', 'Pariezi cu {p} pe orice se poate verifica pe loc. Cine pierde: cap la pahar.', { niv: 2 });
+carte('miza', 'cap', 'Berzele', 'Toată masa stă într-un picior. Prima persoană care pune piciorul jos: cap la pahar.', { niv: 2, min: 3 });
+carte('miza', 'cap', 'Mutul', 'Nu scoți niciun sunet până îți vine rândul iar. Cedezi: cap la pahar.', { niv: 2, ture: 1, lege: 'Mutul nu scoate niciun sunet. Dacă cedează: cap la pahar.' });
+carte('miza', 'sticla', 'Sticla de Suceava', 'Învârt sticla. Spre cine arată: cap la pahar.', { niv: 2, joc: 'sticla', final: 'Spre cine arată sticla: cap la pahar.' });
+serie(['Sate și orașe din Moldova', 'Lucruri care ard', 'Cuvinte cu trei de „a”'],
+  x => carte('miza', 'bomba', x, 'Bombă de Suceava! Fiecare zice câte un exemplu, pe rând, spre stânga, fără repetiții. La cine explodează: cap la pahar.', { niv: 2, joc: 'bomba' }));
+carte('miza', 'bea', 'Colacul de salvare', 'Bei {3}. Poți ruga pe cineva să ia jumătate, dar numai dacă vrea.', { niv: 2 });
+carte('miza', 'bea', 'Memoria', 'Spui, în ordine, ultimele trei cărți jucate. Greșești: bei {3}. Le știi: le împarți.', { niv: 2 });
+carte('miza', 'curaj', 'Grai moldovenesc', 'Povestești un minut numai în grai moldovenesc. Te scapi o dată: bei {3}. Îți iese: împarți {3}.', { niv: 2, sec: 60 });
+carte('miza', 'toti', 'Brațul de fier', 'Toată masa ține paharul plin, cu brațul întins, 45 de secunde. Cine îl lasă primul bea {3}.', { niv: 2, sec: 45, min: 3 });
+carte('miza', 'lege', 'Măria ta', 'Domnești peste masă. Cine îți vorbește fără „Măria ta” bea {2}.', { niv: 2, g: 1, ture: 2, lege: 'Cine îi vorbește domnitorului fără „Măria ta” bea {2}.' });
+
+// Roata: [ce scrie pe felie, ce ai de făcut]
+const ROATA = [null, [
+  ['3 guri', 'Bei 3 guri.'], ['Dai 5', 'Împarți 5 guri.'], ['Shot', 'Bei un shot.'], ['Scapi', 'Scapi. Respiră.'],
+  ['Toți 3', 'Toată masa bea 3 guri.'], ['Dai shot', 'Dai un shot cui vrei tu.'], ['6 guri', 'Bei 6 guri.'], ['În doi 4', 'Alegi pe cineva și beți câte 4 guri.']
+], [
+  ['8 guri', 'Bei 8 guri.'], ['Dai 10', 'Împarți 10 guri.'], ['Shot', 'Bei un shot.'], ['Scapi', 'Scapi. Nu te obișnui.'],
+  ['Toți 5', 'Toată masa bea 5 guri.'], ['Dai shot', 'Dai un shot cui vrei tu.'], ['Cap', 'Cap la pahar!'], ['În doi 6', 'Alegi pe cineva și beți câte 6 guri.']
+]];
 
 /* ---------- Adevăruri ---------- */
 serie([
@@ -160,26 +236,26 @@ serie([
   'Cu cine de la masă n-ai pleca în vacanță două săptămâni?',
   'Ce ai spart, ai pierdut sau ai stricat fără să recunoști?'
 ], x => carte('adevar', 'adevar', 'Adevărul', `${x} Răspunzi sau bei {3}.`));
-carte('adevar', 'adevar', 'Interogatoriul', '{P} îți pune orice întrebare. Răspunzi sau bei {3}.');
+carte('adevar', 'adevar', 'Interogatoriul', '{P} îți pune orice întrebare. Răspunzi sau bei {3}.', { g: 3 });
 carte('adevar', 'adevar', 'Întrebare la schimb', 'Tu și {p} vă puneți câte o întrebare. Cine nu răspunde bea {3}.');
 
 /* ---------- Provocări ---------- */
 carte('curaj', 'curaj', 'Toastul', 'Ții un toast pentru {p}, ca la nuntă, cu cel puțin trei minciuni. Altfel bei {3}.');
 carte('curaj', 'curaj', 'Imitația', 'Imiți pe cineva de la masă. Dacă ghicesc ceilalți, bea persoana imitată {2}. Dacă nu, bei tu.', { min: 3 });
-carte('curaj', 'curaj', 'La mulți ani!', 'Suni pe cineva din agendă și îi cânți „La mulți ani”, deși nu e ziua lui. Altfel bei {3}.');
+carte('curaj', 'curaj', 'La mulți ani!', 'Suni pe cineva din agendă și îi cânți „La mulți ani”, deși nu e ziua lui. Altfel bei {3}.', { g: 3 });
 carte('curaj', 'curaj', 'Telemarketing', 'Ai 30 de secunde să vinzi un obiect de pe masă. {P} hotărăște dacă îl cumpără. Dacă nu, bei {2}.', { sec: 30 });
-carte('curaj', 'curaj', 'Fără muzică', 'Dansezi 20 de secunde fără muzică. Altfel bei {3}.', { sec: 20 });
+carte('curaj', 'curaj', 'Fără muzică', 'Dansezi 20 de secunde fără muzică. Altfel bei {3}.', { g: 3, sec: 20 });
 carte('curaj', 'curaj', 'Flamingo', 'Stai într-un picior, cu ochii închiși, 20 de secunde. Dacă pici, bei {2}.', { sec: 20 });
 carte('curaj', 'curaj', 'De-a-ndoaselea', 'Spui alfabetul invers, de la Z la M. Dacă te încurci, bei {2}.');
 carte('curaj', 'curaj', 'Ultima poză', 'Arăți ultima poză din galerie. Altfel bei {3}.');
-carte('curaj', 'curaj', 'Poza de grup', 'Faceți o poză de grup cu cele mai urâte fețe. Cine a ieșit bine bea {2}.');
+carte('curaj', 'curaj', 'Poza de grup', 'Faceți o poză de grup cu cele mai urâte fețe. Cine a ieșit bine bea {2}.', { g: 1 });
 carte('curaj', 'curaj', 'Știrile de la ora 5', 'Povestești ce ai făcut azi ca la știrile de la ora 5. Dacă nu râde nimeni, bei {2}.');
-carte('curaj', 'curaj', 'Genuflexiuni', 'Faci 10 genuflexiuni în timp ce cânți ceva. Altfel bei {3}.');
+carte('curaj', 'curaj', 'Genuflexiuni', 'Faci 10 genuflexiuni în timp ce cânți ceva. Altfel bei {3}.', { g: 3 });
 carte('curaj', 'curaj', 'Oglinda', '{P} îți copiază fiecare gest timp de 20 de secunde. Cine râde primul bea {2}.', { sec: 20 });
 carte('curaj', 'curaj', 'Bucătarul', 'Descrii ce e în paharul tău ca un critic de lux. Masa votează: slab, bei {2}.');
 carte('curaj', 'curaj', 'Sculptura', '{P} te pune într-o poziție de statuie. Rezisți 30 de secunde sau bei {2}.', { sec: 30 });
-carte('curaj', 'curaj', 'Dublajul', 'Alegi doi oameni de la masă și le faci dublajul 30 de secunde. Altfel bei {3}.', { sec: 30, min: 3 });
-carte('curaj', 'curaj', 'La ordin', 'Faci ce îți cere {p}, cât timp nu te ridici de pe scaun. Altfel bei {3}.');
+carte('curaj', 'curaj', 'Dublajul', 'Alegi doi oameni de la masă și le faci dublajul 30 de secunde. Altfel bei {3}.', { g: 3, sec: 30, min: 3 });
+carte('curaj', 'curaj', 'La ordin', 'Faci ce îți cere {p}, cât timp nu te ridici de pe scaun. Altfel bei {3}.', { g: 3 });
 carte('curaj', 'curaj', 'Persoana a treia', 'Vorbești despre tine la persoana a treia. De câte ori uiți, bei {1}.', { ture: 1, lege: 'Cine a tras cartea vorbește despre sine la persoana a treia. De câte ori uită, bea {1}.' });
 
 /* ---------- Legi și viruși ---------- */
@@ -218,14 +294,14 @@ serie([
   'N-am ieșit niciodată cu cineva doar pentru mâncare.', 'N-am avut niciodată o poveste de vacanță.',
   'N-am scris niciodată cuiva „dormi?” după miezul nopții.', 'N-am sărutat niciodată pe cineva al cărui nume nu-l știam.',
   'N-am trimis niciodată un mesaj picant persoanei greșite.', 'N-am făcut niciodată o obsesie pentru cineva de la muncă sau de la școală.'
-], x => carte('picant', 'picant', 'N-am niciodată', `${x} Cine a făcut-o bea {1}.`));
+], x => carte('picant', 'picant', 'N-am niciodată', `${x} Cine a făcut-o bea {1}.`, { g: 1 }));
 serie([
   'să scrie unei foste relații în seara asta', 'să se îndrăgostească într-o săptămână',
   'să se căsătorească la Las Vegas', 'să aibă pe cineva drag chiar la masa asta'
-], x => carte('picant', 'picant', 'Arată cu degetul', `La trei, fiecare arată spre cine e cel mai probabil ${x}. Cine strânge cele mai multe degete bea {2}.`, { min: 3 }));
+], x => carte('picant', 'picant', 'Arată cu degetul', `La trei, fiecare arată spre cine e cel mai probabil ${x}. Cine strânge cele mai multe degete bea {2}.`, { g: 1, min: 3 }));
 carte('picant', 'picant', 'Ochi în ochi', 'Tu și {p} vă uitați în ochi 20 de secunde. Cine râde sau se uită în altă parte bea {2}.', { sec: 20 });
-carte('picant', 'picant', 'Complimentul', '{P} primește de la tine un compliment care n-are legătură cu aspectul. Dacă roșește, bea {2}.');
-carte('picant', 'picant', 'Agață sticla', 'Arăți cum agăți pe cineva, dar pe o sticlă de pe masă. Dacă masa zice că nu merge, bei {2}.');
+carte('picant', 'picant', 'Complimentul', '{P} primește de la tine un compliment care n-are legătură cu aspectul. Dacă roșește, bea {2}.', { g: 1 });
+carte('picant', 'picant', 'Agață sticla', 'Arăți cum agăți pe cineva, dar pe o sticlă de pe masă. Dacă masa zice că nu merge, bei {2}.', { g: 3 });
 carte('picant', 'picant', 'Stegulețul roșu', 'Recunoști un defect de-al tău din relații. Masa votează: dacă e grav, bei {2}.');
 carte('picant', 'sticla', 'Sticla picantă', 'Învârt sticla. Spre cine arată îți face un compliment îndrăzneț sau beți câte {2}.', { joc: 'sticla', final: 'Persoana arătată îți face un compliment îndrăzneț sau beți câte {2}.' });
 
@@ -267,9 +343,33 @@ const REPLICI = {
   degete: ['Aleg eu. Fără supărare.', 'Să văd degetele.'],
   picant: ['Vai, vai, vai.', 'Eu mă uit în altă parte.', 'Acum devine interesant.'],
   apa: ['Și paharnicii beau apă.', 'Mâine îmi mulțumiți.'],
-  propria: ['Asta nu e scrisă de mine.', 'Cine a scris asta?'],
+shot: ['Paharul mic, supărarea mare.', 'Ăsta se bea dintr-o privire.', 'Torn, dar nu mă uit.'],
+  cap: ['Până la fund, dar cu cap.', 'Asta e carte grea.', 'Aici se tace și se bea.'],
+  moneda: ['Moneda mea e cinstită. Cred.', 'Cap sau pahar?'],
+  zar: ['Zarul nu ține cu nimeni.', 'Suflă în el, dacă ajută.'],
+  roata: ['Se învârte roata, se învârte și capul.', 'Să vedem ce ți-e scris.'],
+    propria: ['Asta nu e scrisă de mine.', 'Cine a scris asta?'],
   timp: ['Gata timpul!', 'Stop! Paharul.'],
   bum: ['Eu am zis să vă grăbiți.', 'Bum. Îmi pare rău. Nu prea.'],
   ales: ['Tu! Nu te uita în jur.', 'Am ales.'],
   prins: ['Sticla nu minte.']
+};
+
+// La Suceava hardcore vorbește ca acasă
+const REPLICI_SV = {
+  inceput: ['Bini ați vinit la Suceava!', 'Amu-i amu! Cini începi?'],
+  dormit: ['Dormiți, măi?', 'Sî încălzești berea, măi!'],
+  bea: ['Bea, măi, nu ti uita la el!', 'Îi di casî, nu stricî.', 'Aista-i numa’ încălzirea.', 'Nu ti strâmba, că-i bunî.'],
+  toti: ['Cu toții, măi!', 'Di la Suceava nu scapî nimeni.'],
+  adevar: ['Zî drept, că ti văd!', 'Nu mă minți pi mini.'],
+  curaj: ['Hai, măi, nu fi moali!', 'La noi în sat asta-i joacî.'],
+  lege: ['Așa-i legea la Suceava!', 'Am zîs. Gata.'],
+  virus: ['Valeu, ci-ai pățît?', 'Sî ia, măi, feriți-vî!'],
+  joc: ['Atenții, măi, atenții!', 'Hai cî-i ușor.'],
+  asteapta: ['Stau, măi, nu mă grăbesc.', 'Zî când ești gata.'],
+  shot: ['Numa’ unu’. Deocamdatî.', 'Aista ti ungi la suflet.'],
+  cap: ['Pân’ la fund, da’ cu cap!', 'Aiasta-i carti grea, măi.'],
+  apa: ['Apî, măi, cî nu-i rușîni.', 'Bea apî, mâni îmi mulțămești.'],
+  bum: ['Valeu, ci-o bubuit!', 'Ți-am zîs sî ti grăbești!'],
+  timp: ['Gata, măi! Paharu’.']
 };

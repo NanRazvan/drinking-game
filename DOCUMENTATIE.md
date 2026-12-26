@@ -12,7 +12,8 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 - **Cât mai puține atingeri.** Oamenii stau distanțați: o singură atingere, oriunde pe ecran, și vine cartea următoare.
 - **Mereu pe lat.** Cartea nu se mai întoarce spre jucător.
 - **Ecran complet**, fără bara browserului.
-- Să scrie ce înseamnă Lejer, Normal și Zdravăn.
+- **Trei niveluri:** Jucăm cu fete, Casual drinking, Suceava hardcore. Să scrie ce înseamnă fiecare.
+- **Miza pe măsura cărții:** cărțile lungi sau grele costă mai mult. Shoturi de la Casual în sus, „cap la pahar” doar la Suceava hardcore.
 - **Paharnicul e game master:** împarte, toarnă, comentează, numără și arbitrează.
 
 - **Cărțile se recunosc fără să le citești:** cele liniștite au aspectul și sunetele lor, cele periculoase pe ale lor.
@@ -25,7 +26,7 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 | Joc | Ideea | La noi |
 |---|---|---|
 | Drink-O-Tron | Tragi o carte, faci ce scrie, urmează vecinul din stânga | Mecanica de bază |
-| Balagan | Pachete pe care le pornești sau le oprești | 7 pachete și cărțile voastre |
+| Balagan | Pachete pe care le pornești sau le oprești | 8 pachete și cărțile voastre |
 | Drunk Potato | Cartof fierbinte: faci repede, dai mai departe | Mini-jocul „Cartoful fierbinte” |
 
 Textele, desenele și numele sunt originale.
@@ -35,17 +36,28 @@ Textele, desenele și numele sunt originale.
 1. Alegi câți sunteți, cât de tare să toarne și ce cărți intră. Alegerile rămân ținute minte.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
 3. O atingere oriunde aduce cartea următoare. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
-4. Bomba, sticla și întrebările rapide pornesc singure, după ce apucați să citiți.
+4. Bomba, sticla, moneda, zarul, roata și întrebările rapide pornesc singure, după ce apucați să citiți.
 5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
 
 Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins cineva din greșeală) și legile în vigoare.
-La fiecare 15 cărți vine o pauză de apă.
 
-| Nivel | Ce înseamnă | „Bei 2 guri” devine |
-|---|---|---|
-| Lejer | Cel mult 2 guri pe carte | o gură |
-| Normal | De obicei 2 sau 3 guri | 2 guri |
-| Zdravăn | O gură în plus la fiecare carte | 3 guri |
+### Nivelurile
+
+| | Jucăm cu fete | Casual drinking | Suceava hardcore |
+|---|---|---|---|
+| Carte scurtă | 1-4 guri | 2-4 | 3-6 |
+| Carte care durează | 1-4 | 2-5 | 3-8 |
+| Carte grea sau interesantă | 1-4 | 3-6 | 4-10 |
+| Shoturi | nu | da | da |
+| „Cap la pahar” | nu | nu | da |
+| Pauză de apă | la 15 cărți | la 12 | la 10 |
+
+- De la Casual în sus, aceeași carte poate ieși cu o gură în plus sau în minus de la o tragere la alta.
+- Două cărți cu shot sau „cap la pahar” nu vin niciodată lipite: trec cel puțin 5 cărți la Casual și 3 la Suceava.
+- Un shot se poate schimba cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar. Oricine poate zice pas.
+- Pachetul **Miză mare** (moneda „dai sau iei”, zarul, roata, dueluri pe shoturi) se deschide de la Casual în sus.
+- La Suceava hardcore, Paharnicul vorbește moldovenește.
+- Numerele se schimbă din `GURI`, `APA_LA` și `PAUZA_TARE`, sus în `carti.js`. Greutatea unei cărți e opțiunea `g`.
 
 Pachetul „Cu mâna pe telefon” (dueluri, cartof fierbinte, degetul) e oprit din start, fiindcă trebuie să ajungeți toți la telefon.
 
@@ -53,12 +65,13 @@ Pachetul „Cu mâna pe telefon” (dueluri, cartof fierbinte, degetul) e oprit 
 
 | | Liniștite | Periculoase |
 |---|---|---|
-| Ce sunt | Bei, împarți, răspunzi, legi | Orice are cronometru, bombă, sticlă, duel |
+| Ce sunt | Bei, împarți, răspunzi, legi | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
 | Cum arată | Carte deschisă la culoare, fundal în culoarea pachetului | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
 | Cum se aude | Dop, clinchet, ciocan, tobă, după felul cărții | Alarmă |
 
 - **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
 - **Cronometru:** marginea ecranului se golește pe măsură ce trece timpul, roșie pe ultimele 5 secunde. La final, „STOP!” scris spre toate cele patru părți.
+- **Monedă, zar, roată:** se văd mari, pe tot ecranul, iar rezultatul („DAI!”, „5 GURI!”) e scris spre toate cele patru părți.
 - **Bombă:** fitilul sfârâie, marginea bate în ritmul ticăitului, apoi „BUM!” spre toate cele patru părți. Cartea de dedesubt rămâne aceeași.
 - Marginea bate de cel mult 2-3 ori pe secundă, ca să nu deranjeze ochii sensibili.
 

@@ -82,14 +82,17 @@ textarea{width:100%;min-height:48px;padding:10px 16px;border:0;border-radius:14p
 #packs button span{font-size:14px}
 #packs button[aria-pressed=false]{background:#651029;color:#eab0ba}
 #packs button[aria-pressed=false] svg.art{opacity:.35}
+#packs button:disabled{opacity:.6;cursor:default}
 #packs .tick{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:5px;border-radius:50%;background:var(--cerneala);stroke:var(--k);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #packs button[aria-pressed=false] .tick{background:none;box-shadow:inset 0 0 0 2px #eab0ba;stroke:none}
 
 #levels{display:grid;gap:10px}
 #levels button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 16px 10px 10px;border-radius:20px;background:#651029;color:#f3c4cb;text-align:start;line-height:1.35;font-size:15px}
-#levels svg{width:92px;height:92px;grid-row:1/4;overflow:hidden;border-radius:14px}
+#levels button>svg{width:92px;height:92px;grid-row:1/4;overflow:hidden;border-radius:14px}
 #levels b{font:900 25px/1 Sansita,serif;color:var(--spuma);align-self:end}
-#levels small{font-size:14px;font-weight:700;align-self:start}
+#levels i{display:flex;gap:4px;align-self:start}
+#levels i svg{width:30px;height:30px}
+#levels button[aria-checked=true] i{background:var(--cerneala);border-radius:12px;padding:4px 8px;justify-self:start}
 #levels button[aria-checked=true]{background:var(--lamaie);color:var(--cerneala)}
 #levels button[aria-checked=true] b{color:inherit}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;color:#f3c4cb;font-size:15px}
@@ -156,7 +159,7 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 /* Cartea deschisă */
 .k-bea{--k:#ffcf24}.k-toti{--k:#ff7d45}.k-adevar{--k:#5fb8ff}.k-curaj{--k:#a98cff}.k-duel{--k:#ff86b8}.k-lege{--k:#35c79b}.k-virus{--k:#b9d934}
 .k-joc,.k-ceas,.k-bomba,.k-cartof,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff79b4}.k-rau{--k:#d3142f}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
-#packs .k-propria{--k:#fff0e8}#packs .k-duel{--k:#ff9a5c}
+#packs .k-shot{--k:#ff5a4f}#packs .k-propria{--k:#fff0e8}#packs .k-duel{--k:#ff9a5c}
 #flood,#flood0{inset:-80px;pointer-events:none;background:var(--k,#0000);opacity:0;z-index:2}
 #open,.pleaca{z-index:3}
 .pleaca{pointer-events:none}
@@ -180,9 +183,15 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 #sfat.plin.da{opacity:1}
 .lat{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .lat .cerc{width:104px;height:104px}
+.mic .lat{gap:6px}
+.mic .lat .cerc,.mic .halbe.una svg{width:74px;height:74px}
 .halbe{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}
 .halbe svg{width:44px;height:44px;animation:halba .38s cubic-bezier(.3,1.8,.5,1) backwards;filter:none}
 .halbe:has(:nth-child(3)) svg{width:34px;height:34px}
+.halbe.una svg{width:92px;height:92px}
+.halbe.multe{align-items:center;flex-wrap:nowrap}
+.halbe.multe b{font:900 58px/1 Sansita,Georgia,serif}
+.rau .halbe.multe b{color:var(--lamaie)}
 @keyframes halba{from{transform:scale(0) rotate(-40deg)}}
 .act{display:flex;gap:10px}
 .act button{min-height:54px;border-radius:27px;font-weight:700;font-size:18px;padding:8px 22px}
@@ -222,6 +231,13 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 #semnal .strigat b{position:absolute;white-space:nowrap;font:900 var(--f)/1 Sansita,Georgia,serif;color:#17060d;transform:translate(-50%,-50%) rotate(var(--u))}
 #semnal .mijloc{width:calc(var(--d)*.62);height:calc(var(--d)*.62);margin:calc(var(--d)*-.31)}
 #semnal .mijloc svg{width:100%;height:100%;overflow:hidden}
+#semnal .obiect{width:calc(var(--d)*1.1);height:calc(var(--d)*1.1);margin:calc(var(--d)*-.55)}
+#semnal .obiect svg{width:100%;height:100%;overflow:visible}
+#semnal .moneda{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#semnal .moneda svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#semnal .moneda svg+svg{transform:rotateX(180deg)}
+#semnal .roata text{font:900 19px/1 Sansita,Georgia,serif;fill:#17060d;text-anchor:middle}
+#semnal .ac{width:0;height:0;margin:0}
 #semnal .bucata{width:46px;height:46px;margin:-23px}
 #semnal .alb{inset:0;left:0;top:0;background:#fff}
 .boom.front{background:#e8264a;color:#fff}

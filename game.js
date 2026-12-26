@@ -1,16 +1,17 @@
 {
 const $ = id => document.getElementById(id);
 const CULORI = ['#ffd93b', '#ff7a4d', '#83ccff', '#5fdcb4', '#ff9ec4'];
-const DESEN = { bea: 'halba', joc: 'zaruri', adevar: 'gura', curaj: 'boier', lege: 'sul', picant: 'ardei', duel: 'castraveti' };
+const DESEN = { bea: 'halba', joc: 'zaruri', adevar: 'gura', curaj: 'boier', lege: 'sul', picant: 'ardei', duel: 'castraveti', shot: 'shot' };
 // Cum stă Paharnicul la fiecare fel de carte
 const POZA = {
   bea: { stare: 'clip', toarna: true }, toti: { stare: 'bucuros', st: 'halba', dr: 'halba' }, adevar: { stare: 'sever', st: 'halba', dr: 'intrebare' }, curaj: { stare: 'clip', st: 'halba', dr: 'mirare' },
   duel: { stare: 'sever', dr: 'castraveti' }, lege: { stare: 'sever', dr: 'sul' }, virus: { stare: 'mirat', st: 'halba', dr: 'virus' }, joc: { stare: 'clip', st: 'halba', dr: 'zaruri' },
   ceas: { stare: 'sever', dr: 'ceas' }, bomba: { stare: 'mirat', dr: 'bomba' }, cartof: { stare: 'mirat', dr: 'cartof' }, sticla: { stare: 'clip', dr: 'sticla-lat' }, degete: { stare: 'clip', st: 'halba', dr: 'mirare' },
+  shot: { stare: 'clip', st: 'halba', dr: 'shot' }, cap: { stare: 'mirat', st: 'halba', dr: 'cap' }, moneda: { stare: 'clip', st: 'halba', dr: 'moneda' }, zar: { stare: 'clip', st: 'halba', dr: 'zaruri' }, roata: { stare: 'mirat', st: 'halba', dr: 'mirare' },
   picant: { stare: 'bucuros', st: 'halba', dr: 'ardei' }, apa: { stare: 'calm', dr: 'apa' }, propria: { stare: 'clip', st: 'carti', dr: 'halba' }
 };
-const PONDERE = { clasic: 3, jocuri: 3 }; // restul pachetelor: 2
-const APA_LA = 15, CHEIE = 'paharnicul';
+const pondere = p => p === 'miza' ? 1 + S.lvl * 2 : p === 'clasic' || p === 'jocuri' ? 3 : 2; // cât de des iese fiecare pachet
+const CHEIE = 'paharnicul';
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tactil = matchMedia('(pointer:coarse)').matches, multitouch = navigator.maxTouchPoints > 1;
 
@@ -33,11 +34,13 @@ const anim = (el, frames, ms, easing = 'cubic-bezier(.2,.9,.25,1)') =>
   el.animate(frames, { duration: calm ? 1 : ms, easing, fill: 'both' }).finished.catch(() => {});
 
 /* ---------- Stare, ținută minte în telefon ---------- */
-let S = { v: 2, n: 5, packs: { clasic: true, jocuri: true, adevar: true, curaj: true, haos: true, picant: false }, lvl: 1, snd: true, own: [], game: null };
+let S = { v: 3, n: 5, packs: { clasic: true, jocuri: true, adevar: true, curaj: true, haos: true, miza: true, picant: false }, lvl: 1, snd: true, own: [], game: null };
 function load(d) {
   if (!d?.packs) try { d = JSON.parse(localStorage.getItem(CHEIE)); } catch {}
-  if (d?.v === 1) d = { packs: d.packs, lvl: d.lvl, snd: d.snd, own: d.own, n: lim(2, d.players?.length || 5, 12) }; // prima versiune avea nume
-  if (d?.packs) S = { ...S, ...d, v: 2 };
+  if (d?.v === 1) d = { packs: d.packs, snd: d.snd, own: d.own, n: lim(2, d.players?.length || 5, 12) }; // prima versiune avea nume
+  if (d?.v === 2) d = { packs: d.packs, snd: d.snd, own: d.own, n: d.n }; // a doua avea alte niveluri și alte cărți
+  if (d?.packs) S = { ...S, ...d, packs: { ...S.packs, ...d.packs }, v: 3 };
+  if (S.game && S.game.cn !== CARTI.length) S.game = null; // s-au schimbat cărțile, partida veche nu mai are sens
 }
 function save() {
   if (S.game) S.game.ts = Date.now();
@@ -148,8 +151,13 @@ function foaie(titlu, corp, butoane = []) {
 
 /* ---------- Pagina de început ---------- */
 const X = 'M6 6l12 12M18 6L6 18';
-const guri = (k, lvl = S.lvl) => { const m = cate(k, lvl); return m === 1 ? 'o gură' : m + ' guri'; };
-const cate = (k, lvl = S.lvl) => lvl === 0 ? Math.ceil(k / 2) : lvl === 2 ? k + 1 : k;
+// miza cărții de pe masă: g = greutatea cărții, v = cu cât a variat la tragere (-1, 0 sau 1 gură)
+let miza = { g: 1, v: 0 };
+function cate(k, { g = 1, v = 0 } = miza) { const G = GURI[S.lvl], x = G[g][k - 1]; return G.min ? lim(G.min[g], x + v, G.max[g]) : x; }
+const guri = (k, m) => { const x = cate(k, m); return x === 1 ? 'o gură' : x + ' guri'; };
+const zic = k => pick((S.lvl === 2 && REPLICI_SV[k]) || REPLICI[k]); // la Suceava hardcore vorbește ca acasă
+const tare = c => /\bshot|cap la pahar/i.test(c.d) || c.joc === 'roata'; // cărți care nu au voie să vină una după alta
+const intra = c => (c.niv || 0) <= S.lvl;
 function chip(stare) { const s = svg(boier({ stare })); s.setAttribute('viewBox', '70 6 260 231'); return s; }
 function hero() { $('hero').innerHTML = boier({ stare: NIVELURI[S.lvl].stare, st: 'carti', dr: 'halba' }); }
 let saT;
@@ -160,11 +168,12 @@ function saluta(text) {
 function renderHome() {
   $('n-oameni').textContent = S.n; $('minus').disabled = S.n <= 2; $('plus').disabled = S.n >= 12;
   $('levels').replaceChildren(...NIVELURI.map((l, i) => h('button', { type: 'button', role: 'radio', 'aria-checked': S.lvl === i,
-    onclick: () => { S.lvl = i; hero(); renderHome(); saluta(['Încetișor. Avem toată noaptea.', 'Ca la crâșmă. Nici prea-prea, nici foarte-foarte.', 'Hic! Pe răspunderea voastră.'][i]); sunet.vorba(30); } },
-    chip(l.stare), h('b', {}, l.nume), h('span', {}, l.despre), h('small', {}, i === 1 ? '„Bei 2 guri” rămâne 2 guri' : `„Bei 2 guri” devine ${guri(2, i)}`))));
-  $('packs').replaceChildren(...PACHETE.map(k => h('button', { type: 'button', class: 'k-' + k.tip, 'aria-pressed': !!S.packs[k.id],
+    onclick: () => { S.lvl = i; hero(); renderHome(); saluta(['Încetișor. Avem toată noaptea.', 'Ca la crâșmă. Nici prea-prea, nici foarte-foarte.', 'Bini ați vinit la Suceava! Pe răspunderea voastră.'][i]); sunet.vorba(30); } },
+    chip(l.stare), h('b', {}, l.nume), h('span', {}, l.despre), h('i', {}, ['halba', 'shot', 'cap'].slice(0, i + 1).map(x => icon(x))))));
+  const gol = k => k.id !== 'propria' && !CARTI.some(c => c.p === k.id && intra(c));
+  $('packs').replaceChildren(...PACHETE.map(k => h('button', { type: 'button', class: 'k-' + k.tip, 'aria-pressed': !!S.packs[k.id] && !gol(k), ...(gol(k) && { disabled: '' }),
     onclick: e => { S.packs[k.id] = !S.packs[k.id]; e.currentTarget.setAttribute('aria-pressed', S.packs[k.id]); $('err').textContent = ''; save(); sunet.gata(); } },
-    icon(DESEN[k.tip], 'art'), h('b', {}, k.nume), h('span', {}, k.despre), bifa())));
+    icon(DESEN[k.tip], 'art'), h('b', {}, k.nume), h('span', {}, gol(k) ? 'Se deschide de la Casual drinking în sus.' : k.despre), bifa())));
   $('opt-snd').checked = S.snd;
   $('own').replaceChildren(...S.own.map((t, i) => h('li', {}, t, h('button', { type: 'button', class: 'ico', style: 'flex:none', 'aria-label': 'Șterge cartea', onclick: () => { S.own.splice(i, 1); renderHome(); } }, line(X)))));
   $('start').textContent = S.game ? 'Înapoi la masă' : 'Împarte cărțile';
@@ -179,8 +188,8 @@ $('opt-snd').onchange = e => { S.snd = e.target.checked; save(); sunet.ding(); }
 $('own-form').onsubmit = e => { e.preventDefault(); const t = $('own-text').value.trim(); if (!t) return; S.own.push(t); $('own-text').value = ''; renderHome(); };
 $('reset').onclick = () => { S.game = null; renderHome(); saluta('Gata, de la capăt.'); };
 $('start').onclick = () => {
-  if (!PACHETE.some(k => S.packs[k.id]) && !S.own.length) { $('err').textContent = 'Alege cel puțin un pachet de cărți.'; return; }
-  S.game ??= { played: 0, used: [], recent: [], laws: [], open: null, last: null, lastT: '', lastK: 0 };
+  if (!CARTI.some(c => S.packs[c.p] && intra(c)) && !S.own.length) { $('err').textContent = 'Alege cel puțin un pachet de cărți.'; return; }
+  S.game ??= { cn: CARTI.length, played: 0, used: [], recent: [], laws: [], open: null, last: null, lastT: '', lastK: 0 };
   if (tactil && cereFs && !instalat && !inFs()) ecran(false);
   sunet.carte(); save(); goTable();
 };
@@ -191,11 +200,12 @@ let slots = [], busy = false, D = {}, culcat = false;
 function goTable() {
   $('home').hidden = true; $('table').hidden = false; document.body.classList.add('play'); scrollTo(0, 0);
   wake(); mod('masa', { stare: 'clip', st: 'halba' }); layout(); legiUI();
-  if (S.game.open) return arata(S.game.open);
-  deal(); zi(pick(REPLICI.inceput)); pandeste(); libere(500);
+  const G = S.game; G.laws = G.laws.filter(intra); legiUI(); if (G.open && !intra(byId(G.open.id) || {})) G.open = null; save(); // ați coborât nivelul
+  if (G.open) return arata(G.open);
+  deal(); zi(zic('inceput')); pandeste(); libere(500);
 }
 function goHome() {
-  opreste(); busy = false; $('open').hidden = true; $('open').replaceChildren(); $('flood').className = $('flood0').className = '';
+  opreste(); busy = false; $('open').hidden = true; $('open').replaceChildren(); $('open').removeAttribute('data-carte'); $('flood').className = $('flood0').className = '';
   $('rot').classList.remove('pericol'); $('table').hidden = true; $('home').hidden = false; document.body.classList.remove('play');
   try { screen.orientation.unlock(); } catch {}
   hero(); renderHome(); saluta('Ce mai schimbăm?');
@@ -224,7 +234,7 @@ function aseaza() {
 }
 let ziT;
 function zi(text, nr) {
-  const z = $('zice'); z.hidden = !text; if (!text) return;
+  const z = $('zice'); z.hidden = !text; z.style.fontSize = ''; if (!text) return;
   z.classList.toggle('nr', !!nr); z.classList.remove('mult', 'fuga'); z.textContent = text; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
   if (nr) return;
   $('gm').classList.add('vorbeste'); sunet.vorba(text.length);
@@ -235,7 +245,7 @@ function pandeste() { // dacă nu mai atinge nimeni ecranul, vă cheamă la ordi
   clearTimeout(lene);
   const masa = undeE === 'masa';
   lene = setTimeout(() => {
-    if (ocupat || busy) return; zi(pick(REPLICI.dormit));
+    if (ocupat || busy) return; zi(zic('dormit'));
     if (masa) lene = setTimeout(() => { mod('masa', { stare: 'somn', st: 'halba' }); zi('Zzz…'); }, 40000);
   }, masa ? 28000 : 90000);
 }
@@ -303,32 +313,37 @@ const byId = id => id === 'apa' ? CARTEA_APEI : typeof id === 'number' ? CARTI[i
 const CU_LOC = /\{[pP]d?\}|\[(cineva|nume)\]/;
 function draw() {
   const G = S.game;
-  if (G.played && G.played % APA_LA === 0 && !G.apa) { G.apa = true; return { id: 'apa' }; }
-  if (G.played % APA_LA) G.apa = false;
-  const ok = c => (c.min || 2) <= S.n && (c.joc !== 'degete' || multitouch) && (!c.amnistie || G.laws.length) && (!c.ture || (G.laws.length < 4 && !G.laws.some(l => l.t === c.t)));
+  const apa = APA_LA[S.lvl], obosita = c => tare(c) && G.played - (G.tare ?? -99) < PAUZA_TARE[S.lvl];
+  if (G.played && G.played % apa === 0 && !G.apa) { G.apa = true; return { id: 'apa' }; }
+  if (G.played % apa) G.apa = false;
+  const ok = c => intra(c) && (c.min || 2) <= S.n && (c.joc !== 'degete' || multitouch) && (!c.amnistie || G.laws.length) && (!c.ture || (G.laws.length < 4 && !G.laws.some(l => l.t === c.t)));
   const groups = {};
-  [...CARTI.map((c, id) => ({ id, c })).filter(x => S.packs[x.c.p]), ...S.own.map(t => ({ id: 'p:' + t, c: byId('p:' + t) }))]
-    .filter(x => ok(x.c)).forEach(x => (groups[x.c.p] ??= []).push(x));
+  let toate = [...CARTI.map((c, id) => ({ id, c })).filter(x => S.packs[x.c.p]), ...S.own.map(t => ({ id: 'p:' + t, c: byId('p:' + t) }))]
+    .filter(x => ok(x.c));
+  const usoare = toate.filter(x => !obosita(x.c)); if (usoare.length) toate = usoare;
+  toate.forEach(x => (groups[x.c.p] ??= []).push(x));
   const recent = G.recent ??= [], obosit = p => groups[p].every(x => recent.includes(x.id)); // pachete mici: nu repeta prea des
   const bun = Object.keys(groups).filter(p => !obosit(p));
-  const list = groups[pick((bun.length ? bun : Object.keys(groups)).flatMap(p => Array(PONDERE[p] || 2).fill(p)))];
+  const list = groups[pick((bun.length ? bun : Object.keys(groups)).flatMap(p => Array(pondere(p)).fill(p)))];
   let fresh = list.filter(x => !G.used.includes(x.id));
   if (!fresh.length) { const ids = list.map(x => x.id); G.used = G.used.filter(u => !ids.includes(u)); fresh = list.filter(x => !recent.includes(x.id)); if (!fresh.length) fresh = list; }
   const other = fresh.filter(x => x.c.t !== G.lastT && !(x.c.joc && x.c.joc === G.lastJ)); if (other.length) fresh = other;
+  const tari = fresh.filter(x => tare(x.c)); if (tari.length && rnd(10) < 7) fresh = tari; // din „Miză mare” ies mai des shoturile
   const tip = pick([...new Set(fresh.map(x => x.c.tip))]); // întâi felul cărții, apoi cartea: ies pe rând tu, vecinii, toată masa
   const { id, c } = pick(fresh.filter(x => x.c.tip === tip));
-  G.used.push(id); recent.push(id); recent.splice(0, recent.length - 25); G.lastT = c.t; G.lastJ = c.joc;
-  if (!CU_LOC.test(c.d)) return { id };
+  if (tare(c)) G.tare = G.played;
+  const v = rnd(3) - 1; G.used.push(id); recent.push(id); recent.splice(0, recent.length - 25); G.lastT = c.t; G.lastJ = c.joc;
+  if (!CU_LOC.test(c.d)) return { id, v };
   const L = locuri(), nou = L.filter(l => l.k !== G.lastK), l = c.poz && L.find(x => x.tip === c.poz) || pick(nou.length ? nou : L); G.lastK = l.k;
-  return { id, l };
+  return { id, v, l };
 }
 const mare = s => s[0].toUpperCase() + s.slice(1);
-function rich(text, l) {
+function rich(text, l, m) {
   let inceput = true;
   return text.split(/(\{\w+\}|\[cineva\]|\[nume\])/).filter(Boolean).map(s => {
     const k = /^\[/.test(s) ? (inceput ? 'P' : 'p') : s.match(/^\{(\w+)\}$/)?.[1], prim = inceput; inceput = false;
     if (!k) { inceput = /[.!?]\s*$/.test(s); return s.replace(/(\p{L})-(?=\p{L})/gu, '$1-\u2060'); } // „spus-o” rămâne pe un rând
-    if (/^\d$/.test(k)) return h('b', { class: 'guri-t' }, guri(+k));
+    if (/^\d$/.test(k)) return h('b', { class: 'guri-t' }, guri(+k, m));
     const t = l ? spune(l, k === 'pd') : 'cineva';
     return h('b', {}, k === 'P' ? mare(t) : t);
   });
@@ -359,7 +374,7 @@ function incheie() { // cartea de pe masă s-a jucat: numără tura și expiră 
   const G = S.game, o = G.open, c = byId(o.id), jos = [];
   if (c.amnistie) G.laws = [];
   G.laws = G.laws.filter(l => --l.left > 0 || !jos.push(l.t));
-  if (c.ture) G.laws.push({ t: c.t, d: c.lege || c.d, left: c.ture * S.n });
+  if (c.ture) G.laws.push({ t: c.t, d: c.lege || c.d, left: c.ture * S.n, g: c.g, v: o.v, niv: c.niv });
   G.last = o; G.played++; legiUI();
   return jos;
 }
@@ -370,11 +385,12 @@ felt.addEventListener('click', e => {
 addEventListener('keydown', e => { if (!$('table').hidden && !e.repeat && [' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest?.('nav,.foaie')) { e.preventDefault(); inainte(); } });
 
 /* ---------- Cartea deschisă ---------- */
-const pericol = c => !!(c.joc || c.sec); // cu ceas sau cu risc: toată masa trebuie să fie atentă
+const pericol = c => !!(c.joc || c.sec || tare(c)); // cu ceas sau cu risc: toată masa trebuie să fie atentă
 const cuStart = c => c.sec && !c.singur && !privesc; // cineva se pregătește: ceasul așteaptă
 function front(c, l) {
   const doze = [...new Set((c.d.match(/\{\d\}/g) || []))], m = doze.length === 1 ? cate(+doze[0][1]) : 0;
-  const halbe = m ? h('div', { class: 'halbe' }, Array.from({ length: m }, (_, i) => { const x = icon('halba'); x.style.animationDelay = .55 + i * .22 + 's'; return x; })) : null;
+  const una = /cap la pahar/i.test(c.d) ? 'cap' : /\bshot/i.test(c.d) ? 'shot' : c.joc === 'roata' ? 'mirare' : '';
+  const halbe = una ? h('div', { class: 'halbe una' }, icon(una)) : m > 6 ? h('div', { class: 'halbe multe' }, h('b', {}, String(m)), icon('halba')) : m ? h('div', { class: 'halbe' }, Array.from({ length: m }, (_, i) => { const x = icon('halba'); x.style.animationDelay = .55 + i * .22 + 's'; return x; })) : null;
   return h('div', { class: 'front' + (pericol(c) ? ' rau' : '') + (cuStart(c) ? ' cu-start' : '') },
     h('div', { class: 'txt' }, h('h2', {}, c.t), h('p', {}, rich(c.d, l)), c.ture ? h('small', {}, c.ture === 1 ? 'Ține o tură' : `Ține ${c.ture} ture`) : null),
     l || halbe ? h('div', { class: 'lat' }, l ? cerc(l) : null, halbe) : null,
@@ -383,7 +399,7 @@ function front(c, l) {
 function placeCard() {
   const el = $('open'), { W, H, gw } = D, x = gw + 12, w = Math.min(W - x - 14, 760), ht = Math.min(H - 22, 480);
   D.cx = x + (W - x - 14 - w) / 2; D.cy = (H - ht) / 2 - 2; D.ch = ht;
-  Object.assign(el.style, { left: D.cx + 'px', top: D.cy + 'px', width: w + 'px', height: ht + 'px' }); el.dataset.carte = 1;
+  Object.assign(el.style, { left: D.cx + 'px', top: D.cy + 'px', width: w + 'px', height: ht + 'px' }); el.dataset.carte = 1; el.classList.toggle('mic', ht < 310);
   const t = el.querySelector('.txt'); let s = lim(20, w / 11.5, 60); // cât mai mare: se citește de la distanță
   do t.style.setProperty('--fs', s + 'px'); while ((t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) && (s -= 1) > 13);
   sfatLoc();
@@ -392,7 +408,7 @@ const citire = c => lim(3500, c.d.length * 62, 8000); // cât să apuce cineva s
 async function arata(o, from, gata = []) {
   const c = byId(o.id), el = $('open'), fl = $('flood'), f0 = $('flood0');
   if (!c) { S.game.open = null; return inainte(); }
-  opreste(); busy = true; ocupat = false;
+  opreste(); busy = true; ocupat = false; miza = { g: c.g || 1, v: o.v || 0 };
   const { W, H, gw, gh } = D, eraMasa = undeE === 'masa';
   // cartea veche pleacă, culoarea nouă se varsă peste cea veche
   if (!el.hidden && el.firstChild) {
@@ -417,7 +433,7 @@ async function arata(o, from, gata = []) {
   const start = async () => { // textul rămâne pe loc, dispar doar butoanele
     laAtingere = null; ocupat = true; el.querySelector('.act')?.remove(); await semnal('ceas'); if (id !== live) return; libere(400); numara(c.sec);
   };
-  zi(gata.length ? `${gata.length > 1 ? 'S-au terminat' : 'S-a terminat'}: ${gata.join(', ')}.` : pick(REPLICI[cuStart(c) ? 'asteapta' : c.tip]));
+  zi(gata.length ? `${gata.length > 1 ? 'S-au terminat' : 'S-a terminat'}: ${gata.join(', ')}.` : zic(cuStart(c) ? 'asteapta' : c.tip));
   const flip = el.firstChild, w = el.clientWidth, ht = el.clientHeight, sx = from ? from.ch / w : .3, sy = from ? from.cw / ht : .3;
   await Promise.all([
     anim(el, [{ transform: `translate(${x - D.cx - w / 2}px,${y - D.cy - ht / 2}px) rotate(${90 + (from ? from.j : -20)}deg) scale(${sx},${sy})` }, { transform: 'translate(0px,0px) rotate(0deg) scale(1,1)' }], 600),
@@ -427,7 +443,7 @@ async function arata(o, from, gata = []) {
   flip.getAnimations().forEach(a => a.cancel()); el.getAnimations().forEach(a => a.cancel()); flip.lastChild.remove(); flip.style.transformStyle = 'flat';
   busy = false;
   if (privesc) return libere(300);
-  if (c.joc) { ocupat = true; later(() => ({ bomba, cartof })[c.joc](el, c), citire(c)); return; }
+  if (c.joc) { ocupat = true; later(() => ({ bomba, cartof, moneda, zar, roata })[c.joc](el, c, o.l), citire(c)); return; }
   if (cuStart(c)) { ocupat = true; later(() => { laAtingere = start; }, 400); return; } // Start sau oriunde pe ecran
   if (c.sec) later(start, citire(c));
   libere(700); if (!c.sec) pandeste();
@@ -439,7 +455,7 @@ function numara(sec) { // Paharnicul numără în balon, iar marginea ecranului 
   clock = setInterval(async () => {
     if (--s <= 0) {
       clearInterval(clock); const id = live; ocupat = true; $('sfat').classList.remove('da'); sunet.gresit(); vibra(700);
-      mod('carte', { stare: 'bucuros', st: 'halba', dr: 'ceas' }); zi(pick(REPLICI.timp));
+      mod('carte', { stare: 'bucuros', st: 'halba', dr: 'ceas' }); zi(zic('timp'));
       await strigat('STOP!'); if (id === live) { libere(300); pandeste(); }
       return;
     }
@@ -469,13 +485,13 @@ function inPatru(text, scala = 1) { // același cuvânt, întors spre fiecare pa
   const y = D.rh * .345, x = D.rw * .36;
   return pune('strigat', [[0, y, 0], [0, -y, 180], [-x, 0, 90], [x, 0, -90]].map(([l, t, u]) => h('b', { style: `left:${l}px;top:${t}px;--u:${u}deg;font-size:calc(var(--f)*${scala})` }, text)));
 }
-async function strigat(text) {
+async function strigat(text, desen = icon('ceas')) {
   const id = live; $('semnal').replaceChildren();
-  pune('val'); const s = pune('stea', svg(`<svg viewBox="0 0 200 200">${stea(20, 100, 76, '#ffd93b')}</svg>`)), t = inPatru(text, .86), d = pune('disc', icon('ceas'));
+  pune('val'); const s = pune('stea', svg(`<svg viewBox="0 0 200 200">${stea(20, 100, 76, '#ffd93b')}</svg>`)), t = inPatru(text, lim(.42, 4.3 / text.length, 1)), d = pune('disc', desen);
   d.style.setProperty('--d', D.rh * .3 + 'px');
   anim(s, [{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(.86) rotate(0deg)' }], 380, 'cubic-bezier(.2,1.3,.4,1)');
   for (const e of [t, d]) anim(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .6 }, { transform: 'scale(1)' }], 460, 'ease-out');
-  await wait(1700); await gataSemnal(id);
+  await wait(1900); await gataSemnal(id);
 }
 async function explozie() {
   const id = live; $('semnal').replaceChildren(); sfaraie(false); sunet.bum(); zgomot(1.6, .5, 900, 40, .12); vibra([500, 80, 300, 80, 700]);
@@ -507,7 +523,7 @@ async function bum(el, text, stare) { // cartea rămâne aceeași sub explozie; 
   const id = live; $('gm').classList.remove('sperie');
   later(() => { el.querySelector('.front').classList.add('boom'); $('flood').className = 'boom'; mod('carte', stare); if (text) scrie(el, text); }, 350);
   await explozie(); if (id !== live) return;
-  zi(pick(REPLICI.bum)); libere(500);
+  zi(zic('bum')); libere(500);
 }
 function scrie(el, text) { el.querySelector('.txt p').replaceChildren(...rich(text)); el.querySelector('.lat')?.remove(); placeCard(); }
 async function bomba(el) {
@@ -521,7 +537,53 @@ async function cartof(el, c) {
   da(); zi('Fă, atinge și dă-l în stânga!'); laAtingere = () => { da(); sunet.gata(); if (!calm) el.querySelector('.front').animate([{ transform: 'translateX(-40px) rotate(-3deg)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); };
   fitil(22000 + Math.random() * 28000, r => $('gm').classList.toggle('sperie', r < .5), () => { laAtingere = null; bum(el, c.final, { stare: 'ars', dr: 'cartof' }); });
 }
-function spuneRegula(text, l) { zi('…'); const z = $('zice'); z.replaceChildren(...rich(text, l)); z.classList.add('mult'); sunet.vorba(40); }
+// Aruncările: se văd mari, pe tot ecranul, iar rezultatul e scris spre toate cele patru părți
+async function verdict(id, cuvant, desen, text, l, rau) {
+  if (id !== live) return;
+  rau ? sunet.gresit() : sunet.ding(); clinc(.15); vibra(rau ? [350, 80, 350] : [120, 60, 120]);
+  mod('carte', rau ? { stare: 'clip', toarna: true } : { stare: 'bucuros', st: 'halba', dr: 'mirare' });
+  await strigat(cuvant, desen); if (id !== live) return;
+  spuneRegula(text, l); libere(500);
+}
+const cade = o => anim(o, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 260, 'ease-out');
+async function moneda(el, c, l) {
+  const id = live, iese = rnd(2), [cuvant, text] = c.fete[iese];
+  $('semnal').replaceChildren(); pune('val'); const m = pune('obiect moneda', icon('moneda'), icon('moneda2')), sus = D.rh * .16;
+  for (let i = 0; i < 7; i++) clinc(i * i * .045); ton(300, .5, 'sine', .2, 0, 1200);
+  await anim(m, [{ transform: 'perspective(900px) translateY(0px) rotateX(0deg) scale(.4)' }, { transform: `perspective(900px) translateY(${-sus}px) rotateX(1080deg) scale(1.1)`, offset: .45 }, { transform: `perspective(900px) translateY(0px) rotateX(${2160 + iese * 180}deg) scale(1)` }], 2400, 'cubic-bezier(.3,.3,.35,1)');
+  cioc(0); await wait(500); await verdict(id, cuvant, icon(iese ? 'moneda2' : 'moneda'), text, l, !!iese);
+}
+const PUNCTE = [[5], [1, 9], [1, 5, 9], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+const fataZar = n => svg(`<svg viewBox="0 0 200 200"><rect x="14" y="14" width="172" height="172" rx="36" fill="#fff"/><path d="M150 14a36 36 0 0 1 36 36v100a36 36 0 0 1-36 36H50a36 36 0 0 1-34-24c96 4 144-52 134-148z" fill="#dfe3f5"/>${PUNCTE[n - 1].map(p => `<circle cx="${[152, 48, 100][p % 3]}" cy="${48 + 52 * Math.floor((p - 1) / 3)}" r="17" fill="${n === 1 ? '#e8264a' : '#2b0a16'}"/>`).join('')}</svg>`);
+async function zar(el, c, l) {
+  const id = live, n = 1 + rnd(6); let f = 1 + rnd(6);
+  $('semnal').replaceChildren(); pune('val'); const z = pune('obiect', fataZar(f));
+  await cade(z);
+  for (let i = 0, d = 90; i < 11; i++, d *= 1.18) { // se rostogolește tot mai încet
+    if (id !== live) return;
+    f = i === 10 ? n : 1 + (f + rnd(4)) % 6; z.replaceChildren(fataZar(f)); zgomot(.05, .4, 3000, 900);
+    await anim(z, [{ transform: `translateX(${(i % 2 ? 1 : -1) * (10 - i) * 7}px) rotate(${(i % 2 ? 1 : -1) * (10 - i) * 5}deg)` }, { transform: 'none' }], d, 'ease-out');
+  }
+  cioc(0); await wait(450);
+  const bine = (n === 1) !== !!c.altul, cuvant = n === 1 ? (c.altul ? 'BEI 6!' : 'SCAPI!') : n + ' GURI!';
+  await verdict(id, cuvant, fataZar(n), n === 1 ? (c.altul ? 'Ghinion! Bei tu 6 guri.' : 'Ai scăpat! Împarți 6 guri.') : c.altul ? `{P} bea ${n} guri.` : `Bei ${n} guri.`, l, !bine);
+}
+const FELII = ['#ffd93b', '#ff7a4d', '#fff0e8', '#5fdcb4', '#83ccff', '#ff9ec4', '#ffd93b', '#b9d934'];
+async function roata(el, c, l) {
+  const id = live, R = ROATA[S.lvl], n = rnd(R.length), pas = 360 / R.length, pct = u => [100 + 94 * Math.sin(u * Math.PI / 180), 100 - 94 * Math.cos(u * Math.PI / 180)].map(x => x.toFixed(2)).join(' ');
+  const felii = R.map(([t], i) => { const k = t.split(' '), jos = k.length > 1 ? k.pop() : ''; return `<path d="M100 100L${pct((i - .5) * pas)}A94 94 0 0 1 ${pct((i + .5) * pas)}Z" fill="${FELII[i]}" stroke="#17060d" stroke-width="3"/><g transform="rotate(${i * pas} 100 100)"><text x="100" y="${jos ? 30 : 38}">${k.join(' ')}</text><text x="100" y="49">${jos}</text></g>`; }).join('');
+  $('semnal').replaceChildren(); pune('val'); const r = pune('obiect roata', svg(`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#17060d"/>${felii}<circle cx="100" cy="100" r="24" fill="#17060d"/><use href="#s-boier" x="80" y="79" width="40" height="40"/></svg>`));
+  const ac = pune('ac', svg('<svg viewBox="0 0 40 50" width="44" height="55"><path d="M4 4h32L20 46z" fill="#e8264a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>')), raza = D.rh * .74 * 1.16 / 2;
+  r.style.setProperty('--d', D.rh * .74 * 1.05 + 'px'); ac.style.transform = `translate(-22px,${-raza - 14}px)`;
+  let d = 45; (function rr() { if (id !== live || d > 420) return; sunet.tic(); later(rr, d *= 1.1); })();
+  await anim(r, [{ transform: 'rotate(0deg)' }, { transform: `rotate(${360 * 6 - n * pas + (Math.random() - .5) * pas * .7}deg)` }], 4400, 'cubic-bezier(.12,.7,.14,1)');
+  if (id !== live) return; cioc(0); await wait(700);
+  const t = R[n][0], bine = /Scapi|Dai/.test(t), desen = /shot/i.test(t) ? 'shot' : t === 'Cap' ? 'cap' : t === 'Scapi' ? 'boier' : 'halba';
+  await verdict(id, (t === 'Cap' ? 'CAP LA PAHAR' : t.toUpperCase()) + '!', icon(desen), R[n][1], l, !bine);
+}
+function spuneRegula(text, l) { zi('…'); const z = $('zice'); z.replaceChildren(...rich(text, l)); z.classList.add('mult'); sunet.vorba(40);
+  for (let f = 22; z.offsetTop < 58 && f > 14;) z.style.fontSize = --f + 'px'; // să nu urce peste butoane
+}
 function sticla(el, c) {
   mod('carte', { stare: 'clip', st: 'halba' }); spuneRegula(c.final);
   const { W, H, gw } = D, L = Math.min(H - 16, (W - gw) * .8, 460), w = L * 80 / 260, start = rnd(360), id = live;
@@ -595,7 +657,7 @@ function degete(el, c) {
 /* ---------- Butoanele mici ---------- */
 function legi() {
   const G = S.game;
-  const f = foaie('Legi pe masă', G.laws.map(l => { const t = Math.ceil(l.left / S.n); return h('div', { class: 'lege' }, h('div', {}, h('strong', {}, l.t), rich(l.d), h('small', {}, `Mai ține ${t === 1 ? 'o tură' : t + ' ture'}`)),
+  const f = foaie('Legi pe masă', G.laws.map(l => { const t = Math.ceil(l.left / S.n); return h('div', { class: 'lege' }, h('div', {}, h('strong', {}, l.t), rich(l.d, null, l), h('small', {}, `Mai ține ${t === 1 ? 'o tură' : t + ' ture'}`)),
     h('button', { type: 'button', class: 'ico', 'aria-label': 'Scoate legea', onclick: () => { G.laws = G.laws.filter(x => x !== l); save(); legiUI(); f.remove(); if (G.laws.length) legi(); } }, line(X))); }));
 }
 $('b-laws').onclick = legi;

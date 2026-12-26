@@ -27,6 +27,18 @@
     <path d="M150 66c-8 8-20 4-24 0-2 22-20 22-22 4 14-2 26-8 34-18z" fill="#e9d6d2"/>
   </symbol>
 
+  <symbol id="s-shot" viewBox="0 0 200 200">
+    <path d="M40 22h120l-17 152a14 14 0 0 1-14 12H71a14 14 0 0 1-14-12z" fill="#fff0e8"/><path d="M126 22h34l-17 152a14 14 0 0 1-14 12h-20c14-46 18-104 17-164z" fill="#e3cbc6"/>
+    <path d="M54 58h92l-10 94H64z" fill="#ff8a1f"/><path d="M122 58h24l-10 94h-22c6-30 8-62 8-94z" fill="#d95f00"/><path d="M54 58h92l-1.500 13h-89z" fill="#ffd08a"/>
+    <path d="M70 84l5 48" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="s-cap" viewBox="0 0 200 200">
+    <g transform="rotate(-142 100 92)"><path d="M136 72h20a20 20 0 0 1 20 20v30a20 20 0 0 1-20 20h-20" fill="none" stroke="#fff0e8" stroke-width="14"/><path d="M42 46h100l-7 118a10 10 0 0 1-10 9H59a10 10 0 0 1-10-9z" fill="#fff0e8"/><path d="M52 56h80l-6 107H58z" fill="#ffe9b8"/><path d="M112 56h20l-6 107h-20c5-34 7-70 6-107z" fill="#f0cf8a"/><path d="M36 46a9 9 0 0 1 9-9h94a9 9 0 0 1 0 18H45a9 9 0 0 1-9-9z" fill="#fff"/></g>
+    <path d="M52 146c12 16 18 25 18 33a18 18 0 0 1-36 0c0-8 6-17 18-33z" fill="#f5a800"/><path d="M96 168c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z" fill="#f5a800"/>
+  </symbol>
+  <symbol id="s-moneda" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#c08f00"/><circle cx="100" cy="100" r="84" fill="#ffd93b"/><circle cx="100" cy="100" r="74" fill="none" stroke="#c08f00" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/><use href="#s-boier" x="42" y="40" width="116" height="116"/></symbol>
+  <symbol id="s-moneda2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#c08f00"/><circle cx="100" cy="100" r="84" fill="#ff7a4d"/><circle cx="100" cy="100" r="74" fill="none" stroke="#8c1136" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/><use href="#s-halba" x="46" y="44" width="112" height="112"/></symbol>
+
   <symbol id="s-boier" viewBox="0 0 200 200">
     <path d="M58 100c0 52 18 76 42 76s42-24 42-76z" fill="#ffc49b"/>
     <path d="M112 100h30c0 52-18 76-42 76 18-18 16-50 12-76z" fill="#ee9f78"/>
@@ -153,7 +165,7 @@
     </section>
     <section>
       <h2>Cât de tare să torn?</h2>
-      <p>O gură e o înghițitură obișnuită, nu paharul întreg.</p>
+      <p>O gură e o înghițitură obișnuită. Un shot se poate schimba oricând cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar, nu unul plin.</p>
       <div id="levels" role="radiogroup" aria-label="Cât de tare"></div>
     </section>
     <section>
@@ -161,7 +173,7 @@
       <p>Le recunoști din orice colț al mesei, fără să citești. Atinge-le ca să le auzi.</p>
       <div id="legenda">
         <button type="button" id="l-bun"><b>Deschisă la culoare</b><span>Stați liniștiți, fără grabă. Se aude un dop.</span></button>
-        <button type="button" id="l-rau"><b>Neagră, cu dungi</b><span>Atenție toată masa: ceas, bombă, sticlă. Se aude alarma.</span></button>
+        <button type="button" id="l-rau"><b>Neagră, cu dungi</b><span>Atenție toată masa: ceas, bombă, shot. Se aude alarma.</span></button>
       </div>
       <div id="packs"></div>
     </section>
@@ -177,7 +189,7 @@
       <form id="own-form"><textarea id="own-text" rows="2" maxlength="160" placeholder="[cineva] povestește faza de la mare sau bea 2 guri." aria-label="Textul cărții"></textarea><button class="ghost">Pune în pachet</button></form>
       <ul id="own"></ul>
     </section>
-    <p class="fine">Pentru 18+. Merge la fel de bine și fără alcool. Cine conduce nu bea.</p>
+    <p class="fine">Pentru 18+. Oricine poate zice pas. Merge la fel de bine și fără alcool. Cine conduce nu bea.</p>
   </div>
   <footer>
     <p id="err" role="alert"></p>
