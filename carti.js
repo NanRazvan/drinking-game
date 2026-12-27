@@ -409,7 +409,7 @@ carte('noroc picant', 'Sticla picantă', 'Învârt sticla. Spre cine arată te a
 carte('noroc capcane shot', 'Ruleta cu apă', '{P} amestecă trei păhărele: două cu apă, unul cu vodcă. Bei unul cu față de poker. Masa nu ghicește ce a fost: dai un shot.', { niv: 1 });
 carte('noroc shot', 'Bei sau riști', 'Bei {3} acum sau riști. Dacă riști, arunc moneda: ies eu, scapi. Iese paharul, bei un shot.', { niv: 1, joc: 'moneda', risc: true, fete: [['SCAPI!', 'Ai riscat bine. Nu bei nimic.'], ['SHOT!', 'Ai riscat, ai pierdut. Bei un shot.']] });
 carte('noroc shot', 'Numărul tău', 'Alegi un număr de la 1 la 6, apoi arunc zarul. Nimerești: toți ceilalți, cap la pahar. Nu nimerești: bei {4}.', { niv: 2, joc: 'zar', simplu: true });
-carte('noroc guri', 'Pușculița', 'Arunc moneda. Dacă ies eu, scapi și pușculița crește. Dacă iese paharul, o golești: bei {U}, în ritmul tău.', { pusc: true, ori: 4, joc: 'moneda', fete: [['CREȘTE!', 'Scapi. Acum sunt {U} în pușculiță.'], ['IEI!', 'Ai golit pușculița.']] });
+carte('noroc guri', 'Pușculița', 'Arunci moneda. Ies eu: scapi și pușculița crește. Iese paharul: bei {U}.', { pusc: true, ori: 4, joc: 'moneda', fete: [['CREȘTE!', 'Scapi. Acum sunt {U} în pușculiță.'], ['IEI!', 'Ai golit pușculița.']] });
 carte('noroc capcane', 'Dă pe dinafară', 'Halba se umple și gurile se adună. Atingi ecranul la timp: le împarți. Dă pe dinafară: le bei tu.', { g: 2, joc: 'deborda' });
 
 /* ---------- Capcane ---------- */

@@ -181,6 +181,13 @@ nav .round{width:var(--nav,46px);height:var(--nav,46px);padding:calc(var(--nav,4
 #b-laws svg{stroke:none}
 .round i{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--lamaie);color:var(--cerneala);font:700 14px/22px Rubik,sans-serif;text-align:center}
 
+/* Pușculița: stă în dreapta sus, departe de Paharnic, și adună guri */
+#pusc{right:8px;top:0;z-index:4;display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 16px 3px 8px;border-radius:26px;background:var(--noapte);color:var(--spuma);text-align:start;font-size:13px;font-weight:600;line-height:1.1}
+#pusc svg{width:36px;height:36px;flex:none}
+#pusc b{display:block;font:900 21px/1.1 Sansita,Georgia,serif;color:var(--lamaie);white-space:nowrap}
+#pusc:active{background:#651029}
+#gm[hidden]~#pusc{display:none}
+
 /* Cartea deschisă */
 .k-bea{--k:#ffcf24}.k-toti{--k:#ff7d45}.k-adevar{--k:#5fb8ff}.k-curaj{--k:#a98cff}.k-duel{--k:#ff86b8}.k-lege{--k:#35c79b}.k-virus{--k:#b9d934}
 .k-joc,.k-ceas,.k-bomba,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff79b4}.k-nici{--k:#ffb35c}.k-vot{--k:#6fe0e0}.k-capcana{--k:#ff6a5c}.k-rol{--k:#e6c84f}.k-shot,.k-cap{--k:#ff8a4a}.k-rau{--k:#d3142f}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
