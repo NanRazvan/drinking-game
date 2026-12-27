@@ -44,7 +44,9 @@ Textele, desenele și numele sunt originale.
 4. Bomba, sticla, moneda, zarul, roata, alarma și întrebările rapide pornesc singure, după ce apucați să citiți.
 5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
 
-Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
+La fiecare joc nou te întreabă dacă pornești sunetul.
+
+Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
 
 ### Nivelurile
 
@@ -95,7 +97,7 @@ Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocăr
 |---|---|---|
 | Ce sunt | Bei, împarți, răspunzi, reguli, roluri, boli. Capcanele se prefac și ele liniștite | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
 | Cum arată | Carte deschisă la culoare, fundal în culoarea categoriei | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
-| Cum se aude | Dop, clinchet, ciocan, tobă, după felul cărții | Alarmă |
+| Cum se aude | Dop și turnat, pahare ciocnite, ciocan de judecător, tobă, zaruri, saxofon, după felul cărții | Lovitură gravă, ca la film |
 
 - **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
 - **Cronometru:** marginea ecranului se golește pe măsură ce trece timpul, roșie pe ultimele 5 secunde. La final, „STOP!” scris spre toate cele patru părți.
@@ -113,7 +115,7 @@ De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web s�
 ## Tehnologii
 
 - **Aplicație web instalabilă (PWA)**: HTML, CSS și JavaScript simplu. Fără framework, fără pas de build, fără server propriu.
-- **SVG** pentru desene, **Web Animations** pentru mișcare, **Web Audio** pentru sunete.
+- **SVG** pentru desene, **Web Animations** pentru mișcare, **Web Audio** pentru sunete. Sunetele sunt libere (CC0), amestecate de noi.
 - **Service worker** ca să meargă fără internet, **localStorage** ca să țină minte alegerile și partida.
 - De ce nu nativ: fără App Store, o aplicație semnată cu un cont Apple gratuit expiră după 7 zile. Contul de dezvoltator e 99 $ pe an. Un link merge imediat, și pe Android.
 
@@ -126,6 +128,7 @@ De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web s�
 | `game.js` | Logica jocului și mini-jocurile |
 | `style.css` | Aspectul |
 | `index.html` | Pagina și desenele |
+| `sunete/` | Sunetele jocului. Sursele sunt în `sunete/SURSE.md` |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Instalarea pe telefon și modul fără internet |
 | `fonts/` | Sansita Swashed și Rubik, ambele cu licență SIL Open Font |
 
