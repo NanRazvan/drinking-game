@@ -188,7 +188,7 @@
     <section>
       <h2>Câți sunteți la masă?</h2>
       <p>Stați în cerc, cu telefonul la mijloc. O atingere oriunde pe ecran și vine cartea următoare. Cine atinge e „tu”.</p>
-      <div id="cati"><button type="button" class="pas" id="minus" aria-label="Mai puțini">−</button><output id="n-oameni" aria-live="polite"></output><button type="button" class="pas" id="plus" aria-label="Mai mulți">+</button></div>
+      <div id="cati"><button type="button" class="pas" id="minus" aria-label="Mai puțini">−</button><output id="n-oameni" aria-live="polite"></output><button type="button" class="pas" id="plus" aria-label="Mai mulți">+</button><svg id="scaune" viewBox="0 0 120 120" aria-hidden="true"></svg></div>
     </section>
     <section>
       <h2>Cât de tare să torn?</h2>
@@ -211,6 +211,7 @@
       <div class="opt" id="r-ecran"><span><b>Ecran complet</b>Dispare bara browserului</span><button type="button" class="ghost" id="b-ecran">Pornește</button></div>
       <div class="opt" id="r-instal" hidden><span><b>Pune jocul pe telefon</b>Merge și fără internet</span><button type="button" class="ghost" id="b-instal">Instalează</button></div>
       <label class="opt"><span><b>Sunete</b>Cărți, ceas, bombă, gong. E mai fun cu ele</span><input type="checkbox" role="switch" id="opt-snd"></label>
+      <label class="opt"><span><b>Muzică</b>Tema casei, încet, pe fundal</span><input type="checkbox" role="switch" id="opt-muz"></label>
     </section>
     <section>
       <h2>Cărțile voastre</h2>
@@ -222,7 +223,7 @@
   </div>
   <footer>
     <p id="err" role="alert"></p>
-    <div><button type="button" class="ghost" id="reset" hidden>Joc nou</button><button type="button" class="main" id="start">Împarte cărțile</button></div>
+    <div><button type="button" class="ghost" id="reset" hidden>Cere nota</button><button type="button" class="main" id="start">Împarte cărțile</button></div>
   </footer>
 </main>
 
@@ -256,7 +257,7 @@
       <nav>
         <button type="button" id="b-menu" class="round" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button type="button" id="b-ecran2" class="round" aria-label="Ecran complet"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        <button type="button" id="b-snd" class="round" aria-pressed="true" aria-label="Sunet"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path class="da" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="nu" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg></button>
+        <button type="button" id="b-snd" class="round" aria-label="Sunet"><svg viewBox="0 0 24 24"><g class="dif"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path class="da" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="nu" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></g><path class="note" d="M9 18V5.500l10-2V16M9 18a2.700 2.700 0 1 1-5.400 0A2.700 2.700 0 0 1 9 18zM19 16a2.700 2.700 0 1 1-5.400 0A2.700 2.700 0 0 1 19 16z"/></svg></button>
         <button type="button" id="b-inapoi" class="round" aria-label="Cartea dinainte"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button type="button" id="b-laws" class="round" aria-label="Legi în vigoare"><svg viewBox="0 0 200 200"><use href="#s-sul"/></svg><i id="n-laws"></i></button>
       </nav>

@@ -25,6 +25,8 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 - **Pentru oameni de 25 de ani:** fără cărți boomer, cu capcane care te fac să bei „din greșeală”.
 - Cărți cerute: „Iei 2” și „Dai 3”, Frate de băut, Regula ta, Free pass, Șogori, Question master, Fumătorii.
 - **Sunete puține și curate**, doar unde contează: carte nouă, pericol, numărătoare, rezultat. Paharnicul nu are voce.
+- **Muzică tematică pe fundal**, discretă, care se poate opri separat de sunete.
+- **Să nu arate făcut de AI:** grafică și mișcare după ghiduri de design și de jocuri.
 - Fără avans automat și fără citit cu voce tare: lumea mai stă la bârfă între ture.
 
 ## Ce am luat de la fiecare
@@ -41,11 +43,13 @@ Textele, desenele și numele sunt originale.
 
 1. Alegi câți sunteți, cât de tare să toarne și ce cărți intră. Alegerile rămân ținute minte.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
-3. O atingere oriunde aduce cartea următoare. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
+3. O atingere oriunde aduce cartea următoare. Cartea se poate și arunca de pe masă, cu degetul, în orice direcție. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
 4. Bomba, sticla, moneda, zarul, roata, alarma și întrebările rapide pornesc singure, după ce apucați să citiți.
 5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
 
-La fiecare joc nou te întreabă dacă pornești sunetul.
+6. La final, din meniu, **Cere nota**: câte cărți, câte guri, câte shoturi și cât a durat. Se poate trimite pe grup, ca poză.
+
+La fiecare joc nou te întreabă cum să sune: muzică și sunete, doar sunete sau nimic. Butonul de sunet de pe masă trece prin aceleași trei variante.
 
 Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
 
@@ -62,7 +66,8 @@ Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a 
 
 - De la Casual în sus, aceeași carte poate ieși cu o gură în plus sau în minus de la o tragere la alta.
 - Textul de pe carte e scurt, câte o frază pe rând. Roșu = se bea, verde = dai sau scapi, albastru = despre cine e vorba. Culorile se pun singure, din cuvinte (`COLORAT` în `game.js`).
-- Lângă titlu e un desen animat care arată despre ce e cartea; același desen se mișcă, șters, pe fundal (`tema` în `game.js`). Capcanele nu se dau de gol.
+- În panoul din dreapta e un desen animat care arată despre ce e cartea (`tema` în `game.js`), cine e vizat și cât se bea. Capcanele nu se dau de gol.
+- La „Guri pe cărți” din notă intră, de pe fiecare carte jucată, doza cea mai mare. Nu e cât a băut fiecare.
 - Mesajele mari (STOP!, CAPCANĂ!, rezultatele) sunt scrise o dată pentru tine și o dată, întors, pentru cine stă în față, cu ce ai de făcut dedesubt: verde = bine, roșu = bei. Stau 3-4 secunde.
 - La egalitate, la vot, beau toți cei aleși.
 - Pușculița se vede pe masă dreapta sus; la fiecare 4 cărți crește cu o gură.
@@ -102,8 +107,8 @@ Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provoc
 | | Liniștite | Periculoase |
 |---|---|---|
 | Ce sunt | Bei, împarți, răspunzi, reguli, roluri, boli. Capcanele se prefac și ele liniștite | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
-| Cum arată | Carte deschisă la culoare, fundal în culoarea categoriei | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
-| Cum se aude | Doar cartea pe masă | O lovitură gravă |
+| Cum arată | Carte pe hârtie, fundal în culoarea categoriei | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
+| Cum se aude | Doar cartea pe masă | O lovitură gravă, iar muzica se înfundă |
 
 - **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
 - **Cronometru:** marginea ecranului se golește pe măsură ce trece timpul, roșie pe ultimele 5 secunde. La final, „STOP!” scris spre toate cele patru părți.
@@ -111,17 +116,26 @@ Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provoc
 - **Bombă:** marginea bate în ritmul ticăitului, apoi „BUM!” spre toate cele patru părți. Cartea de dedesubt rămâne aceeași.
 - Marginea bate de cel mult 2-3 ori pe secundă, ca să nu deranjeze ochii sensibili.
 
+## Cum arată și cum se mișcă
+
+- **Modelul:** etichetele de chibrituri și de bere din anii '60 din Est. Margine de hârtie, colțuri drepte, un contur de cerneală, culoare plină, umbre din linii de raster, un singur desen mare, seria și numărul pe verticală. Fără degradeuri, umbre moi sau colțuri foarte rotunde.
+- **Fiecare fel de carte are două cerneluri:** `--k` (fondul) și `--k2` (soarele din spatele desenului), în `style.css`.
+- **Mișcarea spune ce s-a întâmplat:** cartea cade pe masă și o clintește, textul apare de sus în jos, numărul de guri urcă. Meniurile se mișcă sub jumătate de secundă și ies mai repede decât intră.
+- **Cu „Reducerea mișcării” pornită pe telefon**, animațiile dispar.
+- **Muzica** are două piste care merg odată: fondul (bas, chitară, țambal, tobe) și melodia (clarinet, acordeon), care cântă o tură și tace una. La cărțile periculoase rămâne doar fondul, înfundat; la gong și explozii se dă la o parte. Se oprește în meniu și când telefonul se blochează.
+
 ## Ecran complet
 
 - **iPhone:** Safari și Chrome nu lasă o pagină să-și ascundă bara. Merge doar de pe ecranul principal: Partajare (în Safari nou, sub butonul cu trei puncte) → „Adaugă la ecranul principal”, apoi deschizi jocul de pe iconiță. Merge și fără internet.
 - **Android:** ecranul complet pornește singur la „Împarte cărțile”. Se poate și instala, din meniul Chrome.
 
-De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze. Pe Android vibrează.
+De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze. Din iOS 18, jocul obține totuși o bătaie scurtă la atingere, cu un comutator invizibil sub deget. Pe Android vibrează normal.
 
 ## Tehnologii
 
 - **Aplicație web instalabilă (PWA)**: HTML, CSS și JavaScript simplu. Fără framework, fără pas de build, fără server propriu.
-- **SVG** pentru desene, **Web Animations** pentru mișcare, **Web Audio** pentru sunete. Sunetele sunt libere (CC0), amestecate de noi.
+- **SVG** pentru desene, **Web Animations** pentru mișcare, **Web Audio** pentru sunete. Sunetele sunt libere (CC0), amestecate de noi. Muzica e compusă pentru joc.
+- Bătaia la atingere de pe iPhone folosește ideea din [ios-haptics](https://www.npmjs.com/package/ios-haptics) (MIT).
 - **Service worker** ca să meargă fără internet, **localStorage** ca să țină minte alegerile și partida.
 - De ce nu nativ: fără App Store, o aplicație semnată cu un cont Apple gratuit expiră după 7 zile. Contul de dezvoltator e 99 $ pe an. Un link merge imediat, și pe Android.
 
@@ -134,7 +148,8 @@ De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web s�
 | `game.js` | Logica jocului și mini-jocurile |
 | `style.css` | Aspectul |
 | `index.html` | Pagina și desenele |
-| `sunete/` | Sunetele jocului. Sursele sunt în `sunete/SURSE.md` |
+| `sunete/` | Sunetele și muzica. Sursele sunt în `sunete/SURSE.md`, iar muzica se generează din `sunete/surse/` |
+| `imagini/` | Textura de hârtie |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Instalarea pe telefon și modul fără internet |
 | `fonts/` | Sansita Swashed și Rubik, ambele cu licență SIL Open Font |
 

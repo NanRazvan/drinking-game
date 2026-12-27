@@ -11,3 +11,8 @@ Fiecare fișier de aici e un amestec făcut din sunete publicate sub CC0 1.0 (do
 - **SFX Kit (Wyzowl), prin pachetul npm @fastmotion/sfx:** cinematic-drum-big.flac, cinematic-slam-massive.flac, mechanical-latch-heavy.flac, mechanical-switch-light.flac, move-spring.flac, notification-failure-low.flac, notification-failure-minor.flac, notification-message-in-clear.flac, notification-success-chime.flac, notification-success-warm.flac, phone-vibrate-table.flac, shimmer-medium-soft.flac, tone-step-3.flac
 - **SFX Kit（Wyzowl）:** 105-coin.wav, 106-coin.wav
 - **The Motion Monkey · Retro Arcade Sounds:** 034-explosion.wav
+
+## Muzica
+
+`muzica-fond.mp3`, `muzica-melodie.mp3` și `final.mp3` sunt o compoziție originală, făcută pentru joc: `surse/muzica.py` scrie notele, `surse/mixaj.py` le cântă și le amestecă, `surse/final.py` face încheierea de la nota de plată.
+Instrumentele vin din banca de sunete FluidR3 GM (Frank Wen și colaboratorii, licență MIT), cântate cu FluidSynth.
