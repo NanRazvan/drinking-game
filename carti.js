@@ -295,14 +295,14 @@ carte('curaj timp', 'Bodyguardul', '{P} e bodyguard la club. Îl convingi să te
 carte('curaj jocuri', 'Tu-dum', 'Faci din gură sunetul a trei aplicații. Cine recunoaște una împarte {1}. Rămâne vreuna: bei {3}.', { g: 3 });
 carte('curaj shot', 'Cine răspunde', 'Suni pe cineva care crezi că îți răspunde acum. Răspunde: dai un shot. Nu răspunde: bei un shot.', { g: 3, niv: 1 });
 carte('curaj shot', 'Fără mâini', 'Bei un shot fără mâini. Îți iese: dai și tu un shot. Verși: mai bei {2}.', { g: 3, niv: 1 });
-carte('curaj noroc', 'Ce șanse sunt?', 'Îi dai {pd} o provocare. La trei, ziceți amândoi un număr de la 1 la 3. Același: o face sau bea {4}. Diferit: bei tu {2}.');
-carte('curaj jocuri', 'Cât ceri?', '{P} îți dă o provocare. Zici câte guri ceri, cel mult {M}. Le bea cineva: o faci. Nimeni: bei tu {2}.', { g: 3, niv: 1, min: 3 });
+carte('curaj noroc', 'Ce șanse sunt?', 'Îi dai {pd} o provocare. La trei, arătați fiecare 1, 2 sau 3 degete. La fel: o face sau bea {3}. Altfel bei tu {3}.');
+carte('curaj jocuri', 'Contra cost', '{P} îți dă o provocare. O faci doar dacă altcineva bea {4}. Nu vrea nimeni: bei tu {2}.', { g: 3, niv: 1, min: 3 });
 carte('curaj capcane', 'Alibiul', 'Scrii unui prieten: „Zi că am dormit la tine”. Răspunde „ok”: împarți {M}. Întreabă ceva sau tace: bei {3}.', { g: 3, niv: 1 });
 carte('curaj reguli shot', 'Facem schimb', 'Schimbi cu {p} ceva de pe voi: șapcă, ceas, hanorac. Cine refuză sau îl dă jos primul bea un shot.', { g: 3, niv: 1, tine: 'joc', lege: 'Doi oameni au făcut schimb de haine sau accesorii. Cine le dă jos primul bea un shot.' });
 
 /* ---------- Jocuri de masă ---------- */
 carte('jocuri', 'Piatră, hârtie, foarfecă', 'Joci cu {p}, două din trei. Cine pierde bea {2}.');
-carte('jocuri capcane', 'Trădare', 'La trei, tu și {p} strigați „pace” sau „trădare”. Un trădător: bea {3} cine a zis pace. Doi: beți câte {3}. Zero: scăpați.');
+carte('jocuri capcane', 'Trădare', 'La trei, tu și {p} strigați „pace” sau „trădare”. Doar pace: scăpați. Altfel bea {3} cine a fost trădat.');
 carte('jocuri', 'Rima', 'Zici un cuvânt. Pe rând, fiecare zice o rimă. Cine se blochează bea {2}.');
 carte('jocuri', 'Lista de la after', '„Am fost la after și am luat o bere.” Pe rând, repetați tot și mai adăugați ceva. Cine greșește bea {2}.');
 carte('jocuri timp curaj', 'Fără cuvinte', 'Mimezi cea mai penibilă fază a ta la beție. {P} ghicește. Nu iese: beți câte {2}.', { g: 3, sec: 30 });
@@ -310,14 +310,14 @@ carte('jocuri shot', 'Trei din trei', '{P} îți pune trei întrebări despre vi
 carte('jocuri adevar shot', 'Pokerul minciunii', 'Povestești ceva despre tine. {P} zice: adevăr sau minciună. Nimerește: bei un shot. Greșește: bea un shot.', { g: 3, niv: 1 });
 carte('jocuri shot', 'Skandenberg', 'Skandenberg cu {p}. Cine pierde bea un shot.', { g: 3, niv: 1 });
 carte('jocuri shot', 'Cine clipește', 'Tu și {p} vă uitați în ochi. Cine clipește primul bea un shot.', { g: 3, niv: 1 });
-carte('jocuri timp shot', 'Licitația', 'Masa dă o temă. Tu și {p} licitați câte exemple ziceți. Cine oferă mai mult joacă. Iese: dă un shot. Nu iese: bea un shot.', { g: 3, niv: 1, sec: 30 });
+carte('jocuri shot', 'Licitația', 'Masa dă o temă. Tu și {p} ziceți câte exemple știți. Cine a zis mai mult le spune acum sau bea un shot.', { g: 3, niv: 1 });
 carte('jocuri shot toti', 'Paharul din mijloc', 'Fiecare toarnă puțin într-un pahar gol. Piatră, hârtie, foarfecă cu {p}. Cine pierde îl bea sau ia un shot.', { g: 3, niv: 1, min: 3 });
 carte('jocuri', 'Versul următor', '{P} cântă un vers și se oprește. Îl continui sau bei {3}.', { g: 3, niv: 1 });
 carte('jocuri', 'Șapte bum', 'Numărați pe rând. La 7 și multipli de 7: „bum” și schimbați sensul. Cine greșește bea {3}.', { g: 3, niv: 1 });
 carte('jocuri shot', 'Skandenberg de Suceava', 'Skandenberg cu {p}, cu mâna slabă și paharul în cealaltă. Cine pierde sau varsă: cap la pahar.', { g: 3, niv: 2 });
 carte('jocuri shot', 'Pariul', 'Pariezi cu {p} pe ceva ce aflați pe loc. Cine pierde: cap la pahar.', { g: 3, niv: 2 });
 carte('jocuri', 'Memoria', 'Zici ultimele trei cărți jucate, în ordine. Greșești: bei {3}. Le știi: împarți {3}.', { g: 3, niv: 2 });
-carte('jocuri toti', 'Degetul pe pahar', 'Toți cu un deget pe același pahar. La trei, îl țineți sau îl luați, iar tu strigi câte rămân. Ghicești: împarți {3}. Greșești: bei {3}.', { min: 3 });
+carte('jocuri toti', 'Degetul pe pahar', 'Toți cu un deget pe același pahar. La trei, tu strigi câte rămân, iar ceilalți îl iau sau nu. Greșești: bei {3}.', { min: 3 });
 carte('jocuri toti', 'Douăzeci și unu', 'Numărați pe rând până la 21. Fiecare zice unul, două sau trei numere. Cine ajunge la 21 bea {3}.', { min: 3 });
 carte('jocuri curaj', 'Voce de știri', 'Tu și {p} citiți mesaje din telefon cu voce de știri. Cine râde primul bea {3}.', { g: 3 });
 carte('jocuri toti', 'Numărătoarea', 'Numărați până la câți sunteți, fiecare când vrea. Doi deodată: beau câte {2}. Altfel, bea {2} cine zice ultimul număr.', { min: 4 });
@@ -325,7 +325,7 @@ carte('jocuri toti', 'Contact vizual', 'Capul în jos. La trei, vă uitați fix 
 carte('jocuri capcane', 'Interviu rapid', 'Îi pui {pd} întrebări rapide. Zice „da” sau „nu”: bea {3}. Rezistă: bei tu {3}.', { sec: 30 });
 carte('jocuri', 'Cap, umeri, brichetă', 'O brichetă între tine și {p}. Masa strigă „cap”, „umeri”, voi le atingeți. La „brichetă”, cine n-o prinde bea {3}.', { min: 3 });
 carte('jocuri toti', 'Galeria', 'Piatră, hârtie, foarfecă, doi câte doi. Cine pierde trece în galeria adversă. Cine pierde finala bea {3}, cu tot cu galerie.', { g: 3, min: 4 });
-carte('jocuri shot', 'Același gând', 'Masa zice o categorie. La trei, tu și {p} strigați un exemplu. Trei încercări. Vă iese: dați câte un shot. Nu iese: beți câte un shot.', { g: 3, niv: 1, min: 3 });
+carte('jocuri shot', 'Același gând', 'Masa zice o categorie. Tu și {p} aveți trei încercări să strigați deodată același lucru. Altfel beți câte un shot.', { g: 3, niv: 1, min: 3 });
 carte('jocuri vot', 'Suspectul', 'Închizi ochii. Masa alege pe cineva. Pui trei întrebări cu da sau nu. Ghicești: bea {3}. Greșești: bei tu {3}.', { min: 4 });
 carte('jocuri curaj', 'Meme pe sec', 'Descrii un meme cât mai sec. Cine îl recunoaște împarte {2}. Nimeni: bei {3}.', { min: 3 });
 

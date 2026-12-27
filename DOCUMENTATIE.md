@@ -45,7 +45,7 @@ Textele, desenele și numele sunt originale.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
 3. O atingere oriunde aduce cartea următoare. Cartea se poate și arunca de pe masă, cu degetul, în orice direcție. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
 4. Bomba, sticla, moneda, zarul, roata, alarma și întrebările rapide pornesc singure, după ce apucați să citiți.
-5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
+5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste. La întrebările rapide și la bombe, jocul așteaptă 8-12 secunde, după cât text are cartea, și pornește singur. Cine e gata mai repede atinge ecranul.
 
 6. La final, din meniu, **Cere nota**: câte cărți, câte guri, câte shoturi și cât a durat. Se poate trimite pe grup, ca poză.
 
@@ -53,7 +53,7 @@ La fiecare joc nou te întreabă cum să sune: muzică și sunete, doar sunete s
 
 Meniul are doar strictul necesar, pe un singur ecran. Restul stă în spatele a trei legături: **Cum se joacă**, **Cărți** (categoriile și cărțile voastre) și **Setări** (sunete, muzică, ecran complet).
 
-Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
+Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a atins cineva din greșeală; cărțile cu ceas sau bombă se pot juca de acolo) și ce e în vigoare. O carte abia venită nu poate fi sărită 1-4 secunde, după cât text are.
 
 ### Nivelurile
 
@@ -95,7 +95,8 @@ Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provoc
 | **O TURĂ** | Până îi vine iar rândul celui care a tras cartea |
 | **TOT JOCUL** | Până la ultima carte. Dacă se termină altfel, scrie lângă semn, de exemplu „până îl folosești” |
 
-- Butonul cu sul arată ce e în vigoare. De acolo scoți o regulă sau marchezi un Free pass ca folosit.
+- Butonul cu sul arată ce e în vigoare. De acolo scoți o regulă, le scoți pe toate sau marchezi un Free pass ca folosit.
+- Din când în când, Paharnicul amintește în balon o regulă activă, pe rând.
 - Question master și Frate de băut au un singur titular: la cartea următoare de același fel, titlul trece.
 - „Amnistie” scoate regulile, rolurile și bolile. Cărțile păstrate rămân.
 
