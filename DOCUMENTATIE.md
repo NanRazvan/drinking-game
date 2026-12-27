@@ -85,7 +85,7 @@ Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocăr
 
 ### Capcanele
 
-- Unele cărți par cadouri și se întorc după câteva secunde sau la prima atingere: Ciocniți!, Shotul tău, Pauză. Fiecare iese cel mult o dată pe partidă.
+- Unele cărți par cadouri și se întorc după câteva secunde sau la prima atingere: Ciocniți!, Shotul tău, Fermoarul. Fiecare iese cel mult o dată pe partidă.
 - Câmp minat ascunde o mină care explodează peste câteva cărți. Blestemul lovește de trei ori.
 - Misiune secretă arată o misiune doar celui care a tras cartea, cât restul stau cu ochii închiși.
 

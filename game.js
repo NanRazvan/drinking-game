@@ -420,7 +420,7 @@ felt.addEventListener('click', e => {
 addEventListener('keydown', e => { if (!$('table').hidden && !e.repeat && [' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest?.('nav,.foaie')) { e.preventDefault(); inainte(); } });
 
 /* ---------- Cartea deschisă ---------- */
-const ASCUNSE = ['pacaleala', 'pauza', 'creste', 'mesaj']; // capcane care se prefac că sunt cărți liniștite
+const ASCUNSE = ['pacaleala', 'creste', 'mesaj']; // capcane care se prefac că sunt cărți liniștite
 const pericol = c => !ASCUNSE.includes(c.joc) && !!(c.joc || c.sec || tare(c)); // cu ceas sau cu risc: toată masa trebuie să fie atentă
 const cuRisc = c => c.risc && !privesc; // bei acum sau arunc moneda
 const cuStart = c => (c.sec && !c.singur || c.joc === 'misiune') && !privesc; // cineva se pregătește: ceasul așteaptă
@@ -486,7 +486,7 @@ async function arata(o, from, gata = []) {
   busy = false;
   if (privesc) return libere(300);
   if (cuRisc(c)) { ocupat = true; later(() => { laAtingere = e => { if (!e) return; laAtingere = null; el.querySelector('.act')?.remove(); moneda(el, c, o.l); }; }, 400); return; }
-  if (c.joc && !cuStart(c)) { ocupat = true; later(() => ({ bomba, moneda, zar, roata, deborda, alarma, pacaleala, nuatinge, pauza, creste, mesaj: () => libere(300), mina })[c.joc](el, c, o.l), { pacaleala: 0, nuatinge: 0, pauza: 0, creste: 0, mesaj: 0, mina: 600 }[c.joc] ?? citire(c)); return; }
+  if (c.joc && !cuStart(c)) { ocupat = true; later(() => ({ bomba, moneda, zar, roata, deborda, alarma, pacaleala, nuatinge, creste, mesaj: () => libere(300), mina })[c.joc](el, c, o.l), { pacaleala: 0, nuatinge: 0, creste: 0, mesaj: 0, mina: 600 }[c.joc] ?? citire(c)); return; }
   if (cuStart(c)) { ocupat = true; later(() => { laAtingere = start; }, 400); return; } // Start sau oriunde pe ecran
   if (c.sec) later(start, citire(c));
   libere(700); if (!c.sec) pandeste();
@@ -621,15 +621,6 @@ async function roata(el, c, l) {
   await verdict(id, (t === 'Cap' ? 'CAP LA PAHAR' : t.toUpperCase()) + '!', icon(desen), R[n][1], l, !bine);
 }
 /* ---------- Capcane ---------- */
-function pauza(el, c, l) { // pare o carte de respiro; prima atingere e capcana
-  const id = live; let gata = false;
-  later(() => { laAtingere = async () => {
-    if (gata) return; gata = true; laAtingere = null; AUD.capcana(); vibra([120, 60, 300]);
-    later(() => { $('rot').classList.add('pericol'); el.querySelector('.front').classList.add('rau'); $('flood').className = 'k-rau'; mod('carte', { stare: 'bucuros', st: 'halba', dr: 'capcana' }); scrie(el, c.intors, l); }, 350);
-    await strigat('PRINS!', chip('bucuros')); if (id !== live) return; zi(zic('glumesc')); libere(500);
-  }; }, 700);
-  later(() => { if (gata) return; gata = true; laAtingere = null; sunet.ding(); spuneRegula(c.final); libere(300); }, 25000);
-}
 function creste(el) { // gurile se adună cât citiți, până atinge cineva ecranul
   const id = live, max = MAXIM[S.lvl]; let n = cate(1), gata = false; const nr = h('div', { class: 'creste' }), scr = () => { nr.textContent = n + (n === 1 ? ' gură' : ' guri'); };
   const stop = () => { if (gata || id !== live) return; gata = true; laAtingere = null; nr.classList.add('stop'); sunet.gresit(); vibra(300); mod('carte', { stare: 'clip', toarna: true }); spuneRegula(n === 1 ? 'Bei o gură.' : `Bei ${n} guri.`); libere(900); };

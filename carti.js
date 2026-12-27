@@ -26,9 +26,9 @@
 //     ori: 3           de câte ori e în pachet
 //     risc: true       la monedă: întâi alegi dacă riști; simplu: true, la zar: arată doar numărul
 //     mina: true       ascunde o mină care explodează peste câteva cărți; blestem: true lovește de trei ori
-//     joc: '...'       mini-joc, pornește singur: bomba, sticla, reflex, halba, degete, moneda, zar, roata, deborda, alarma, misiune, pacaleala, nuatinge, pauza, creste, mesaj
+//     joc: '...'       mini-joc, pornește singur: bomba, sticla, reflex, halba, degete, moneda, zar, roata, deborda, alarma, misiune, pacaleala, nuatinge, creste, mesaj
 //     final: '...'     ce scrie când se termină mini-jocul
-//     intors: '...'    la pacaleala și pauza: ce scrie după întorsătură; dupa: 8 = peste câte secunde; tacut: true = fără strigăt
+//     intors: '...'    la pacaleala: ce scrie după întorsătură; dupa: 8 = peste câte secunde; tacut: true = fără strigăt
 //     pusc: true       la monedă: folosește pușculița, {U} = câte guri s-au strâns; dublu: true = cât ține regula, gurile de pe cărți se dublează
 //     odata: true      cel mult o dată pe partidă
 
@@ -68,7 +68,7 @@ const APA_LA = [15, 12, 10];    // pauza de apă, la câte cărți
 const PAUZA_TARE = [0, 5, 3];   // câte cărți trec cel puțin între două shoturi sau „cap la pahar”
 
 // Felul cărții hotărăște culoarea, sunetul și ce ține Paharnicul în mână
-const FEL = { reflex: 'duel', halba: 'duel', nuatinge: 'capcana', mesaj: 'capcana', pacaleala: 'toti', pauza: 'bea', creste: 'bea', deborda: 'bea', alarma: 'ceas', misiune: 'rol' };
+const FEL = { reflex: 'duel', halba: 'duel', nuatinge: 'capcana', mesaj: 'capcana', pacaleala: 'toti', creste: 'bea', deborda: 'bea', alarma: 'ceas', misiune: 'rol' };
 const CARTI = [];
 function carte(categorii, t, d, o = {}) {
   const cat = categorii.split(' '), k = CATEGORII.find(x => x.id === cat[0]);
@@ -531,7 +531,6 @@ carte('capcane guri adevar', 'Răfuială veche', 'Dai {3} cuiva pentru ceva ce �
 carte('capcane guri', 'Foc orb', 'Închizi ochii, numeri până la cinci și arăți. Masa se poate feri. Cine e în dreptul degetului bea {3}. Nu e nimeni? Le bei tu.', { g: 1, min: 3 });
 carte('capcane guri', 'Ricoșeu', 'Arată spre cine vrei să bea {3}. Fără milă.', { g: 1, min: 3, odata: true, dupa: 8, joc: 'pacaleala', intors: 'Ai tras strâmb. Bea {3} persoana din stânga celei arătate. Dacă ești chiar tu, ghinion.' });
 carte('capcane guri jocuri', 'Bulgărele', 'Zici „unu” și arăți spre cineva. Persoana zice „doi”, arată spre altcineva și tot așa. Cine ajunge la {M} le bea.', { min: 3 });
-carte('capcane', 'Pauză', 'Nu bea nimeni nimic. Respirați adânc și mergeți mai departe.', { g: 1, odata: true, joc: 'pauza', final: 'V-ați prins. Beți câte {1}, de deștepți ce sunteți.', intors: 'Te-am prins! Cine a atins ecranul bea {3}.' });
 carte('capcane toti', 'Ai un mesaj', 'N-a sunat al tău, am sunat eu. Cine s-a uitat la telefonul propriu bea {3}.', { g: 1, odata: true, joc: 'mesaj' });
 carte('capcane roluri', 'Blestemul', 'Ai blestemul. Când apare iar, bei {2} și îl dai cui vrei. A treia oară, cine îl are bea {4} și blestemul moare.', { min: 3, tine: 'joc', lege: 'Când apare Blestemul, cine îl are bea {2} și îl dă cui vrea. A treia oară bea {4} și blestemul moare.', unic: 'blestem', pana: 'până lovește a treia oară', blestem: true });
 carte('capcane', 'Bun venit', 'Bună seara, dragii mei, ce frumos că ne-am strâns. Numărul de jos crește până atinge cineva ecranul. Atâtea guri bei.', { g: 1, odata: true, joc: 'creste' });
