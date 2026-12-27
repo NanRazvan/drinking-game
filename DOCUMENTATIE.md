@@ -61,6 +61,11 @@ Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a 
 | Pauză de apă | la 15 cărți | la 12 | la 10 |
 
 - De la Casual în sus, aceeași carte poate ieși cu o gură în plus sau în minus de la o tragere la alta.
+- Textul de pe carte e scurt, câte o frază pe rând. Roșu = se bea, verde = dai sau scapi, albastru = despre cine e vorba. Culorile se pun singure, din cuvinte (`COLORAT` în `game.js`).
+- Lângă titlu e un desen animat care arată despre ce e cartea; același desen se mișcă, șters, pe fundal (`tema` în `game.js`). Capcanele nu se dau de gol.
+- Mesajele mari (STOP!, CAPCANĂ!, rezultatele) sunt scrise o dată pentru tine și o dată, întors, pentru cine stă în față, cu ce ai de făcut dedesubt: verde = bine, roșu = bei. Stau 3-4 secunde.
+- La egalitate, la vot, beau toți cei aleși.
+- Pușculița se vede pe masă dreapta sus; la fiecare 4 cărți crește cu o gură.
 - Două cărți cu shot sau „cap la pahar” nu vin niciodată lipite: trec cel puțin 5 cărți la Casual și 3 la Suceava.
 - Un shot se poate schimba cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar. Oricine poate zice pas.
 - Categoria **Shoturi** se deschide de la Casual în sus.
@@ -69,7 +74,7 @@ Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a 
 
 ### Categoriile
 
-Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocări, Jocuri de masă, Bombă și cronometru, Noroc chior, Capcane, Reguli, Roluri, Boli, Shoturi, Cu mâna pe telefon, Picant.
+Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provocări, Jocuri de masă, Bombă și cronometru, Noroc chior, Capcane, Reguli, Roluri, Boli, Shoturi, Cu mâna pe telefon, Picant.
 
 - O carte poate sta în 2-3 categorii. Dacă oprești una, ies din joc toate cărțile din ea.
 - În meniu, „Vezi N cărți” arată cărțile dintr-o categorie, la nivelul ales.

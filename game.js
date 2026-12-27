@@ -359,15 +359,42 @@ function draw() {
 }
 const lipit = s => s.replace(/(\p{L})-(?=\p{L})/gu, '$1-\u2060');
 const mare = s => s[0].toUpperCase() + s.slice(1);
+// Culori: roșu = se bea, verde = dai sau scapi, albastru = despre cine e vorba. Restul rămâne negru
+const DOZA = '(?:\\{[\\dMU]\\}|(?:câte )?un shot|shotul|o gură|\\d+ guri|gurile|cap la pahar)', LEG = '(?: (?:și|tu|tot|toți|amândoi|câte|\\{pd\\}))*';
+const COLORAT = new RegExp(`(^|[^\\p{L}])(?:((?:împarți|împarte|dai|dă|dați)${LEG} ${DOZA}|le împarți|scapi|scapă|scăpați)|((?:(?:mai )?(?:bei|bea|beau|beți)${LEG} )?${DOZA}|le (?:bei|bea)(?: tu)?)|(\\{pd?\\}|toată (?:masa|lumea)|restul(?: mesei)?|toți ceilalți))(?!\\p{L})`, 'giu');
+const fraze = text => text.replace(/([.!?…]”?)\s+(?=[\p{Lu}\d{„])/gu, '$1\n').split('\n');
+const randuri = (text, l) => fraze(text).flatMap(f => [h('span', { class: 'rand' }, rich(f, l)), ' ']); // câte o frază pe rând
 function rich(text, l, m) {
-  let inceput = true;
-  return text.split(/(\{\w+\}|\[cineva\]|\[nume\])/).filter(Boolean).map(s => {
-    const k = /^\[/.test(s) ? (inceput ? 'P' : 'p') : s.match(/^\{(\w+)\}$/)?.[1], prim = inceput; inceput = false;
-    if (!k) { inceput = /[.!?]\s*$/.test(s); return lipit(s); } // „spus-o” rămâne pe un rând
+  const spus = (s, prim) => s.split(/(\{\w+\}|\[cineva\]|\[nume\])/).filter(Boolean).map((b, i) => {
+    const k = /^\[/.test(b) ? (prim && !i ? 'P' : 'p') : b.match(/^\{(\w+)\}$/)?.[1];
+    if (!k) return lipit(b); // „spus-o” rămâne pe un rând
     if (/^[\dMU]$/.test(k)) return h('b', { class: 'guri-t' }, guri(+k || k, m));
     const t = l ? spune(l, k === 'pd') : k === 'pd' ? 'cuiva' : 'cineva';
-    return h('b', {}, k === 'P' ? mare(t) : t);
+    return h('b', {}, lipit(k === 'P' ? mare(t) : t));
   });
+  return fraze(text).flatMap((f, n) => {
+    const out = n ? [' '] : []; let de = 0;
+    const simplu = (t, prim) => { const q = prim && t.match(/^([^:„]{2,40}:)(.*)$/s); q ? out.push(h('b', { class: 'daca' }, spus(q[1], true)), ...spus(q[2])) : out.push(...spus(t, prim)); };
+    for (const r of f.matchAll(COLORAT)) {
+      const i = r.index + r[1].length, t = r[2] || r[3] || r[4];
+      if (i > de) simplu(f.slice(de, i), !de);
+      out.push(h('b', { class: r[2] ? 'c-dai' : r[3] ? 'c-bei' : 'c-cine' }, spus(t, !i))); de = i + t.length;
+    }
+    if (de < f.length) simplu(f.slice(de), !de);
+    return out;
+  });
+}
+
+// Despre ce e cartea: un desen care se mișcă lângă titlu și câteva, șterse, pe fundal
+const GESTURI = [[/piatră, hârtie/i, 'foarfeca'], [/fumăt/i, 'tigara'], [/telefo|mesaj|suni |google|whatsapp|instagram|emoji|galeri[ae] ?|selfie|olx|alarme|aplicați|scrii unui|notificare/i, 'telefon'], [/ochi|clipe|privir/i, 'ochi'], [/(^|[^\p{L}])(cânt[iăe]|versu|manea|toast|roast|comentezi|muzic|autotune|piese|accent)/iu, 'microfon'], [/tinder|(^| )ex\.|cupla|geloz|agăț/i, 'inima']];
+function tema(c) {
+  if (ASCUNSE.includes(c.joc)) return c.cat.includes('shot') ? 'shot' : c.joc === 'pacaleala' ? 'toti' : 'halba'; // capcanele nu se dau de gol
+  if (c.joc === 'bomba' || c.joc === 'mina') return 'bomba';
+  if (c.pusc) return 'pusculita';
+  if (['moneda', 'zar', 'roata'].includes(c.joc)) return c.joc === 'zar' ? 'zaruri' : c.joc === 'moneda' ? 'moneda' : 'mirare';
+  if (c.tip === 'apa') return 'apa';
+  if (!['vot', 'niciodata', 'adevar'].includes(c.cat[0])) { const q = GESTURI.find(([r]) => r.test(c.t + ' ' + c.d)); if (q) return q[1]; }
+  return c.cat[0] === 'timp' ? 'ceas' : CATEGORII.find(k => k.id === c.cat[0])?.desen || 'halba';
 }
 
 /* ---------- O atingere oriunde = mai departe ---------- */
@@ -421,9 +448,10 @@ const cuStart = c => (c.sec && !c.singur || c.joc === 'misiune' || arunci(c)) &&
 function front(c, l) {
   const doze = [...new Set((c.d.match(/\{[\dMU]\}/g) || []))], m = doze.length === 1 ? cate(+doze[0][1] || doze[0][1]) : 0;
   const una = c.pusc ? 'pusculita' : /cap la pahar/i.test(c.d) ? 'cap' : /\bshot/i.test(c.d) ? 'shot' : c.joc === 'roata' ? 'mirare' : '';
-  const halbe = una ? h('div', { class: 'halbe una' }, icon(una)) : m > 6 ? h('div', { class: 'halbe multe' }, h('b', {}, String(m)), icon('halba')) : m ? h('div', { class: 'halbe' }, Array.from({ length: m }, (_, i) => { const x = icon('halba'); x.style.animationDelay = .55 + i * .22 + 's'; return x; })) : null;
+  const semn = tema(c), halbe = una ? h('div', { class: 'halbe una' }, icon(una)) : m > 6 ? h('div', { class: 'halbe multe' }, h('b', {}, String(m)), icon('halba')) : m ? h('div', { class: 'halbe' }, Array.from({ length: m }, (_, i) => { const x = icon('halba'); x.style.animationDelay = .55 + i * .22 + 's'; return x; })) : null;
   return h('div', { class: 'front' + (pericol(c) ? ' rau' : '') + (cuStart(c) || cuRisc(c) ? ' cu-start' : ['nuatinge', 'creste'].includes(c.joc) && !privesc ? ' cu-ispita' : '') },
-    h('div', { class: 'txt' }, h('h2', {}, c.t), h('p', {}, rich(c.d, l)), marcaj(c)),
+    h('div', { class: 'fundal', 'aria-hidden': 'true' }, Array.from({ length: 7 }, () => icon(semn, 'm-' + semn))),
+    h('div', { class: 'txt' }, h('div', { class: 'titlu' }, semn === una ? null : icon(semn, 'semn m-' + semn), h('h2', {}, c.t)), h('p', {}, randuri(c.d, l)), marcaj(c)),
     l || halbe ? h('div', { class: 'lat' }, l ? cerc(l) : null, halbe) : null,
     cuStart(c) || cuRisc(c) ? h('div', { class: 'act' }, h('button', { type: 'button', class: 'start' }, cuRisc(c) ? 'Risc' : [line('M8 5l11 7-11 7z'), c.sec ? `Start ${c.sec} s` : ARUNCA[c.joc] || 'Arată-mi']), btn('sari', cuRisc(c) ? 'Beau' : 'Altă carte', e => { e.stopPropagation(); if (busy) return; laAtingere = null; ocupat = false; liberLa = 0; inainte(); })) : null);
 }
@@ -431,8 +459,12 @@ function placeCard() {
   const el = $('open'), { W, H, gw } = D, x = gw + 12, w = Math.min(W - x - 14, 760), sus = $('pusc').hidden ? 0 : 48, ht = Math.min(H - (sus ? 60 : 22), 480); // loc pentru pușculiță deasupra cărții
   D.cx = x + (W - x - 14 - w) / 2; D.cy = Math.max((H - ht) / 2 - 2, sus); D.ch = ht;
   Object.assign(el.style, { left: D.cx + 'px', top: D.cy + 'px', width: w + 'px', height: ht + 'px' }); el.dataset.carte = 1; el.classList.toggle('mic', ht < 310);
-  const t = el.querySelector('.txt'); let s = lim(20, w / 11.5, 60); // cât mai mare: se citește de la distanță
-  do t.style.setProperty('--fs', s + 'px'); while ((t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) && (s -= 1) > 13);
+  const t = el.querySelector('.txt'), potriveste = () => { // cât mai mare: se citește de la distanță
+    let s = lim(20, w / 11.5, 60);
+    do t.style.setProperty('--fs', s + 'px'); while ((t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) && (s -= 1) > 13);
+    return s;
+  };
+  el.classList.remove('strans'); if (potriveste() < 20) { el.classList.add('strans'); potriveste(); } // ecran mic: frazele curg una după alta
   sfatLoc();
 }
 const citire = c => lim(3500, c.d.length * 62, 8000); // cât să apuce cineva să citească tare
@@ -518,17 +550,19 @@ async function semnal(desen) { // „Atenție, începe!”: desenul se rotește 
   await wait(1900); if (id === live) await gataSemnal(id);
 }
 const stea = (n, r1, r2, col) => { let p = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, r = (i % 2 ? r2 : r1) * (i % 2 ? 1 : .86 + Math.random() * .14); p += (i ? 'L' : 'M') + (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1); } return `<path d="${p}Z" fill="${col}"/>`; };
-function inPatru(text, scala = 1) { // același cuvânt, întors spre fiecare parte a mesei
-  const y = D.rh * .345, x = D.rw * .36;
-  return pune('strigat', [[0, y, 0], [0, -y, 180], [-x, 0, 90], [x, 0, -90]].map(([l, t, u]) => h('b', { style: `left:${l}px;top:${t}px;--u:${u}deg;font-size:calc(var(--f)*${scala})` }, text)));
+function inDoua(text) { // același cuvânt, spre tine și spre cine stă în față
+  const y = D.rh * .345;
+  return pune('strigat', [[y, 0], [-y, 180]].map(([t, u]) => h('b', { style: `left:0;top:${t}px;--u:${u}deg` }, text)));
 }
-async function strigat(text, desen = icon('ceas')) {
+// Un singur mesaj pe tot ecranul: cuvântul mare și, sub el, ce ai de făcut. Jumătatea de sus e întoarsă, pentru cine stă în față
+async function strigat(text, desen = icon('ceas'), sub, l, fel = '') {
   const id = live; $('semnal').replaceChildren();
-  pune('val'); const s = pune('stea', svg(`<svg viewBox="0 0 200 200">${stea(20, 100, 76, '#ffd93b')}</svg>`)), t = inPatru(text, lim(.42, 4.3 / text.length, 1)), d = pune('disc', desen);
-  d.style.setProperty('--d', D.rh * .3 + 'px');
-  anim(s, [{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(.86) rotate(0deg)' }], 380, 'cubic-bezier(.2,1.3,.4,1)');
-  for (const e of [t, d]) anim(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .6 }, { transform: 'scale(1)' }], 460, 'ease-out');
-  await wait(1900); await gataSemnal(id);
+  const jum = () => h('div', {}, desen.cloneNode(true), h('p', {}, h('strong', {}, text), sub ? h('span', {}, rich(sub, l)) : null));
+  const a = pune('anunt ' + fel, jum(), jum());
+  a.querySelectorAll('p').forEach(p => { let f = D.rh * (sub ? .19 : .27); do p.style.setProperty('--f', f + 'px'); while ((p.scrollWidth > p.clientWidth + 1 || p.offsetHeight > D.rh * .46) && (f -= 2) > 20); });
+  anim(a, [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)' }], 380, 'ease-out');
+  if (!calm) a.querySelectorAll('p').forEach(p => p.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.06)', offset: .7 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }));
+  await wait(sub ? 3800 : 2800); await gataSemnal(id);
 }
 async function explozie() {
   const id = live; $('semnal').replaceChildren(); intrare?.stinge(); sunet.bum(); vibra([500, 80, 300, 80, 700]);
@@ -542,7 +576,7 @@ async function explozie() {
     pune('alb').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'both' });
     felt.animate(Array.from({ length: 16 }, (_, i) => { const k = 16 * (1 - i / 15); return { transform: `translate(${(Math.random() * 2 - 1) * k}px,${(Math.random() * 2 - 1) * k}px)` }; }), { duration: 800 });
   }
-  for (const e of [pune('mijloc', chip('ars')), inPatru('BUM!')]) anim(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.3)', offset: .55 }, { transform: 'scale(1)' }], 620, 'ease-out');
+  for (const e of [pune('mijloc', chip('ars')), inDoua('BUM!')]) anim(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.3)', offset: .55 }, { transform: 'scale(1)' }], 620, 'ease-out');
   await wait(2300); await gataSemnal(id);
 }
 
@@ -562,7 +596,7 @@ async function bum(el, text, stare) { // cartea rămâne aceeași sub explozie; 
   await explozie(); if (id !== live) return;
   zi(zic('bum')); libere(500);
 }
-function scrie(el, text, l) { el.querySelector('.txt p').replaceChildren(...rich(text, l)); el.querySelector('.lat')?.remove(); placeCard(); }
+function scrie(el, text, l) { el.querySelector('.txt p').replaceChildren(...randuri(text, l)); el.querySelector('.lat')?.remove(); placeCard(); }
 async function bomba(el) {
   const id = live; await semnal('bomba'); if (id !== live) return;
   zi('Tic, tac…');
@@ -573,7 +607,7 @@ async function verdict(id, cuvant, desen, text, l, rau) {
   if (id !== live) return;
   rau ? sunet.gresit() : sunet.ding(); vibra(rau ? [350, 80, 350] : [120, 60, 120]);
   mod('carte', rau ? { stare: 'clip', toarna: true } : { stare: 'bucuros', st: 'halba', dr: 'mirare' });
-  await strigat(cuvant, desen); if (id !== live) return;
+  await strigat(cuvant, desen, text, l, rau ? 'rau' : 'bun'); if (id !== live) return;
   spuneRegula(text, l); libere(500);
 }
 const cade = o => anim(o, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 260, 'ease-out');
@@ -622,21 +656,22 @@ function creste(el) { // gurile se adună cât citiți, până atinge cineva ecr
   later(function sus() { if (gata) return; if (n >= max) return stop(); n++; scr(); sunet.nota(n); if (!calm) nr.animate([{ transform: 'scale(1.3)' }, { transform: 'none' }], 250); later(sus, 1500); }, 1500);
   later(() => { if (!gata) laAtingere = stop; }, 500);
 }
+const ALARMA = 'Cine vorbea bea {3}. Tăceați toți: beți câte {2}.';
 async function alarma(el, c, l) { // bombă fără ticăit: sună când vrea ea
   const id = live; await semnal('ceas'); if (id !== live) return;
   zi('Vorbiți, vorbiți. Eu ascult.');
-  later(async () => { sunet.stop(); vibra([400, 80, 400]); mod('carte', { stare: 'bucuros', st: 'halba', dr: 'ceas' }); await strigat('STOP!'); if (id !== live) return; spuneRegula('Cine vorbea bea {3}. Tăcere? Toți {2}.', l); libere(500); }, 12000 + rnd(33000));
+  later(async () => { sunet.stop(); vibra([400, 80, 400]); mod('carte', { stare: 'bucuros', st: 'halba', dr: 'ceas' }); await strigat('STOP!', icon('gura'), ALARMA, l); if (id !== live) return; spuneRegula(ALARMA, l); libere(500); }, 12000 + rnd(33000));
 }
 async function misiune(el, c, l) {
   const id = live, p = el.querySelector('.txt p'), text = [...p.childNodes], m = pick(MISIUNI);
-  zi('Închideți ochii! Doar cine a tras cartea se uită.'); sirena(); await strigat('OCHII!', chip('somn')); if (id !== live) return;
+  zi('Închideți ochii! Doar cine a tras cartea se uită.'); sirena(); await strigat('OCHII ÎNCHIȘI!', chip('somn'), 'Se uită doar cine a tras cartea.'); if (id !== live) return;
   for (let i = 3; i; i--) { zi(String(i), true); sunet.tic(); await wait(800); if (id !== live) return; }
   p.replaceChildren(m); placeCard(); zi('Ține minte și taci.'); await wait(6500); if (id !== live) return;
   p.replaceChildren(...text); placeCard(); sunet.ding(); vibra(200); zi('Deschideți ochii. Cineva are o misiune.'); libere(600);
 }
 async function deborda(el, c, l) { // halba se umple; o opriți la timp sau dă pe dinafară
   const id = live, max = MAXIM[S.lvl], lim2 = 2 + rnd(max); let n = 1, gata = false;
-  $('semnal').replaceChildren(); pune('val'); const m = pune('obiect', icon('halba')); let t = inPatru('1'); t.classList.add('alb-t');
+  $('semnal').replaceChildren(); pune('val'); const m = pune('obiect', icon('halba')); let t = inDoua('1'); t.classList.add('alb-t');
   const final = async rau => { gata = true; laAtingere = null; const k = rau ? Math.max(n, cate(2)) : n, g = k === 1 ? 'o gură' : k + ' guri'; await wait(450); await verdict(id, (rau ? 'BEI ' : 'DAI ') + k + '!', icon('halba'), rau ? `A dat pe dinafară. Bei ${g}.` : `La fix! Împarți ${g}.`, l, rau); };
   laAtingere = () => { if (!gata) final(false); };
   (function sus() {
@@ -653,8 +688,8 @@ function pacaleala(el, c, l) { // pare o carte bună, apoi se întoarce. Se decl
     if (gata || id !== live) return; gata = true; laAtingere = null;
     if (c.tacut) { scrie(el, c.intors, l); return libere(1500); } // se schimbă pe tăcute, să vadă doar cine trișează
     sunet.capcana(); vibra([120, 60, 300]);
-    later(() => { $('rot').classList.add('pericol'); el.querySelector('.front').classList.add('rau'); $('flood').className = 'k-rau'; mod('carte', { stare: 'bucuros', toarna: true }); scrie(el, c.intors, l); }, 350);
-    await strigat('GLUMESC!', chip('bucuros')); if (id !== live) return;
+    later(() => { $('rot').classList.add('pericol'); el.querySelector('.front').classList.add('rau'); $('flood').className = 'k-rau'; mod('carte', { stare: 'bucuros', toarna: true }); el.querySelectorAll('.front .fundal use,.front .semn use').forEach(u => u.setAttribute('href', '#s-capcana')); scrie(el, c.intors, l); }, 350);
+    await strigat('CAPCANĂ!', icon('capcana'), c.intors, l, 'rau'); if (id !== live) return;
     zi(zic('glumesc')); libere(500);
   };
   later(() => { laAtingere = hop; }, 900); later(hop, c.dupa ? c.dupa * 1000 : citire(c) + 1500);
@@ -664,7 +699,7 @@ function nuatinge(el, c) { // un buton mare și roșu, pe care nu are voie nimen
   el.querySelector('.front').append(h('div', { class: 'act' }, h('button', { type: 'button', class: 'ispita' }, 'Apasă-mă')));
   const t = $('rama').querySelector('.timp'); t.classList.remove('fuga'); t.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], { duration: sec * 1000, fill: 'forwards' });
   later(() => { laAtingere = () => { if (gata) return; gata = true; laAtingere = null; t.getAnimations().forEach(a => a.cancel()); el.querySelector('.act')?.remove(); bum(el, '', { stare: 'bucuros', st: 'halba', dr: 'capcana' }).then(() => { if (id === live) spuneRegula(c.prins); }); }; }, 700);
-  later(async () => { if (gata || id !== live) return; gata = true; laAtingere = null; el.querySelector('.act')?.remove(); sunet.ding(); await strigat('RESPECT!', chip('mirat')); if (id === live) { spuneRegula(c.final); libere(400); } }, sec * 1000);
+  later(async () => { if (gata || id !== live) return; gata = true; laAtingere = null; el.querySelector('.act')?.remove(); sunet.ding(); await strigat('RESPECT!', chip('mirat'), c.final, null, 'bun'); if (id === live) { spuneRegula(c.final); libere(400); } }, sec * 1000);
 }
 function spuneRegula(text, l) { zi('…'); const z = $('zice'); z.replaceChildren(...rich(text, l)); z.classList.add('mult');
   for (let f = 22; z.offsetTop < 58 && f > 14;) z.style.fontSize = --f + 'px'; // să nu urce peste butoane
