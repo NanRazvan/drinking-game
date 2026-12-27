@@ -247,9 +247,9 @@ function socoteala() {
     masa: `${S.n} la masă · ${NIVELURI[S.lvl].nume}`, r: RANDURI.filter(([k]) => n[k]).map(([k, t]) => [t, n[k]]) };
 }
 function nota() {
-  const q = socoteala(), hartie = h('div', { class: 'nota' }, h('h3', {}, 'Paharnicul'), h('p', {}, q.data, h('br'), q.ore, h('br'), q.masa),
+  const q = socoteala(), poza = pozaNotei(q), hartie = h('div', { class: 'nota' }, h('h3', {}, 'Paharnicul'), h('p', {}, q.data, h('br'), q.ore, h('br'), q.masa),
     h('dl', {}, q.r.map(([t, v]) => h('div', {}, h('dt', {}, t), h('dd', {}, String(v))))), h('div', { class: 'total' }, h('span', {}, 'Total'), h('b', {}, q.durata)));
-  const trimite = btn('go', 'Trimite nota', e => { e.stopImmediatePropagation(); trimiteNota(q); });
+  const trimite = btn('go', 'Trimite nota', e => { e.stopImmediatePropagation(); trimiteNota(poza); });
   const f = foaie('Nota de plată', hartie, [trimite, btn('ghost', 'Joc nou', () => { S.game = null; renderHome(); saluta('Gata, masă nouă.'); })]); f.classList.add('cu-nota');
   if (S.snd) { audio(); ac?.resume(); canta('final'); }
   if (!calm) hartie.querySelectorAll('dl>div,.total').forEach((e, i, L) => { // rândurile se tipăresc pe rând, numerele urcă
@@ -258,7 +258,7 @@ function nota() {
     const dd = e.querySelector('dd'), v = +dd?.textContent; if (v > 1) { const t0 = performance.now() + 260 + i * 130; dd.textContent = 0; (function sus() { const k = lim(0, (performance.now() - t0) / 420, 1); dd.textContent = Math.round(v * (1 - (1 - k) ** 3)); if (k < 1 && dd.isConnected !== false) requestAnimationFrame(sus); })(); }
   });
 }
-async function trimiteNota(q) { // aceeași notă, ca poză
+async function pozaNotei(q) { // aceeași notă, ca poză. Se face când se deschide nota: iPhone-ul acceptă partajarea doar imediat după atingere
   const L = 1080, sus = 470, H = sus + q.r.length * 92 + 380, c = h('canvas', { width: L, height: H }), x = c.getContext('2d'), INK = '#2b0a16';
   await Promise.all([document.fonts.load('900 130px Sansita', 'Paharnicul'), document.fonts.load('700 48px Rubik', 'Guri ă')]).catch(() => {});
   x.fillStyle = '#c21f48'; x.fillRect(0, 0, L, H); x.fillStyle = '#9d123888'; for (let i = 0; i < L; i += 108) x.fillRect(i, 0, 54, H); for (let i = 0; i < H; i += 108) x.fillRect(0, i, L, 54);
@@ -268,10 +268,13 @@ async function trimiteNota(q) { // aceeași notă, ca poză
   [q.data, q.ore, q.masa].forEach((t, i) => scrie(t, L / 2, 296 + i * 50, '500 38px Rubik', 'center'));
   const linie = y => { x.strokeStyle = INK; x.lineWidth = 4; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(150, y); x.lineTo(L - 150, y); x.stroke(); x.setLineDash([]); };
   linie(436); q.r.forEach(([t, v], i) => { const y = sus + 60 + i * 92; scrie(t, 150, y, '500 50px Rubik'); scrie(String(v), L - 150, y, '900 66px Sansita', 'right', '#c8102e'); });
-  const jos = sus + q.r.length * 92 + 20; linie(jos); scrie('Total', 150, jos + 104, '700 58px Rubik'); scrie(q.durata, L - 150, jos + 108, '900 92px Sansita', 'right'); scrie(location.host + location.pathname.replace(/index\.html$|\/$/g, ''), L / 2, jos + 200, '500 34px Rubik', 'center');
-  const b = await new Promise(r => c.toBlob(r, 'image/png')), fis = new File([b], 'nota-paharnicul.png', { type: 'image/png' });
-  if (navigator.canShare?.({ files: [fis] })) return navigator.share({ files: [fis] }).catch(() => {});
-  const u = URL.createObjectURL(b); h('a', { href: u, download: fis.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  const jos = sus + q.r.length * 92 + 20; linie(jos); scrie('Total', 150, jos + 104, '700 58px Rubik'); scrie(q.durata, L - 150, jos + 108, '900 92px Sansita', 'right'); if (location.hostname.endsWith('.github.io')) scrie(location.host + location.pathname.replace(/index\.html$|\/$/g, ''), L / 2, jos + 200, '500 34px Rubik', 'center');
+  return new File([await new Promise(r => c.toBlob(r, 'image/png'))], 'nota-paharnicul.png', { type: 'image/png' });
+}
+async function trimiteNota(poza) {
+  const fis = await poza;
+  if (navigator.canShare?.({ files: [fis] })) try { return await navigator.share({ files: [fis] }); } catch (e) { if (e.name === 'AbortError') return; } // s-a răzgândit; altfel, o descarcă
+  const u = URL.createObjectURL(fis); h('a', { href: u, download: fis.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
 }
 $('start').onclick = () => {
   if (!CARTI.some(c => pornita(c) && intra(c)) && !S.own.length) { $('err').textContent = 'Alege cel puțin o categorie de cărți.'; return; }
