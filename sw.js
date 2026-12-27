@@ -1,6 +1,6 @@
 // Ține jocul în telefon, ca să meargă fără internet.
 // Când e semnal, ia versiunea nouă în fundal; se vede la următoarea deschidere.
-const CACHE = 'paharnicul-12';
+const CACHE = 'paharnicul-13';
 const FISIERE = ['./', 'index.html', 'style.css', 'carti.js', 'boier.js', 'game.js', 'manifest.webmanifest',
   'fonts/rubik-latin.woff2', 'fonts/rubik-latin-ext.woff2', 'fonts/sansita-latin.woff2', 'fonts/sansita-latin-ext.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
