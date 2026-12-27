@@ -24,6 +24,7 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 - **Fiecare regulă spune cât ține:** o tură sau tot jocul.
 - **Pentru oameni de 25 de ani:** fără cărți boomer, cu capcane care te fac să bei „din greșeală”.
 - Cărți cerute: „Iei 2” și „Dai 3”, Frate de băut, Regula ta, Free pass, Șogori, Question master, Fumătorii.
+- **Sunete puține și curate**, doar unde contează: carte nouă, pericol, numărătoare, rezultat. Paharnicul nu are voce.
 - Fără avans automat și fără citit cu voce tare: lumea mai stă la bârfă între ture.
 
 ## Ce am luat de la fiecare
@@ -97,12 +98,12 @@ Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocăr
 |---|---|---|
 | Ce sunt | Bei, împarți, răspunzi, reguli, roluri, boli. Capcanele se prefac și ele liniștite | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
 | Cum arată | Carte deschisă la culoare, fundal în culoarea categoriei | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
-| Cum se aude | Dop și turnat, pahare ciocnite, ciocan de judecător, tobă, zaruri, saxofon, după felul cărții | Lovitură gravă, ca la film |
+| Cum se aude | Doar cartea pe masă | O lovitură gravă |
 
 - **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
 - **Cronometru:** marginea ecranului se golește pe măsură ce trece timpul, roșie pe ultimele 5 secunde. La final, „STOP!” scris spre toate cele patru părți.
 - **Monedă, zar, roată:** se văd mari, pe tot ecranul, iar rezultatul („DAI!”, „5 GURI!”) e scris spre toate cele patru părți.
-- **Bombă:** fitilul sfârâie, marginea bate în ritmul ticăitului, apoi „BUM!” spre toate cele patru părți. Cartea de dedesubt rămâne aceeași.
+- **Bombă:** marginea bate în ritmul ticăitului, apoi „BUM!” spre toate cele patru părți. Cartea de dedesubt rămâne aceeași.
 - Marginea bate de cel mult 2-3 ori pe secundă, ca să nu deranjeze ochii sensibili.
 
 ## Ecran complet
@@ -110,7 +111,7 @@ Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocăr
 - **iPhone:** Safari și Chrome nu lasă o pagină să-și ascundă bara. Merge doar de pe ecranul principal: Partajare (în Safari nou, sub butonul cu trei puncte) → „Adaugă la ecranul principal”, apoi deschizi jocul de pe iconiță. Merge și fără internet.
 - **Android:** ecranul complet pornește singur la „Împarte cărțile”. Se poate și instala, din meniul Chrome.
 
-De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze. În locul vibrației, jocul bâzâie în boxă. Pe Android vibrează.
+De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web să vibreze. Pe Android vibrează.
 
 ## Tehnologii
 
