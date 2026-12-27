@@ -53,9 +53,9 @@ const CATEGORII = [
 ];
 
 const NIVELURI = [
-  { nume: 'Jucăm cu fete', stare: 'calm', despre: 'Între 1 și 4 guri pe carte. Ritm lejer, fără shoturi.' },
-  { nume: 'Casual drinking', stare: 'clip', despre: 'Cărțile scurte au 2-4 guri, cele lungi 5, cele grele 6. Apar și shoturi.' },
-  { nume: 'Suceava hardcore', stare: 'beat', despre: 'De la 3 la 10 guri, shoturi și „cap la pahar”. Doar cu bere sau vin în pahar.' }
+  { nume: 'Jucăm cu fete', stare: 'calm', despre: '1-4 guri pe carte, fără shoturi.' },
+  { nume: 'Casual drinking', stare: 'clip', despre: '2-6 guri pe carte, uneori un shot.' },
+  { nume: 'Suceava hardcore', stare: 'beat', despre: '3-10 guri pe carte, shoturi și cap la pahar.' }
 ];
 // Câte guri înseamnă {1} {2} {3} {4}, pe nivel și pe greutatea cărții. La fiecare tragere mai variază cu o gură, între min și max
 const GURI = [
@@ -553,7 +553,7 @@ const BLESTEMUL_FINAL = { tip: 'capcana', cat: ['capcane'], g: 3, t: 'Blestemul,
 
 /* ---------- Ce zice Paharnicul ---------- */
 const REPLICI = {
-  acasa: ['Bine ați venit la masa mea.', 'Eu torn, voi suportați.', 'Telefonul la mijloc, voi în cerc.', 'Sper că n-aveți planuri mâine.'],
+  acasa: ['Telefonul la mijloc, voi în cerc. Faceți ce zice cartea.'],
   inceput: ['Cine are curaj trage prima carte.', 'Paharele sus, cărțile jos. Cine începe?', 'De aici încolo nu mai răspund eu.'],
   dormit: ['Bârfiți, bârfiți. Eu notez.', 'Mai jucăm sau dormim?', 'Alo? Cine e la rând?', 'Eu am toată noaptea. Berea, nu.', 'Stau. Oricum nu plec nicăieri.'],
   bea: ['Scurt și fără explicații.', 'Nimic personal. Aproape.', 'Ai avut de ales. Glumesc, n-ai avut.', 'La împărțit se văd prietenii.', 'Matematică simplă.', 'Torn eu, bei tu.', 'Ăsta e din partea casei.', 'Eu doar îmi fac meseria.', 'Nu te uita la mine, tu ai tras-o.'],

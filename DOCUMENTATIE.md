@@ -41,7 +41,7 @@ Textele, desenele și numele sunt originale.
 
 ## Cum se joacă
 
-1. Alegi câți sunteți, cât de tare să toarne și ce cărți intră. Alegerile rămân ținute minte.
+1. Alegi câți sunteți și cât de tare să toarne. Alegerile rămân ținute minte.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
 3. O atingere oriunde aduce cartea următoare. Cartea se poate și arunca de pe masă, cu degetul, în orice direcție. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
 4. Bomba, sticla, moneda, zarul, roata, alarma și întrebările rapide pornesc singure, după ce apucați să citiți.
@@ -50,6 +50,8 @@ Textele, desenele și numele sunt originale.
 6. La final, din meniu, **Cere nota**: câte cărți, câte guri, câte shoturi și cât a durat. Se poate trimite pe grup, ca poză.
 
 La fiecare joc nou te întreabă cum să sune: muzică și sunete, doar sunete sau nimic. Butonul de sunet de pe masă trece prin aceleași trei variante.
+
+Meniul are doar strictul necesar, pe un singur ecran. Restul stă în spatele a trei legături: **Cum se joacă**, **Cărți** (categoriile și cărțile voastre) și **Setări** (sunete, muzică, ecran complet).
 
 Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
 
@@ -71,6 +73,7 @@ Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a 
 - Mesajele mari (STOP!, CAPCANĂ!, rezultatele) sunt scrise o dată pentru tine și o dată, întors, pentru cine stă în față, cu ce ai de făcut dedesubt: verde = bine, roșu = bei. Stau 3-4 secunde.
 - La egalitate, la vot, beau toți cei aleși.
 - Pușculița se vede pe masă dreapta sus; la fiecare 4 cărți crește cu o gură.
+- Lângă ea scrie câte cărți s-au jucat, cu tot cu cea de pe masă. Săgeata rotundă de acolo ia jocul de la capăt, după o confirmare; nivelul și categoriile rămân.
 - Două cărți cu shot sau „cap la pahar” nu vin niciodată lipite: trec cel puțin 5 cărți la Casual și 3 la Suceava.
 - Un shot se poate schimba cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar. Oricine poate zice pas.
 - Categoria **Shoturi** se deschide de la Casual în sus.
@@ -82,7 +85,7 @@ Butoanele mici din colț: meniu, ecran complet, sunet, cartea dinainte (dacă a 
 Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provocări, Jocuri de masă, Bombă și cronometru, Noroc chior, Capcane, Reguli, Roluri, Boli, Shoturi, Cu mâna pe telefon, Picant.
 
 - O carte poate sta în 2-3 categorii. Dacă oprești una, ies din joc toate cărțile din ea.
-- În meniu, „Vezi N cărți” arată cărțile dintr-o categorie, la nivelul ales.
+- În meniu, la „Cărți”, „Vezi N cărți” arată cărțile dintr-o categorie, la nivelul ales.
 - „Picant” și „Cu mâna pe telefon” sunt oprite din start. A doua are doar atingeri pe ecran și cere să ajungeți toți la telefon.
 
 ### Cât ține o regulă
@@ -119,6 +122,7 @@ Iei și dai, Toată masa, Eu niciodată n-am, Cine e cel mai, Adevăruri, Provoc
 ## Cum arată și cum se mișcă
 
 - **Modelul:** etichetele de chibrituri și de bere din anii '60 din Est. Margine de hârtie, colțuri drepte, un contur de cerneală, culoare plină, umbre din linii de raster, un singur desen mare, seria și numărul pe verticală. Fără degradeuri, umbre moi sau colțuri foarte rotunde.
+- **Paharnicul** e desenat ca o păpușă de lemn de pe aceleași etichete: față de culoarea hârtiei, obraji roșii, mustață, căciulă cu o floare, bundiță. Se desenează din bucăți, în `boier.js`; de acolo vine și capul de pe dosul cărților și de pe monedă.
 - **Fiecare fel de carte are două cerneluri:** `--k` (fondul) și `--k2` (soarele din spatele desenului), în `style.css`.
 - **Mișcarea spune ce s-a întâmplat:** cartea cade pe masă și o clintește, textul apare de sus în jos, numărul de guri urcă. Meniurile se mișcă sub jumătate de secundă și ies mai repede decât intră.
 - **Cu „Reducerea mișcării” pornită pe telefon**, animațiile dispar.

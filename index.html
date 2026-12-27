@@ -5,7 +5,7 @@
 <title>Paharnicul</title>
 <meta name="claude:search" content="Paharnicul is a Romanian drinking and party card game for one phone lying sideways in the middle of the table. A moustached cup-bearer is the game master: he deals, pours, comments and referees. One tap anywhere brings the next card. Players use no names; a card is for whoever drew it, the whole group, or someone by seat, such as the second person to the right. It has spin the bottle, a word bomb, hot potato and tap duels, in a cherry-red tavern. Similar to Ring of Fire, Kings or Drink-O-Tron.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8c1136">
+<meta name="theme-color" content="#4d0519">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,19 +39,7 @@
   <symbol id="s-moneda" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#c08f00"/><circle cx="100" cy="100" r="84" fill="#ffd93b"/><circle cx="100" cy="100" r="74" fill="none" stroke="#c08f00" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/><use href="#s-boier" x="42" y="40" width="116" height="116"/></symbol>
   <symbol id="s-moneda2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#c08f00"/><circle cx="100" cy="100" r="84" fill="#ff7a4d"/><circle cx="100" cy="100" r="74" fill="none" stroke="#8c1136" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/><use href="#s-halba" x="46" y="44" width="112" height="112"/></symbol>
 
-  <symbol id="s-boier" viewBox="0 0 200 200">
-    <path d="M58 100c0 52 18 76 42 76s42-24 42-76z" fill="#ffc49b"/>
-    <path d="M112 100h30c0 52-18 76-42 76 18-18 16-50 12-76z" fill="#ee9f78"/>
-    <path d="M36 98C2 60 34 14 100 12c66 2 98 48 64 86-40-16-88-16-128 0z" fill="#4a1526"/>
-    <path d="M130 17c44 14 60 50 34 81-14-6-28-9-42-11 20-22 22-48 8-70z" fill="#33091a"/>
-    <path d="M44 62l10-12M62 40l12-9M52 80l8-14M84 34l14-5M78 62l10-12M104 52l12-6" stroke="#7d3348" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="100" cy="12" r="11" fill="#ffd93b"/>
-    <circle cx="68" cy="134" r="11" fill="#ff6a5c" opacity=".7"/><circle cx="132" cy="134" r="11" fill="#e8483f" opacity=".7"/>
-    <circle cx="80" cy="113" r="7" fill="#2b0a16"/><path d="M112 114q9-9 18 0" fill="none" stroke="#2b0a16" stroke-width="6" stroke-linecap="round"/>
-    <path d="M64 101q14-10 28 0M108 100q14-9 28 1" fill="none" stroke="#33091a" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="100" cy="130" rx="13" ry="12" fill="#ff8a6b"/>
-    <path d="M100 141c-14-8-36-2-48 14-8 10-22 8-25-3-9 22 13 34 33 27 18-5 30-12 40-22 10 10 22 17 40 22 20 7 42-5 33-27-3 11-17 13-25 3-12-16-34-22-48-14z" fill="#33091a"/>
-  </symbol>
+  <symbol id="s-boier" viewBox="0 0 200 200"></symbol>
 
   <symbol id="s-gura" viewBox="0 0 200 200">
     <path d="M12 96c22-34 48-52 68-46 8 2 14 6 20 12 6-6 12-10 20-12 20-6 46 12 68 46-14 44-44 72-88 72S26 140 12 96z" fill="#e8264a"/>
@@ -180,52 +168,66 @@
 <main id="home">
   <header>
     <h1>Paharnicul</h1>
-    <p id="salut" class="zice jos"></p>
     <div id="hero"></div>
+    <p id="salut" role="status"></p><b class="marca">18+</b>
   </header>
 
   <div id="setup">
-    <section>
-      <h2>Câți sunteți la masă?</h2>
-      <p>Stați în cerc, cu telefonul la mijloc. O atingere oriunde pe ecran și vine cartea următoare. Cine atinge e „tu”.</p>
-      <div id="cati"><button type="button" class="pas" id="minus" aria-label="Mai puțini">−</button><output id="n-oameni" aria-live="polite"></output><button type="button" class="pas" id="plus" aria-label="Mai mulți">+</button><svg id="scaune" viewBox="0 0 120 120" aria-hidden="true"></svg></div>
-    </section>
-    <section>
-      <h2>Cât de tare să torn?</h2>
-      <p>O gură e o înghițitură obișnuită. Un shot se poate schimba oricând cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar, nu unul plin.</p>
+    <div id="r-cati">
+      <h2>Câți sunteți?</h2>
+      <div id="cati"><button type="button" class="pas" id="minus" aria-label="Mai puțini">−</button><output id="n-oameni" aria-live="polite"></output><button type="button" class="pas" id="plus" aria-label="Mai mulți">+</button></div>
+    </div>
+    <div>
+      <h2>Cât de tare?</h2>
       <div id="levels" role="radiogroup" aria-label="Cât de tare"></div>
-    </section>
-    <section>
-      <h2>Ce cărți împart?</h2>
-      <p>Le recunoști din orice colț al mesei, fără să citești. Atinge-le ca să le auzi.</p>
-      <p class="cul">Pe carte, <b class="c-bei">roșu</b> înseamnă că se bea, <b class="c-dai">verde</b> că dai sau scapi, iar <b class="c-cine">albastru</b> arată despre cine e vorba.</p>
-      <div id="legenda">
-        <button type="button" id="l-bun"><b>Deschisă la culoare</b><span>Stați liniștiți, fără grabă. Se aude doar cartea.</span></button>
-        <button type="button" id="l-rau"><b>Neagră, cu dungi</b><span>Atenție toată masa: ceas, bombă, shot. Se aude o lovitură gravă.</span></button>
-      </div>
-      <div id="packs"></div>
-      <p id="n-carti"></p>
-    </section>
-    <section>
-      <h2>Telefonul</h2>
-      <div class="opt" id="r-ecran"><span><b>Ecran complet</b>Dispare bara browserului</span><button type="button" class="ghost" id="b-ecran">Pornește</button></div>
-      <div class="opt" id="r-instal" hidden><span><b>Pune jocul pe telefon</b>Merge și fără internet</span><button type="button" class="ghost" id="b-instal">Instalează</button></div>
-      <label class="opt"><span><b>Sunete</b>Cărți, ceas, bombă, gong. E mai fun cu ele</span><input type="checkbox" role="switch" id="opt-snd"></label>
-      <label class="opt"><span><b>Muzică</b>Tema casei, încet, pe fundal</span><input type="checkbox" role="switch" id="opt-muz"></label>
-    </section>
-    <section>
-      <h2>Cărțile voastre</h2>
-      <p>Glume de grup, pedepse, orice. Scrie [cineva] unde vrei o persoană din cerc, la întâmplare.</p>
-      <form id="own-form"><textarea id="own-text" rows="2" maxlength="160" placeholder="[cineva] povestește faza de la mare sau bea 2 guri." aria-label="Textul cărții"></textarea><button class="ghost">Pune în pachet</button></form>
-      <ul id="own"></ul>
-    </section>
-    <p class="fine">Pentru 18+. Oricine poate zice pas. Merge la fel de bine și fără alcool. Cine conduce nu bea.</p>
+      <p id="nivel" aria-live="polite"></p>
+    </div>
+    <div id="legaturi"><button type="button" data-pagina="pg-cum">Cum se joacă</button><button type="button" data-pagina="pg-carti">Cărți</button><button type="button" data-pagina="pg-setari">Setări</button></div>
   </div>
-  <footer>
-    <p id="err" role="alert"></p>
-    <div><button type="button" class="ghost" id="reset" hidden>Cere nota</button><button type="button" class="main" id="start">Împarte cărțile</button></div>
-  </footer>
+  <footer><button type="button" class="ghost" id="reset" hidden>Cere nota</button><button type="button" class="main" id="start">Împarte cărțile</button></footer>
 </main>
+
+<!-- Tot ce nu e nevoie ca să începi: se deschide doar la cerere -->
+<div class="foaie pagina" id="pg-cum" hidden><div role="dialog" aria-label="Cum se joacă">
+  <h2>Cum se joacă</h2>
+  <div class="corp">
+    <div class="pas-cum"><svg id="scaune" viewBox="0 0 120 120" aria-hidden="true"></svg><p><b>Stați în cerc</b>, cu telefonul la mijloc, pe masă.</p></div>
+    <div class="pas-cum"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-deget"/></svg><p><b>Atinge ecranul</b> și iese o carte. Cine atinge e „tu”. Apoi vine rândul celui din stânga.</p></div>
+    <div class="pas-cum"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-halba"/></svg><p><b>Faceți ce zice cartea.</b> <b class="c-bei">Roșu</b> înseamnă că se bea, <b class="c-dai">verde</b> că dai sau scapi, iar <b class="c-cine">albastru</b> arată despre cine e vorba.</p></div>
+    <div id="legenda">
+      <button type="button" id="l-bun"><b>Carte deschisă</b><span>Stați liniștiți, fără grabă.</span></button>
+      <button type="button" id="l-rau"><b>Carte neagră</b><span>Atenție: ceas, bombă sau shot.</span></button>
+    </div>
+    <p>O gură e o înghițitură obișnuită. Un shot se poate schimba oricând cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar, nu unul plin.</p>
+    <p>Pentru 18+. Oricine poate zice pas, iar jocul merge la fel de bine și fără alcool. Cine conduce nu bea.</p>
+  </div>
+  <div class="act"><button type="button" class="go">Am înțeles</button></div>
+</div></div>
+
+<div class="foaie pagina" id="pg-carti" hidden><div role="dialog" aria-label="Cărți">
+  <h2>Ce cărți împart?</h2>
+  <div class="corp">
+    <p id="err" role="alert"></p>
+    <p>Atinge o categorie ca s-o scoți sau s-o pui la loc. <b id="n-carti"></b></p>
+    <div id="packs"></div>
+    <h3>Cărțile voastre</h3>
+    <p>Scrie [cineva] unde vrei o persoană din cerc, la întâmplare.</p>
+    <form id="own-form"><textarea id="own-text" rows="2" maxlength="160" placeholder="[cineva] povestește faza de la mare sau bea 2 guri." aria-label="Textul cărții"></textarea><button class="ghost">Pune în pachet</button></form>
+    <ul id="own"></ul>
+  </div>
+  <div class="act"><button type="button" class="go">Gata</button></div>
+</div></div>
+
+<div class="foaie pagina" id="pg-setari" hidden><div role="dialog" aria-label="Setări">
+  <h2>Setări</h2>
+  <div class="corp">
+    <label class="opt"><b>Sunete</b><input type="checkbox" role="switch" id="opt-snd"></label>
+    <label class="opt"><b>Muzică</b><input type="checkbox" role="switch" id="opt-muz"></label>
+    <div class="opt" id="r-ecran"><span><b>Ecran complet</b>Dispare bara browserului</span><button type="button" class="ghost" id="b-ecran">Pornește</button></div>
+    <div class="opt" id="r-instal" hidden><span><b>Pune jocul pe telefon</b>Merge și fără internet</span><button type="button" class="ghost" id="b-instal">Instalează</button></div>
+  </div>
+  <div class="act"><button type="button" class="go">Gata</button></div>
+</div></div>
 
 <!-- Masa de joc: mereu pe lat -->
 <main id="table" hidden>
@@ -252,7 +254,10 @@
       <div id="flood"></div>
       <div id="open" hidden></div>
       <p id="zice" class="zice" role="status"></p>
-      <button type="button" id="pusc" hidden><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-pusculita"/></svg><span>Pușculița <b id="n-pusc"></b></span></button>
+      <div id="tabela">
+        <button type="button" id="jucate" aria-label="Joc nou"><span><i>Cărți</i> <b id="n-jucate">0</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4.500V10h-5.500M19.500 10A8 8 0 1 0 20 14"/></svg></button>
+        <button type="button" id="pusc" aria-label="Pușculița" hidden><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-pusculita"/></svg><span><b id="n-pusc"></b></span></button>
+      </div>
       <p id="sfat"></p>
       <nav>
         <button type="button" id="b-menu" class="round" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
