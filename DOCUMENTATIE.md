@@ -19,6 +19,11 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 - **Cărțile se recunosc fără să le citești:** cele liniștite au aspectul și sunetele lor, cele periculoase pe ale lor.
 - **Bomba nu își schimbă textul** când pornește. Pornirea, explozia și sfârșitul timpului se văd și se aud din orice parte a mesei.
 - **Buton de Start** la cărțile cu cronometru unde cineva are nevoie de timp să se pregătească.
+- **Telefonul stă mereu pe masă.** Fără cartof fierbinte și alte jocuri în care trece din mână în mână.
+- **Toate cărțile au categorii**, una sau mai multe, iar din meniu se văd cărțile din fiecare.
+- **Fiecare regulă spune cât ține:** o tură sau tot jocul.
+- **Pentru oameni de 25 de ani:** fără cărți boomer, cu capcane care te fac să bei „din greșeală”.
+- Cărți cerute: „Iei 2” și „Dai 3”, Frate de băut, Regula ta, Free pass, Șogori, Question master, Fumătorii.
 - Fără avans automat și fără citit cu voce tare: lumea mai stă la bârfă între ture.
 
 ## Ce am luat de la fiecare
@@ -26,8 +31,8 @@ Jocul: https://nanrazvan.github.io/drinking-game/
 | Joc | Ideea | La noi |
 |---|---|---|
 | Drink-O-Tron | Tragi o carte, faci ce scrie, urmează vecinul din stânga | Mecanica de bază |
-| Balagan | Pachete pe care le pornești sau le oprești | 8 pachete și cărțile voastre |
-| Drunk Potato | Cartof fierbinte: faci repede, dai mai departe | Mini-jocul „Cartoful fierbinte” |
+| Balagan | Pachete pe care le pornești sau le oprești | 16 categorii și cărțile voastre |
+| Drunk Potato | Mini-jocuri scurte, pe viteză | Bomba și cronometrele. Telefonul rămâne pe masă |
 
 Textele, desenele și numele sunt originale.
 
@@ -36,10 +41,10 @@ Textele, desenele și numele sunt originale.
 1. Alegi câți sunteți, cât de tare să toarne și ce cărți intră. Alegerile rămân ținute minte.
 2. „Împarte cărțile”, telefonul la mijloc, pe lat.
 3. O atingere oriunde aduce cartea următoare. Cine atinge e „tu”. Desenul mic de pe carte arată cine e vizat.
-4. Bomba, sticla, moneda, zarul, roata și întrebările rapide pornesc singure, după ce apucați să citiți.
+4. Bomba, sticla, moneda, zarul, roata, alarma și întrebările rapide pornesc singure, după ce apucați să citiți.
 5. La cărțile unde cineva se pregătește (statuie, mimă, dans), cronometrul așteaptă butonul **Start**. Îl pornește și o atingere oriunde. „Altă carte” sare peste.
 
-Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins cineva din greșeală) și legile în vigoare.
+Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins cineva din greșeală) și ce e în vigoare.
 
 ### Nivelurile
 
@@ -55,18 +60,41 @@ Butoanele mici din colț: meniu, ecran complet, cartea dinainte (dacă a atins c
 - De la Casual în sus, aceeași carte poate ieși cu o gură în plus sau în minus de la o tragere la alta.
 - Două cărți cu shot sau „cap la pahar” nu vin niciodată lipite: trec cel puțin 5 cărți la Casual și 3 la Suceava.
 - Un shot se poate schimba cu 4 guri. „Cap la pahar” înseamnă ce mai ai în pahar. Oricine poate zice pas.
-- Pachetul **Miză mare** (moneda „dai sau iei”, zarul, roata, dueluri pe shoturi) se deschide de la Casual în sus.
+- Categoria **Shoturi** se deschide de la Casual în sus.
 - La Suceava hardcore, Paharnicul vorbește moldovenește.
 - Numerele se schimbă din `GURI`, `APA_LA` și `PAUZA_TARE`, sus în `carti.js`. Greutatea unei cărți e opțiunea `g`.
 
-Pachetul „Cu mâna pe telefon” (dueluri, cartof fierbinte, degetul) e oprit din start, fiindcă trebuie să ajungeți toți la telefon.
+### Categoriile
+
+Iei și dai, Toată masa, N-am niciodată, Cine e cel mai, Adevăruri, Provocări, Jocuri de masă, Bombă și cronometru, Noroc chior, Capcane, Reguli, Roluri, Boli, Shoturi, Cu mâna pe telefon, Picant.
+
+- O carte poate sta în 2-3 categorii. Dacă oprești una, ies din joc toate cărțile din ea.
+- În meniu, „Vezi N cărți” arată cărțile dintr-o categorie, la nivelul ales.
+- „Picant” și „Cu mâna pe telefon” sunt oprite din start. A doua are doar atingeri pe ecran și cere să ajungeți toți la telefon.
+
+### Cât ține o regulă
+
+| Semn pe carte | Ce înseamnă |
+|---|---|
+| **O TURĂ** | Până îi vine iar rândul celui care a tras cartea |
+| **TOT JOCUL** | Până la ultima carte. Dacă se termină altfel, scrie lângă semn, de exemplu „până îl folosești” |
+
+- Butonul cu sul arată ce e în vigoare. De acolo scoți o regulă sau marchezi un Free pass ca folosit.
+- Question master și Frate de băut au un singur titular: la cartea următoare de același fel, titlul trece.
+- „Amnistie” scoate regulile, rolurile și bolile. Cărțile păstrate rămân.
+
+### Capcanele
+
+- Unele cărți par cadouri și se întorc după câteva secunde sau la prima atingere: Ciocniți!, Shotul tău, Pauză. Fiecare iese cel mult o dată pe partidă.
+- Câmp minat ascunde o mină care explodează peste câteva cărți. Blestemul lovește de trei ori.
+- Misiune secretă arată o misiune doar celui care a tras cartea, cât restul stau cu ochii închiși.
 
 ## Cum recunoști cărțile
 
 | | Liniștite | Periculoase |
 |---|---|---|
-| Ce sunt | Bei, împarți, răspunzi, legi | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
-| Cum arată | Carte deschisă la culoare, fundal în culoarea pachetului | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
+| Ce sunt | Bei, împarți, răspunzi, reguli, roluri, boli. Capcanele se prefac și ele liniștite | Orice are cronometru, bombă, sticlă, duel, zar, roată, shot sau „cap la pahar” |
+| Cum arată | Carte deschisă la culoare, fundal în culoarea categoriei | Carte neagră pe roșu, dungi galben cu negru pe toată marginea |
 | Cum se aude | Dop, clinchet, ciocan, tobă, după felul cărții | Alarmă |
 
 - **La pornire:** sirenă și un desen mare (ceas sau bombă) care se rotește o dată, ca să-l vadă drept fiecare parte a mesei.
@@ -93,7 +121,7 @@ De știut pe iPhone: simte cel mult 5 degete odată și nu lasă paginile web s�
 
 | Fișier | Ce face |
 |---|---|
-| `carti.js` | Toate cărțile, nivelurile și replicile Paharnicului. Regulile de scriere sunt sus, în fișier |
+| `carti.js` | Toate cărțile, categoriile, nivelurile și replicile Paharnicului. Regulile de scriere sunt sus, în fișier |
 | `boier.js` | Paharnicul: stări (vesel, sever, mirat, beat, adormit) și ce ține în mâini |
 | `game.js` | Logica jocului și mini-jocurile |
 | `style.css` | Aspectul |

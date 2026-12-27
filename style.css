@@ -73,18 +73,42 @@ textarea{width:100%;min-height:48px;padding:10px 16px;border:0;border-radius:14p
 #legenda b{font:900 20px/1.05 Sansita,serif}
 #legenda #l-rau{color:var(--spuma);border-color:#0000;background:linear-gradient(#17060d,#17060d) padding-box,repeating-linear-gradient(-45deg,#ffd93b 0 12px,#17060d 12px 24px) border-box}
 #legenda button:active{transform:scale(.97)}
-#packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-#packs button{position:relative;display:grid;grid-template-rows:86px auto auto;gap:2px;padding:14px;border-radius:18px;text-align:start;background:var(--k);color:var(--cerneala);transition:transform .12s;align-content:start;line-height:1.25}
-#packs button:last-child:nth-child(odd){grid-column:1/-1}
-#packs button:active{transform:scale(.96)}
-#packs svg{height:80px;width:80px}
-#packs b{font:900 22px/1.1 Sansita,serif}
-#packs button span{font-size:14px}
-#packs button[aria-pressed=false]{background:#651029;color:#eab0ba}
-#packs button[aria-pressed=false] svg.art{opacity:.35}
-#packs button:disabled{opacity:.6;cursor:default}
-#packs .tick{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:5px;border-radius:50%;background:var(--cerneala);stroke:var(--k);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#packs button[aria-pressed=false] .tick{background:none;box-shadow:inset 0 0 0 2px #eab0ba;stroke:none}
+#packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.pac{display:flex;flex-direction:column;border-radius:18px;background:var(--k);color:var(--cerneala);overflow:hidden}
+.pac .pune{position:relative;flex:1;display:grid;grid-template-rows:60px 1fr;gap:6px;padding:12px 12px 8px;text-align:start;background:none;border-radius:18px 18px 0 0;transition:transform .12s}
+.pac .pune:active{transform:scale(.96)}
+.pac .art{width:58px;height:58px}
+.pac b{font:900 21px/1.08 Sansita,serif;align-self:center}
+.c-timp.c-timp{--k:#8fb4e8}.c-noroc.c-noroc{--k:#e3a6f2}
+.pac .vezi{min-height:44px;padding:8px 12px;font-size:15px;white-space:nowrap;font-weight:700;text-align:start;background:#2b0a1626;text-decoration:underline;text-underline-offset:3px}
+.pac .vezi:active{background:#2b0a1640}
+.pac .tick{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:5px;border-radius:50%;background:var(--cerneala);stroke:var(--k);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pac.stins{background:#651029;color:#eab0ba}
+.pac.stins .art{opacity:.35}
+.pac.stins .tick{background:none;box-shadow:inset 0 0 0 2px #eab0ba;stroke:none}
+.pac .pune:disabled{opacity:.6;cursor:default}
+#n-carti{margin:16px 0 0!important;font-weight:700;color:var(--spuma)!important}
+/* Catalogul unei categorii */
+.catalog .corp>p{margin-bottom:4px}
+.fisa{display:grid;gap:5px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--k) 38%,#fff);line-height:1.35}
+.fisa strong{font:900 19px/1.1 Sansita,serif}
+.fisa.nu{background:#ecdcd6}
+.et{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.et:empty{display:none}
+.et i{font-style:normal;font-size:13px;font-weight:600;padding:3px 9px;border-radius:9px;background:#2b0a1618}
+/* Cât ține o regulă */
+.tine{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font-weight:600;font-size:max(14px,calc(var(--fs,15px)*.46));line-height:1.2}
+.tine b{padding:5px 12px;border-radius:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--cerneala);color:var(--spuma);white-space:nowrap}
+.tine.t-joc b{background:#d3142f;color:#fff}
+.rau .tine b{background:var(--spuma);color:var(--cerneala)}.rau .tine.t-joc b{background:var(--lamaie)}
+.et .tine{font-size:13px}.et .tine b{padding:3px 9px;border-radius:9px}
+/* Ispita: butonul pe care nu ai voie să-l apeși */
+.front.cu-ispita{padding-bottom:96px}
+.front .ispita{flex:1;min-height:70px;border-radius:35px;font:900 32px/1 Sansita,serif;background:#e8264a;color:#fff;box-shadow:0 7px 0 #8c1136;animation:ispita .7s infinite alternate ease-in-out}
+.creste{flex:1;text-align:center;font:900 54px/1.2 Sansita,serif}
+.creste.stop{color:#d3142f}
+#semnal .alb-t b{color:#fff}
+@keyframes ispita{to{transform:scale(1.04)}}
 
 #levels{display:grid;gap:10px}
 #levels button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 16px 10px 10px;border-radius:20px;background:#651029;color:#f3c4cb;text-align:start;line-height:1.35;font-size:15px}
@@ -158,8 +182,7 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 
 /* Cartea deschisă */
 .k-bea{--k:#ffcf24}.k-toti{--k:#ff7d45}.k-adevar{--k:#5fb8ff}.k-curaj{--k:#a98cff}.k-duel{--k:#ff86b8}.k-lege{--k:#35c79b}.k-virus{--k:#b9d934}
-.k-joc,.k-ceas,.k-bomba,.k-cartof,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff79b4}.k-rau{--k:#d3142f}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
-#packs .k-shot{--k:#ff5a4f}#packs .k-propria{--k:#fff0e8}#packs .k-duel{--k:#ff9a5c}
+.k-joc,.k-ceas,.k-bomba,.k-sticla,.k-degete{--k:#7398ff}.k-picant{--k:#ff79b4}.k-nici{--k:#ffb35c}.k-vot{--k:#6fe0e0}.k-capcana{--k:#ff6a5c}.k-rol{--k:#e6c84f}.k-shot,.k-cap{--k:#ff8a4a}.k-rau{--k:#d3142f}.k-apa{--k:#8fd6ff}.k-propria{--k:#ff9d6b}
 #flood,#flood0{inset:-80px;pointer-events:none;background:var(--k,#0000);opacity:0;z-index:2}
 #open,.pleaca{z-index:3}
 .pleaca{pointer-events:none}
@@ -267,12 +290,13 @@ nav{left:10px;top:8px;display:flex;gap:8px;z-index:6}
 .dot.sel{transform:scale(1.4)}
 
 /* Foi: legile de pe masă, ajutorul pentru ecran complet */
-.foaie{position:absolute;inset:0;z-index:7;background:#2b0a16c0;display:grid;place-items:center;padding:12px}
+.foaie{position:absolute;inset:0;z-index:7;background:#2b0a16c0;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:12px}
 body>.foaie{position:fixed;padding:max(16px,var(--t)) 16px max(16px,var(--b))}
 .foaie>div{width:min(100%,600px);max-height:100%;border-radius:28px;background:var(--spuma);color:var(--cerneala);padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .foaie h2{font-size:30px}
 .foaie .corp{overflow:auto;flex:1;min-height:0;display:grid;gap:10px;align-content:start;touch-action:pan-y;overscroll-behavior:contain}
-.lege{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px;align-items:center;padding:12px 6px 12px 16px;border-radius:16px;background:#5fdcb4;line-height:1.35}
+.lege .ghost{min-height:44px;padding:6px 16px;font-size:15px}
+.lege{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;padding:12px 6px 12px 16px;border-radius:16px;background:#5fdcb4;line-height:1.35}
 .lege strong{display:block;font-size:18px}
 .lege small{display:block;font-size:14px;font-weight:700;margin-top:4px}
 .foaie ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:p}
